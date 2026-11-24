@@ -35,7 +35,10 @@ cmake --build build-model --config Release --target hbf_eventlab_cli
 | 模型已收片、写票据仍在等待时该看哪个状态？Cache 换代或擦除后，迟到的读怎样取得原字节？ | [写入、选源、恢复与回收](docs/data-lifecycle.md) |
 | 运行中的 kernel 如何取得返回值？怎样验证数据依赖，区分模型、主机和 GPU 的时间？ | [CUDA 接口、实验与重放](docs/gpu-and-experiment.md) |
 | 公开结果包含哪些测量和验证？ | [证据索引](evidence/README.md) |
+| 从独立仓库重新构建后跑过哪些用例？ | [迁移验收与复现命令](validation/README.md) · [逐项执行结果](validation/cases.tsv) |
 
 CPU 核心从仓库根目录配置。GPU 前端有独立的 CMake 入口，会引入同一份核心，需要 CUDA 工具链和可运行对应架构的 NVIDIA GPU。开发时可先用 CPU 示例定位读写语义，再用 GPU 实验追踪从发布到消费的等待。[核心构建](CMakeLists.txt) · [GPU 构建](integrations/real_gpu/CMakeLists.txt)
 
 若要在没有 SSD/GPU 实验环境的机器上核对已发表的测量，可从仓库根目录执行 `python -B evidence/verify.py`。它检查公开参考数据和汇总之间的一致性。重新测量本机的文件 I/O 与 GPU 消费需要运行上面的实盘路径和 CUDA 实验。[公开数据与核验范围](evidence/README.md)
+
+本项目保留 EventLab 核心、GPU 前端和 CUDA 测试夹具的原始许可与来源。[许可证](LICENSE) · [第三方来源与许可](THIRD_PARTY_NOTICES.md)

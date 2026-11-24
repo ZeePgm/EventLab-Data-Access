@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-24",
+  "configuration": "Release, Windows x64, NVMe SSD, real CUDA GPU",
+  "native_build_source_commit": "b07b39261967622c8656203f800a141a609e03e9",
+  "analysis_source_commit": "544b554997df178923e853e90f656725e371376c",
+  "suites": {
+    "cpu-ssd": {
+      "discovered": 539,
+      "executed": 539,
+      "passed": 539,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "384c9b18f42f6652790a158c02c9a1fd2f0f8224b1b58db0349f92c976d7c9b8"
+    },
+    "gpu130": {
+      "discovered": 130,
+      "executed": 130,
+      "passed": 130,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "aa268b8a4ff98b097b15faf907f718f19337fa6c7efc43dc2dca6bd5c0bcd0bf"
+    },
+    "gpu-ssd6": {
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "bf5ab23f5d984ee452d3db272db4a37eb5411a6606fab427a6c5a337a5c2d13a"
+    },
+    "ptx17": {
+      "discovered": 17,
+      "executed": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "17f9b8b6cac040d9a099527ab65d5bc7d617b70e279643b041519d9e74ab510b"
+    },
+    "frontend-physical": {
+      "discovered": 2,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "e92da59bc8fabc5daf79a386504845cccab289332967bf004fd9e9327f30c5e9"
+    }
+  },
+  "cases_sha256": "2ac8b54a3fa8b73fdfdf25e5611a145c02bbb9eec23f1c90d1e30c9ec5551fed",
+  "registration_change": {
+    "removed": [
+      "experiment_qwen_audit_unit"
+    ],
+    "added": []
+  },
+  "native_file_io": {
+    "cpu_audited_transfers": 1953,
+    "cpu_audit_files": 74,
+    "ssd_gpu_backing_files": 25,
+    "ssd_gpu_audited_transfers": 635
+  },
+  "dependent_access": {
+    "repeats": 3,
+    "regular_runs": 18,
+    "verified_regular_steps": 1008,
+    "counterfactual_runs": 1,
+    "second_address_normal": 224,
+    "second_address_alternate": 128,
+    "replay_runs": 19,
+    "matched_model_records": 1016,
+    "fixture_sha256": "147a24ed11ebe433274c1e34e444a16cbc4eaafa4db44fb294990e1110838296",
+    "alternate_sha256": "dfb496a62de4089687ecfd116bcd0cca998daef6c441ec07c17266c52393291e",
+    "workload_exe_sha256": "db81383e5ea186f9c5ede4bb99e35fa57066e2ec85c45a523192993ee796b718",
+    "replay_exe_sha256": "5773b741a503b631a28301a4c5d0071932e0b3483631428f2fd62e8db6e7879e",
+    "raw_cpu_summary_sha256": "2c6c4fa6b64a1dbdda8016e88ae7c8a02b31f75dcea8c3690ede4c7c9ed6950f",
+    "raw_replay_summary_sha256": "289076ea60f0059ee06c250cf51ab32fdcd6387d038cdec86b68cc47593a9b0c"
+  },
+  "migration_repairs": [
+    "Retained the original selected-range header needed by the tensor bridge contracts.",
+    "Shipped the two physical I/O audit functions imported by the experiment analyzer."
+  ]
+}
