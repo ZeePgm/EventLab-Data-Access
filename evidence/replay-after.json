@@ -1,0 +1,8 @@
+{
+  "samples": 43,
+  "successful_runs": 43,
+  "requests": 2360,
+  "matches": 2360,
+  "arrival_adjustments": 0,
+  "replay_exe_sha256": "6e9d82e329705e0dc414d0bba909247293887c4751d9e7e96c00677acd13c0a4"
+}

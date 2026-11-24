@@ -1,0 +1,9 @@
+version	advance	request_id	begin_tick	end_tick
+before	uncapped	1	6985608	7114010
+before	uncapped	2	6889608	7001809
+before	capped	1	6985608	7097809
+before	capped	2	6889608	7001809
+after	uncapped	1	6985608	7097809
+after	uncapped	2	6889608	7001809
+after	capped	1	6985608	7097809
+after	capped	2	6889608	7001809

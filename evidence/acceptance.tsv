@@ -1,0 +1,16 @@
+measurement	suite	discovered	executed	passed	failed	skipped
+G7	core	540	540	540	0	0
+G7	frontend-cpu	634	634	634	0	0
+G7	gate	5	5	5	0	0
+G7	ssd-p2	5	5	5	0	0
+G7	ssd-p3	6	6	6	0	0
+G7	ssd-p4	6	6	6	0	0
+G7	ssd-p5	7	7	7	0	0
+G7	ssd-gpu	6	6	6	0	0
+G7	gpu-regression	130	130	127	3	0
+PTX-fix	gpu-regression	130	130	130	0	0
+PTX-fix	ssd-gpu	6	6	6	0	0
+PTX-fix	parser	17	17	17	0	0
+dependent-access-fix	timing_backend	10	10	10	0	0
+dependent-access-fix	p6	6	6	6	0	0
+dependent-access-fix	unchanged_default_timing	1	1	1	0	0

@@ -1,0 +1,19 @@
+{
+  "chain_counts": [
+    1,
+    4,
+    16
+  ],
+  "steps": 8,
+  "delays_us": [
+    0,
+    2000
+  ],
+  "records": 512,
+  "record_bytes": 64,
+  "input_sha256": "147a24ed11ebe433274c1e34e444a16cbc4eaafa4db44fb294990e1110838296",
+  "alternate_sha256": "dfb496a62de4089687ecfd116bcd0cca998daef6c441ec07c17266c52393291e",
+  "exe_sha256": "0bfac9e70b0f741cd05afac3b0d4d03db47a1ba6bb3729fa5947bbe6924ebb3b",
+  "pilot_repeats": 3,
+  "variability_rule": "Extend to 7 paired repeats if any pilot cell's (max-min)/median host workload time exceeds 20 percent. Report dispersion."
+}
