@@ -25,8 +25,11 @@ ctest --test-dir build-gpu -C Release -L '^gpu$' -LE '^p6$' --no-tests=error --o
 ctest --test-dir build-gpu -C Release -L '^p6$' --no-tests=error --output-on-failure --output-junit ssd-gpu.xml
 ctest --test-dir build-gpu -C Release -R '^lab_(async_)?ptx_' -LE '^gpu$' --no-tests=error --output-on-failure --output-junit ptx.xml
 ctest --test-dir build-gpu -C Release -R '^data_lifecycle_(block_snapshot_epoch|frontend_read_spans)$' --no-tests=error --output-on-failure --output-junit frontend-ssd.xml
+$frontCpu = (Import-Csv -Delimiter "`t" validation/cases.tsv | Where-Object suite -eq 'frontend-cpu').case
+$frontCpu | Set-Content -Encoding ascii build-gpu/frontend-cpu-cases.txt
+ctest --test-dir build-gpu -C Release --tests-from-file "$PWD/build-gpu/frontend-cpu-cases.txt" --no-tests=error --output-on-failure --output-junit frontend-cpu.xml
 ```
 
-CPU 配置包含 539 个注册用例。与原工程核心注册清单逐名比对，退出的唯一用例是旧 Qwen 应用的专用审计 `experiment_qwen_audit_unit`。张量桥仍使用的范围检查头文件随工程提供，对应的八个 `tensor_compute_*` 用例均纳入本轮。GPU、SSD＋GPU 和 PTX 的发现名单分别与此前的 130、6 和 17 项清单逐名核对。
+CPU 配置包含 539 个注册用例。与原工程核心注册清单逐名比对，退出的唯一用例是旧 Qwen 应用的专用审计 `experiment_qwen_audit_unit`。张量桥仍使用的范围检查头文件随工程提供，对应的八个 `tensor_compute_*` 用例均纳入本轮。GPU、SSD＋GPU 和 PTX 的发现名单分别与此前的 130、6 和 17 项清单逐名核对。另有 75 项前端 CPU 契约和 2 项前端实盘用例，六组共执行 769 项，零失败、零跳过。按文件选取前端 CPU 套件的命令需要 CTest 3.29 或以上。
 
 短实验采用 1、4、16 链 × 两档发布 × 三次重复，再加一轮单链反事实。先生成负载并核验真实字节、CPU 参考和实际 I/O，再把这些运行的准入事件交给模型重放。运行器、分析器和原生可执行文件的身份列在本轮记录中。[GPU 构建、负载与重放命令](../docs/gpu-and-experiment.md)

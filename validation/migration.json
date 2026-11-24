@@ -43,9 +43,17 @@
       "failed": 0,
       "skipped": 0,
       "raw_junit_sha256": "e92da59bc8fabc5daf79a386504845cccab289332967bf004fd9e9327f30c5e9"
+    },
+    "frontend-cpu": {
+      "discovered": 75,
+      "executed": 75,
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "raw_junit_sha256": "55d54077ce0fffb14515496d469f801c683fcdc33b8eeb3a05b922e7db4f4f7b"
     }
   },
-  "cases_sha256": "2ac8b54a3fa8b73fdfdf25e5611a145c02bbb9eec23f1c90d1e30c9ec5551fed",
+  "cases_sha256": "d0141a340482ad1992a3d4a6184463b7c699e1657630d8bc294e975c3d4f14c7",
   "registration_change": {
     "removed": [
       "experiment_qwen_audit_unit"
