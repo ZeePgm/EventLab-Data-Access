@@ -1,0 +1,4 @@
+HBF_EVENTLAB_WORKLOAD 1
+WRITE 1 0 8192 content=17
+READ 2 0 64 after=1 expect=17
+READ 3 4096 64 after=2 expect=17

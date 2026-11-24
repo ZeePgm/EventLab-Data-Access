@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(EventLabP0Fixture LANGUAGES CXX)
+set(BUILD_TESTING OFF CACHE BOOL "" FORCE)
+add_subdirectory(../../.. eventlab EXCLUDE_FROM_ALL)
+add_executable(eventlab_p0_observer observer.cpp)
+target_link_libraries(eventlab_p0_observer PRIVATE hbf_eventlab_workload_io)

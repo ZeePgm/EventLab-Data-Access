@@ -1,0 +1,29 @@
+{
+  "seed": 20261120,
+  "oracle_pages": [[0,17], [1,17], [0,18]],
+  "cases": {
+    "normal": {
+      "overrides": ["host.write_mode=burst4096"], "exit": 0,
+      "globals": {"1": true, "2": true, "3": true},
+      "reads": {"2": ["sense",0,0,17,0], "3": ["cache",0,0,17,1]},
+      "programs": [[0,0]], "replays": 0
+    },
+    "missing": {
+      "overrides": [], "exit": 2,
+      "globals": {"1": true, "2": true, "3": false, "4": true},
+      "reads": {"2": ["pending",0,0,17,0], "3": ["pending",10,null,null,null]},
+      "programs": [[0,0]], "replays": 0
+    },
+    "timeout": {
+      "overrides": [], "exit": 2, "globals": {"1": false},
+      "reads": {}, "programs": [], "replays": 0,
+      "write_failure": 5
+    },
+    "recovery": {
+      "overrides": ["host.write_mode=burst4096", "faults.fail_sequence=[1]"], "exit": 0,
+      "globals": {"1": true, "2": true, "3": true},
+      "reads": {"2": ["sense",0,0,17,0], "3": ["sense",0,1,17,0]},
+      "programs": [[0,0],[1,1],[0,0],[1,0]], "replays": 1, "write_failure": 7
+    }
+  }
+}

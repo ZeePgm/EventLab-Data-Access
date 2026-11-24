@@ -1,0 +1,11 @@
+/build*/
+/out/
+/runs/
+/local-data/
+.venv/
+.vs/
+__pycache__/
+*.pyc
+*.egg-info/
+*.user
+machine.local.json
