@@ -12,7 +12,7 @@ from collections import Counter, defaultdict
 from pathlib import Path, PureWindowsPath
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "acceptance"))
-from stage_tests import check_io_audit, check_read_sources
+from io_audit import check_io_audit, check_read_sources
 
 
 def require(condition, message):
