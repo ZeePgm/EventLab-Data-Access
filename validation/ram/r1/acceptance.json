@@ -1,0 +1,107 @@
+{
+  "stage": "R1",
+  "gate": "GR1",
+  "stage_status": "ACCEPTED",
+  "source": "dcbbcaf0dbc100680e862b7a5e22477348db8291",
+  "baseline": "ada0d24642afb6703f7097808d19401f0ca1970a",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r1",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r1.json",
+  "manifest_sha256": "281e33e09c75a6898ae7028515af69ae8a7109e0c4cff7f80df3d398feaffe14",
+  "items": [
+    {
+      "acceptance_id": "RAM07",
+      "owner_task": "T-R1-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "semantic/compare-002/comparison.json",
+        "build-source-binding.json"
+      ],
+      "conclusion": "Checked unchanged core/host and actual links, read source bindings, split acceptance and frozen rejected attempt."
+    },
+    {
+      "acceptance_id": "RAM08",
+      "owner_task": "T-R1-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "native/compare-001/compare.log",
+        "native/after-001/verify.log"
+      ],
+      "conclusion": "Independently regenerated all F-BYTES pages and verified port read, complete file and native re-open, alignment and injected/native error layers."
+    },
+    {
+      "acceptance_id": "RAM09",
+      "owner_task": "T-R1-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "native/after-001/locked-read.log",
+        "semantic/compare-002/comparison.json"
+      ],
+      "conclusion": "Observed Windows lock violation and unlocked read, atomic refusal/retry, program recovery/terminal failure, and backend errors with no later success."
+    },
+    {
+      "acceptance_id": "RAM10",
+      "owner_task": "T-R1-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "native/after-001/bytes/backing.bin.io.tsv",
+        "semantic/compare-002/comparison.json"
+      ],
+      "conclusion": "Observed both extents pinned at worker issue, read and write after gate release, single take and higher generation after completion."
+    },
+    {
+      "acceptance_id": "RAM11",
+      "owner_task": "T-R1-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "semantic/compare-002/comparison.json",
+        "native/compare-001/compare.log"
+      ],
+      "conclusion": "Compared complete recovered NAND and Cache fills byte-for-byte and checked full physical operation legs, distinct model commands/replay attempts."
+    },
+    {
+      "acceptance_id": "RAM12",
+      "owner_task": "T-R1-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "build-source-binding.json",
+      "independent_review": "independent/review-001.json",
+      "evidence": [
+        "runs/ctest-001/verified.json",
+        "runs/ctest-001/results.xml",
+        "semantic/compare-002/comparison.json"
+      ],
+      "conclusion": "Matched all frozen semantic projection rows before/after, checked real I/O independently, and compared all 769 required names to new discovery and JUnit."
+    }
+  ],
+  "commands": [
+    "runs/build-001/build.json",
+    "runs/ctest-001/ctest.json",
+    "native/before-001/commands.jsonl",
+    "native/after-001/commands.jsonl",
+    "semantic/review-002/compare.command.json",
+    "independent/review-001.json"
+  ],
+  "regression": {
+    "executed": 769,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "6e2cb678b863354ab838dc66a87872ac004b6c144bf9220591e728d0ff931d64",
+    "discovery_count": 769
+  },
+  "handoff": "T-R2-01; implement bounded Host RAM medium on ByteStore, preserving the accepted SSD adapter"
+}
