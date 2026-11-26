@@ -27,5 +27,6 @@
       "witness":"One RamStore, model and read/write-owner lifetime; create each new request, capture a 4096 B source, overwrite and release caller, commit, read one 64 B sector, try a second while first result is retained, consume, retry, consume. Check real counter deltas relative to named model-retained pages. After all 32 cycles destroy model/read/write owners and close the medium; take separate RSS/private-commit snapshots."
     }
   },
-  "independent_negatives":["mutate byte/offset after capture","return caller-overwritten B instead of frozen A","double count shared allocation","treat logical capacity as backing","omit a stage allocation","remove a release","admit a result beyond its limit","allow an unmaterialized byte to succeed"]
+  "borrowed_control":"Intentionally retain a live caller address instead of taking a snapshot, overwrite A with 0xea, submit that pointer to the real store, read the full physical RAM page and compare it independently to the frozen A. Expect failure specifically for B returned instead of A.",
+  "independent_negatives":["remove one returned sector","change a 64-byte operation offset","admit one physical page over the cap","actually borrow caller storage and return overwritten B instead of frozen A","double count shared allocation","treat logical capacity as backing","omit a stage allocation","remove a release","admit a result beyond its limit","allow an unmaterialized byte to succeed"]
 }

@@ -1,0 +1,18 @@
+# RAM model and data-path witness
+
+Use this external observer with a built core/data pair and the R0 fixture directory. Each command requires a fresh output directory. The observer builds outside the product CMake tree. It creates independent model sessions for F-BYTES objects 1 and 2. Each session supplies versions 17 and 18 through normal write capture and read completion APIs.
+
+```powershell
+$cmake = 'C:/Program Files (x86)/Microsoft Visual Studio/2022/BuildTools/Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe'
+$root = '../experiments/ram-plan/r2/model_data'
+python -B validation/ram/model_data/run.py ram --source-dir . --bin ../experiments/ram-plan/r2/build/eventlab --fixtures ../experiments/ram-r0-20261126/fixtures/fixture-007 --cmake $cmake --out "$root/ram-001"
+python -B validation/ram/model_data/review.py "$root/ram-001" "$root/review-004"
+```
+
+The executed commands, PIDs, wait status, executable digest, fixture and library digests are under `ram-001`. The positive independent report and exact exits of four adverse controls are under `review-004`. The positive check compares 36 parent buffers against regenerated sector bytes and joins 1,048 fragments to 1,096 RAM actions. Each of the eight 4 KiB program copies joins a specific Pending allocation to a NAND allocation and a model program ID. Each cold read transfers the corresponding 4 KiB NAND page into one identified Cache allocation. Each following warm read returns a full page reconstructed from 64 Cache-sector physical transfers. The two versions and both sides of each cross-page read use distinct fixture bytes.
+
+On every write the observer captures 4 KiB, overwrites and releases the caller vector, submits the retained capture, and waits for the unique model callback while the medium remains paused. The actual RAM action occurs after worker release and before the unique committed result. A foreign borrowed source is rejected at the model interface. The `borrowed-caller` adverse oracle uses the captured contents of the overwritten caller, the `stale-version` control reuses old expected bytes, `swapped-parent` transposes the sectors of a cross-page parent, and `stale-cache` changes the Cache allocation generation. The reviewer requires each to fail at its designated comparison.
+
+The observer fills the 32 KiB capture quota and the two-parent read limit. It records pool and request counters immediately before and after each rejecting admission. Result retention is 128 B when both outstanding parents are 64 B. The second parent becomes externally ready and is consumed before the held first parent. A previously rejected third parent retries successfully once a slot is released. The request-drain row records zero working pages, captures, results, buffers and jobs. The RAM close records zero live allocations, backing and staging bytes after model and port teardown. Physical lane timings are Host-clock observations. Model ticks remain in their separate field.
+
+The SSD preflight ran an earlier observer without the second full-page warm read. Formal SSD preservation belongs to R1. Runs `review-001` and `review-002` preserve two corrected assumptions in the initial checker. Write generation and Cache-fill generation have separate identities. Likewise model delivery and physical copy completion can occur in either order before external readiness. The final checker joins these through program ID and extent, and enforces both readiness prerequisites separately. The observer uses one configuration and now-plus-one arrival spacing. R4 binds its own perturbations and cross-backend workload.
