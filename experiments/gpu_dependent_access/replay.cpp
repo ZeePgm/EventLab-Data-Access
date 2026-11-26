@@ -1,4 +1,5 @@
 #include "hbflab/backend.hpp"
+#include "hbf_eventlab/statistics/event_stream.hpp"
 
 #include <algorithm>
 #include <charconv>
@@ -99,7 +100,11 @@ int replay_registered(const fs::path& sample,const fs::path& output) {
     const bool chain=fs::exists(sample/"metrics.tsv");
     const auto meta=read_table(sample/(chain?"metrics.tsv":"identity.tsv")).at(0);
     const auto requests=read_table(sample/"admitted.tsv");
+    if(fs::exists(output) || !fs::create_directory(output))throw std::runtime_error("fresh replay directory required");
+    std::ofstream stream(output/"model-events.jsonl",std::ios::binary);
+    hbf_eventlab::StatisticsEventStream statistics(stream);
     hbflab::BackendOptions options;
+    options.model_statistics=&statistics;
     options.geometry={1,1,2,4,4,1};
     std::vector<hbflab::ModelReadBinding> bindings;
     struct Terminal {std::uint64_t id,tick;bool ok;};
@@ -118,7 +123,7 @@ int replay_registered(const fs::path& sample,const fs::path& output) {
         inputs.push_back({number(r,"admitted_ps"),{{at,static_cast<std::uint32_t>(size)}}});
     }
     const auto results=replay_stream(model,requests,inputs,number(meta,"producer_slots"));model.finish();
-    if(fs::exists(output) || !fs::create_directory(output))throw std::runtime_error("fresh replay directory required");
+    statistics.flush();
     std::ofstream parents(output/"parents.tsv"),globals(output/"model-bindings.tsv"),done(output/"model-finished.tsv");
     parents.exceptions(std::ios::failbit|std::ios::badbit);globals.exceptions(std::ios::failbit|std::ios::badbit);
     done.exceptions(std::ios::failbit|std::ios::badbit);

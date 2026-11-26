@@ -50,7 +50,14 @@ def model(folder, replay, n):
            for r,a in zip(out,admitted)),"parent replay inputs/results")
     terminal=rows(replay/"model-finished.tsv")
     check(rows(folder/"model-finished.tsv")==terminal and len(terminal)==len(bindings),"online/replay logical completion differs")
-    return admitted,out,bindings
+    online=[json.loads(line) for line in (folder/"model-events.jsonl").read_bytes().splitlines()]
+    reference=[json.loads(line) for line in (replay/"model-events.jsonl").read_bytes().splitlines()]
+    check(len(online)==len(reference) and bool(online),"online/replay core event count")
+    for i,(event,ref) in enumerate(zip(online,reference),1):
+        check(event==ref and event["sequence"]==i,f"core event {i} differs: {event} vs {ref}")
+    types={event["type"] for event in online}
+    check({"InputRegistered","WorkDefined","ReadServed","GlobalFinished","BankOperationStarted"}<=types,"incomplete core event projection")
+    return admitted,out,bindings,len(online)
 
 
 def native(folder,medium,volume):
@@ -128,7 +135,7 @@ def accepted_case(folder,replay,fixture,uuid,volume,mutation=None):
     check(str(metadata["gpu_uuid" if is_chain else "uuid"])==uuid,"wrong GPU UUID")
     check(metadata["active_results" if is_chain else "final_active"]==0,"final active result")
     n=8*int(pieces[4]) if is_chain else {"content":8,"slot":2,"progress":1,"error":1,"cancel":1}[mode]
-    actual,expected,globals_=model(folder,replay,n)
+    actual,expected,globals_,event_count=model(folder,replay,n)
     io,read=native(folder,medium,volume)
     fixed={r["parent"] for r in read if r["event"]=="fixed"}
     check(fixed=={g["global_id"] for g in globals_},"model and data parent identities differ")
@@ -177,7 +184,7 @@ def accepted_case(folder,replay,fixture,uuid,volume,mutation=None):
         for r,a,e in zip(pub,actual,expected):
             check((r["producer"],r["ticket"],r["dispatch"],r["slot"],r["generation"],r["admitted_ps"],r["end_ps"])==
                   (a["producer"],a["ticket"],a["dispatch"],a["slot"],a["generation"],e["begin_ps"],e["end_ps"]),"replay/publication mismatch")
-    return {"admissions":len(actual),"globals":len(globals_),"native_actions":sum(r["event"]=="complete" for r in io),"second_address":second}
+    return {"admissions":len(actual),"globals":len(globals_),"core_events":event_count,"native_actions":sum(r["event"]=="complete" for r in io),"second_address":second}
 
 
 def main():

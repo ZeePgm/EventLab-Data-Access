@@ -158,7 +158,7 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
     config.audit_limit = max_chains * record_count;
     config.read_delivery_delay_ns = std::uint64_t(delay_us) * 1000;
     gpu_store_test::RunTrace correlations;
-    if (observe) correlations.attach(config);
+    if (observe) correlations.attach(config,directory/"model-events.jsonl");
     AsyncRuntime runtime(config,reads);
     cuda_check(cudaMemset(decoy.pointer,0xff,bytes.size()));
     cuda_check(cudaDeviceSynchronize());

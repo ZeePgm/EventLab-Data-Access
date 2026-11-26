@@ -97,7 +97,7 @@ void run(const std::string& mode,const std::string& backend,const fs::path& imag
     require(warp||one||heartbeat||cancel||error,"unknown case");
     const unsigned producers=warp?32:((one||heartbeat)?2:1);
     auto options=gpu_ssd_test::options(false,one?1:2);
-    gpu_store_test::RunTrace trace;trace.attach(options);
+    gpu_store_test::RunTrace trace;trace.attach(options,dir/"model-events.jsonl");
     AsyncRuntime runtime(options,reads);
     cuda_check(cudaMemcpy(original.pointer,a.data(),4096,cudaMemcpyHostToDevice));
     runtime.register_payload(original.pointer,input.data(),4096);

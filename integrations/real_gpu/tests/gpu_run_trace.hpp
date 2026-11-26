@@ -1,5 +1,6 @@
 #pragma once
 #include "gpu_ssd_live_fixture.hpp"
+#include "hbf_eventlab/statistics/event_stream.hpp"
 
 namespace gpu_store_test {
 using namespace gpu_ssd_test;
@@ -13,7 +14,15 @@ struct RunTrace {
     std::vector<ModelReadBinding> globals;
     struct Finished {std::uint64_t global, tick;bool success;};
     std::vector<Finished> finished;
-    void attach(AsyncRuntimeOptions& options) {
+    std::ofstream model_output;
+    std::optional<hbf_eventlab::StatisticsEventStream> model;
+    void attach(AsyncRuntimeOptions& options, const fs::path& full_projection = {}) {
+        if (!full_projection.empty()) {
+            model_output.exceptions(std::ios::failbit|std::ios::badbit);
+            model_output.open(full_projection,std::ios::binary);
+            model.emplace(model_output);
+            options.backend.model_statistics=&*model;
+        }
         admissions.reserve(128);
         globals.reserve(1024);
         finished.reserve(1024);
@@ -31,7 +40,8 @@ struct RunTrace {
             globals.push_back(binding);
         };
     }
-    void write(const fs::path& dir) const {
+    void write(const fs::path& dir) {
+        if (model) model->flush();
         std::ofstream requests(dir/"admitted.tsv"),bindings(dir/"model-bindings.tsv");
         requests.exceptions(std::ios::failbit|std::ios::badbit);
         bindings.exceptions(std::ios::failbit|std::ios::badbit);

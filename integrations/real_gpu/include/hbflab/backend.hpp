@@ -25,6 +25,8 @@ struct BackendOptions {
     std::uint64_t fail_program_after = (std::numeric_limits<std::uint64_t>::max)();
     std::function<void(const ModelReadBinding&)> on_read_registered;
     std::function<void(std::uint64_t,std::uint64_t,bool)> on_model_read_finished;
+    // Optional observer of the one core session. The caller owns its lifetime.
+    hbf_eventlab::IStatisticsSink* model_statistics = nullptr;
 };
 struct ReadResult {
     Status status = Status::BackendError;

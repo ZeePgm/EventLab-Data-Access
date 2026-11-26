@@ -77,7 +77,7 @@ struct TimingBackend::Impl {
   std::vector<ByteSlice> page_sources;
   explicit Impl(BackendOptions o, data::WriteLifecycle* port, data::ReadLifecycle* reads = nullptr)
       : options(o), physical(port), read_port(reads),
-        session(std::make_unique<SimulationSession>(configuration(o))),
+        session(std::make_unique<SimulationSession>(configuration(o),o.model_statistics)),
         layout(o.geometry) {
     if (read_port)
       session->set_data_port(*read_port);
