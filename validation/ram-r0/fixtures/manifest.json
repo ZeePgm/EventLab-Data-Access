@@ -1,0 +1,172 @@
+[
+  {
+    "path": "design.json",
+    "size": 8141,
+    "sha256": "c6425bbed081d8ea30e8d37286ce5cbea598d2aaa916c76bcc3b8992b7926752"
+  },
+  {
+    "path": "F-BYTES/definition.json",
+    "size": 269,
+    "sha256": "1725e298012a7c1145a0b6fc2a3b65e88e4470fbbd8b9667a40aecf099e56336"
+  },
+  {
+    "path": "F-BYTES/object-1-v17.bin",
+    "size": 8192,
+    "sha256": "688e99f3349a492bfce9b99f21e0e96328ba511dd4a43d9f77742b90d2e53a2a"
+  },
+  {
+    "path": "F-BYTES/object-1-v18.bin",
+    "size": 8192,
+    "sha256": "23b7fac885a10fad750e63b993f30ff55fbd2f3df542d7567f5c0f490976c6cb"
+  },
+  {
+    "path": "F-BYTES/object-2-v17.bin",
+    "size": 8192,
+    "sha256": "9b08ebd4773985e4d278ac81c14e4f2bd9a01d923c4b0e6be0f64721623df6b0"
+  },
+  {
+    "path": "F-BYTES/object-2-v18.bin",
+    "size": 8192,
+    "sha256": "f1cb9b38b5cda7396c95a604b82048416b5187e782c58057f547896555f93711"
+  },
+  {
+    "path": "F-BYTES/span.expected.bin",
+    "size": 97,
+    "sha256": "8c9bf5e5eab0469f764174bed7d96c1b75677c13b29859c4475afb06e0797584"
+  },
+  {
+    "path": "F-CHAIN/alternate-1.expected.tsv",
+    "size": 304,
+    "sha256": "f90722e0f4485e7717210031e1d94d572217e5949b6f2024d3f5062b953c809f"
+  },
+  {
+    "path": "F-CHAIN/alternate.bin",
+    "size": 32768,
+    "sha256": "da152521f0dab1f0139aef4d5773b7002a3537b2fa69367710073da232694f3f"
+  },
+  {
+    "path": "F-CHAIN/base-1.expected.tsv",
+    "size": 301,
+    "sha256": "2f328b73097747d610774bdcead8ec56580c50eceea9653f201253f05613830e"
+  },
+  {
+    "path": "F-CHAIN/base-16.expected.tsv",
+    "size": 4373,
+    "sha256": "ac81b6a29ac9678be19c26ea8a651246b66fa06eb6ce72a27db3765a190777cf"
+  },
+  {
+    "path": "F-CHAIN/base.bin",
+    "size": 32768,
+    "sha256": "425bf4b82b78d139e6efb3cc852b245d3948c0505bb60c2ef9106599f2bf6009"
+  },
+  {
+    "path": "F-CHAIN/definition.json",
+    "size": 473,
+    "sha256": "f42a6ce1b6cdb4c9551247db33e850820169684d0c4c5ee063883c72e873d951"
+  },
+  {
+    "path": "F-FAIL/definition.json",
+    "size": 2563,
+    "sha256": "701c041e0fbeff2650eac8c96420253f33e4a90ad487c35f4ef6b0bb8ea683bb"
+  },
+  {
+    "path": "F-GPU/A.bin",
+    "size": 4096,
+    "sha256": "ff907e9ef127d6f15b10e3041d9aa216e71c598293f6622e49f596d267e212e6"
+  },
+  {
+    "path": "F-GPU/A.expected.tsv",
+    "size": 26059,
+    "sha256": "a332be4551e28bcd0b1364872d93f465dd7d26879edf7279d6b5df142a972f3b"
+  },
+  {
+    "path": "F-GPU/B.bin",
+    "size": 4096,
+    "sha256": "6c65654e3fab1921117c078fa0d92ac44bcdd0e81113ae9ed6121a62d3da64ac"
+  },
+  {
+    "path": "F-GPU/B.expected.tsv",
+    "size": 27083,
+    "sha256": "097ea84e2b9241ea485f1ca7d2e97487f4a7559c4ee4cb09081d4b322ef9a5b9"
+  },
+  {
+    "path": "F-GPU/definition.json",
+    "size": 484,
+    "sha256": "7e495bbcdbefc4e6793614e8eaa7484189a883af72230f5ab8cc12a75b6374be"
+  },
+  {
+    "path": "F-LATE/definition.json",
+    "size": 1326,
+    "sha256": "200111561a47c06c3543223c5561a591cbf902d4e67d44036b5e4984531515c1"
+  },
+  {
+    "path": "F-MODEL/capture-nand.expected.json",
+    "size": 117,
+    "sha256": "d55e4b61024820f67282b7e401153282ac9a2299eb9e90f3c03c13f54704c889"
+  },
+  {
+    "path": "F-MODEL/capture-nand.txt",
+    "size": 80,
+    "sha256": "a8397855069fabe29ac39ba35affb586fa43fba40af164b9cd409b97e17318a9"
+  },
+  {
+    "path": "F-MODEL/cold-then-cache.expected.json",
+    "size": 150,
+    "sha256": "ca91f1588c6da47141856f1af24c016110ac38f81e64278b4005b5ab7a4362bd"
+  },
+  {
+    "path": "F-MODEL/cold-then-cache.txt",
+    "size": 111,
+    "sha256": "6f9fcdfb1778afc698e970c22c439f1aeac6c54e79b1265709b969ae4f60f506"
+  },
+  {
+    "path": "F-MODEL/definition.json",
+    "size": 4905,
+    "sha256": "e5df8fcf3a38e21caed1ae36fb1009406d7775474efeeb136d04d116674a7219"
+  },
+  {
+    "path": "F-MODEL/late-retire.expected.json",
+    "size": 150,
+    "sha256": "b1a1faf42ccf645df93d978ff0519afebfd935f548649b63750a1d3b0589cc93"
+  },
+  {
+    "path": "F-MODEL/late-retire.txt",
+    "size": 149,
+    "sha256": "e4efad0bc1dea896690d5be4597fe9b59f9f7bc6f3ade2a844e612d7b887793a"
+  },
+  {
+    "path": "F-MODEL/pending.expected.json",
+    "size": 208,
+    "sha256": "455241be75ba35163ce6165ba5f2f672205a4f2585da3e46dafe2620f0581ebf"
+  },
+  {
+    "path": "F-MODEL/pending.txt",
+    "size": 140,
+    "sha256": "68e69f7d90bc61026f1d44777ac996791784ee85b1e10028b550a800f4f2d1ec"
+  },
+  {
+    "path": "F-MODEL/recovery-full.expected.json",
+    "size": 157,
+    "sha256": "120e43b6bd657fbb8a9d0624dc0f381375c228960ba2d480dda36f8389709354"
+  },
+  {
+    "path": "F-MODEL/recovery-full.txt",
+    "size": 90,
+    "sha256": "11469152219f07725a611f28ba3ae47b6adf81ba92f9fb8bd43de110e92787ff"
+  },
+  {
+    "path": "F-MODEL/recovery-missing.expected.json",
+    "size": 153,
+    "sha256": "2b8c36cec947d317998f015aa098b4d01fcc56f9c6dcacab9dedcd61567f42fb"
+  },
+  {
+    "path": "F-MODEL/recovery-missing.txt",
+    "size": 90,
+    "sha256": "11469152219f07725a611f28ba3ae47b6adf81ba92f9fb8bd43de110e92787ff"
+  },
+  {
+    "path": "F-MODEL/small.ini",
+    "size": 355,
+    "sha256": "4b7220856f33fb8c1ec7af92c9270d9cd31e8bd62d04ae090b778096f04d3ccd"
+  }
+]

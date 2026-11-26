@@ -1,0 +1,42 @@
+{
+  "id": "ram-r0-20261126",
+  "source_root": "E:/SSD_Access/EventLab-SSD-Access",
+  "raw_root": "E:/SSD_Access/experiments/ram-r0-20261126",
+  "candidate": "ada0d24642afb6703f7097808d19401f0ca1970a",
+  "git_tree": "357878b02c3dfd2b755b39f004f41c79f8192084",
+  "source_manifest": "source-01/source-manifest.json",
+  "test_scope": "All six original published name lists in validation/cases.tsv. Per-case invocations, properties and binary paths come from the two actual CTest builds. No historical exclusions.",
+  "cpu": {
+    "processor": "AMD Ryzen 7 9800X3D 8-Core Processor", "logical_processors": 16,
+    "host_physical_bytes": 33456345088, "os": "Windows 11 10.0.26300 x64",
+    "freeze": "cpu/cpu-freeze.json", "admission": "cpu/cpu-r0-admit-001/admission.json",
+    "cmake_generator": "Visual Studio 17 2022", "arch": "x64", "configuration": "Release",
+    "build_dir": "cpu/build", "required_names": "cpu/required.txt", "actual_cases": "cpu/tests.json"
+  },
+  "physical_ssd": {
+    "model": "Predator SSD GM7 1TB", "bus": "NVMe", "disk": 0, "partition": 5, "drive": "E:", "filesystem": "NTFS",
+    "volume_guid": "dd9de56f-973a-448d-8500-984a57ecf416", "logical_sector_bytes": 512, "physical_sector_bytes": 4096,
+    "physical_io_page_bytes": 4096, "dedicated_roots": ["cpu/ssd", "gpu/ssd"],
+    "probe": "CPU buffered create-new/close/reopen byte comparison; native case audits must independently bind file handle and volume.",
+    "native_io": "src/data/direct_file.cpp: CREATE_NEW exclusive, FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED. Check volume and handle alignment, complete each ReadFile/WriteFile; no explicit FlushFileBuffers or FILE_FLAG_WRITE_THROUGH. Audit stream flush is separate. No claim of power-loss persistence or individual NAND-media service time."
+  },
+  "gpu": {
+    "source": "integrations/real_gpu in the same Git tree", "device": "NVIDIA GeForce RTX 5070", "uuid": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+    "driver": "616.56", "compute_capability": "12.0", "cuda": "13.0.88", "toolkit": "D:/HBF-Sim/HBFLab/tools/cuda-13.0.2-m0",
+    "cuda_arch": "120-real", "ptx_arch": "compute_120", "generator": "Ninja", "configuration": "Release",
+    "build_dir": "gpu/build-02", "original_attempt": "gpu/build", "preflight": "gpu/profile.json",
+    "retry_binding": "gpu/build-binding-02.json", "required_names": "gpu/expected.json",
+    "case_allocations_and_timeouts": "gpu/case-protocol-v2.json", "mapped_probe_bytes": 4096, "device_probe_bytes": 4096,
+    "r5_trigger": "Before first new two-backend client run, bind candidate, actual device, mapped/device/staging allocations, slots, case argv, limits and fences in a new run. This R0 baseline used the original client and its original guards."
+  },
+  "protocol": {
+    "budget": "validation/ram-r0/budgets.json", "clocks": "validation/ram-r0/clock-schema.json",
+    "owners_and_publication": "validation/ram-r0/contract-mapping.md",
+    "fixtures": "validation/ram-r0/fixtures/design.json", "fixture_hashes": "validation/ram-r0/fixtures/manifest.json",
+    "model_config": "acceptance/p0/fixtures/small.ini", "model_fixture_overrides": "per case in fixture design and frozen model CLI argv",
+    "model_tick_ps": 1, "model_page_bytes": 4096, "model_sector_bytes": 64, "page_sectors": 64,
+    "gpu_parent_bytes": 512, "gpu_lane_bytes": 16, "chain_step_bytes": 8, "byte_oracle_cross_page_length": 97,
+    "faults": "Normal case has no injection; specific late/short/error/cancel/retention inputs are in F-LATE/F-FAIL/F-MODEL. R0 exercises protocol inputs, old reference implementations and admission. RAM fault injection binds to an implemented RAM executor at R2/R3.",
+    "run_rule": "New config or attempt gets a new receipt. Preserve failures. On timeout isolate affected session, identify owned processes and device/native-event terminal state, then reuse or resume."
+  }
+}

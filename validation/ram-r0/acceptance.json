@@ -1,0 +1,268 @@
+{
+  "stage": "R0",
+  "gate": "GR0",
+  "stage_status": "ACCEPTED",
+  "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+  "raw_root": "E:/SSD_Access/experiments/ram-r0-20261126",
+  "items": [
+    {
+      "acceptance_id": "RAM01",
+      "owner_task": "T-R0-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "source-01"
+      ],
+      "actual_commands": [
+        "CMD-SOURCE"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0,
+        128
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "source_and_build": "PASS",
+        "historical_inheritance": "PASS"
+      },
+      "raw_artifacts": [
+        "source-01/source-manifest.json",
+        "source-01/inheritance.json",
+        "source-01/commands.json"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "347 tracked blobs verified, absent Git object rejected; history inputs verified separately"
+    },
+    {
+      "acceptance_id": "RAM02",
+      "owner_task": "T-R0-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "cpu-r0-admit-001",
+        "cpu-r0-volume-receipt-001",
+        "gpu/admit",
+        "cpu-r0-audit-001",
+        "gpu/physical-and-build-audit"
+      ],
+      "actual_commands": [
+        "CMD-DISCOVER"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0,
+        1
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "CPU": "PASS",
+        "physical_SSD": "PASS",
+        "GPU": "PASS"
+      },
+      "raw_artifacts": [
+        "cpu/cpu-r0-admit-001/admission.json",
+        "cpu/volume.json",
+        "gpu/ssd-volume.json",
+        "gpu/cuda-probe.log",
+        "cpu/cpu-r0-audit-001/native-summary.json",
+        "gpu/physical-and-build-audit.json"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "CPU/SSD valid readback; bad directory refused; real CUDA mapped round trip and invalid-device rejection"
+    },
+    {
+      "acceptance_id": "RAM03",
+      "owner_task": "T-R0-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "cpu-r0-discover-001",
+        "cpu-r0-test-001",
+        "gpu/build-02",
+        "gpu130",
+        "gpu-ssd6",
+        "ptx17",
+        "frontend-cpu",
+        "frontend-physical"
+      ],
+      "actual_commands": [
+        "CMD-DISCOVER"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0,
+        8
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 769,
+      "executed": 769,
+      "passed": 769,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "CPU": "PASS",
+        "physical_SSD": "PASS",
+        "GPU": "PASS",
+        "PTX": "PASS"
+      },
+      "raw_artifacts": [
+        "cpu/cpu-r0-test-001/cpu.xml",
+        "gpu/frontend-cpu.xml",
+        "gpu/frontend-physical.xml",
+        "gpu/gpu-ssd6.xml",
+        "gpu/gpu130.xml",
+        "gpu/ptx17.xml",
+        "cpu/cpu-r0-discover-001/empty-selection.log",
+        "gpu/empty-negative.log",
+        "cpu/cpu-r0-audit-001/negative.json",
+        "gpu/missing-negative.json"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "Exact required names, terminal exit, zero skip in every suite; no historical exclusions"
+    },
+    {
+      "acceptance_id": "RAM04",
+      "owner_task": "T-R0-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "protocol-03"
+      ],
+      "actual_commands": [
+        "CMD-CONTRACT"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0,
+        1
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "contract_freeze": "PASS"
+      },
+      "raw_artifacts": [
+        "protocol-03/commands.jsonl",
+        "protocol-03/positive.log",
+        "protocol-03/wrong-version.log",
+        "protocol-03/Device.log",
+        "protocol-03/unknown-backend.log"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "K01-K16, CPU/GPU publication linearization, ownership; unsupported profile rejected before submit"
+    },
+    {
+      "acceptance_id": "RAM05",
+      "owner_task": "T-R0-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "protocol-03",
+        "cpu-r0-freeze-001",
+        "gpu/freeze",
+        "gpu/build-02"
+      ],
+      "actual_commands": [
+        "CMD-BUDGET"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "CPU": "PASS",
+        "physical_SSD": "PASS",
+        "GPU_baseline": "PASS"
+      },
+      "raw_artifacts": [
+        "protocol-03/positive.log",
+        "cpu/cpu-freeze.json",
+        "gpu/profile.json",
+        "gpu/case-protocol-v2.json",
+        "gpu/build-binding-02.json"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "Finite R0 bounds, original case-specific allocations, separate clocks, request and close drains; new R5 run must bind its own actual hardware config before use"
+    },
+    {
+      "acceptance_id": "RAM06",
+      "owner_task": "T-R0-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": "source-01/source-manifest.json",
+      "run_ids": [
+        "fixture-run-008",
+        "model-check-005"
+      ],
+      "actual_commands": [
+        "CMD-FIXTURE"
+      ],
+      "command_registry": "command-registry.json",
+      "exit_codes": [
+        0,
+        1,
+        2
+      ],
+      "terminal_detail": "See individual process receipts for each invocation, including rejected negatives and failed attempts.",
+      "counts_unit": "CTest cases allocated once to RAM03; all other rows use protocol, source or fixture checks",
+      "discovered": 0,
+      "executed": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "subitems": {
+        "fixtures": "PASS",
+        "coverage": "PASS"
+      },
+      "raw_artifacts": [
+        "fixtures/fixture-run-008/payloads/manifest.json",
+        "fixtures/fixture-run-008/verify.log",
+        "fixtures/model-check-005/model-checks.json",
+        "fixtures/fixture-run-008/inputs.json",
+        "fixtures/model-check-005/inputs.json"
+      ],
+      "independent_review": "independent-review-01/review-evidence-01.json",
+      "basis": "6 fixture families, 34 payloads, 6 original CLI model cases, four oracle mutations rejected; 48 acceptance IDs / 32 owner tasks"
+    }
+  ],
+  "next_task": "T-R1-01",
+  "later_stages": "NOT_STARTED",
+  "gate_decision": "ACCEPTED",
+  "independent_verdict": {
+    "path": "independent-review-01/verdict.json",
+    "bytes": 2770,
+    "sha256": "7b82701d2c1300b751c8f01b7110c0101e92d977e67a03525de424d04610133d"
+  },
+  "reviewed_input": "independent-review-01/acceptance-before-decision.json"
+}

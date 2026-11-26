@@ -1,0 +1,86 @@
+{
+  "revision": "R0.4",
+  "F-BYTES": {
+    "objects": [1, 2], "versions": [17, 18], "pages_per_object": 2,
+    "page_bytes": 4096, "sector_bytes": 64,
+    "seed_ascii": "EventLab-R0.1/bytes/",
+    "span": {"object": 1, "version": 17, "start": 4079, "bytes": 97}
+  },
+  "F-MODEL": {
+    "config": "acceptance/p0/fixtures/small.ini",
+    "tick_ps": 1,
+    "initial": "Fresh Host, core and address space for each case. No Pending, valid Cache tag or program history.",
+    "feedback": "Exogenous arrivals use at=<ps>; after=<id> is the model's own public logical completion. Source/version expectations below are observations, never selectors. Physical ACK/release must not shift this input; callbacks that actually change the model need separate recorded R4 replay inputs.",
+    "cases": [
+      {
+        "name": "capture-nand", "overrides": ["host.write_mode=burst4096"],
+        "workload": ["WRITE 1 0 4096 content=17", "READ 2 0 64 after=1 expect=17"],
+        "expected": {"reads": [[2, "Nand", 17, 0, 64]], "writes_success": [1]},
+        "reason": "The completed page has no cache tag before the first read. Bind independent object 1/page 0/version 17; after successful capture overwrite the caller outside the model."
+      },
+      {
+        "name": "pending", "overrides": [],
+        "workload": ["WRITE 1 0 64 content=17", "READ 2 0 64 at=100000 expect=17", "READ 3 64 64 at=110000", "WRITE 4 64 4032 at=500000 content=17"],
+        "expected": {"reads": [[2, "Pending", 17, 0, 64], [3, "PendingWriteMissing", null, 64, 0]], "writes_success": [1, 4]},
+        "reason": "Only slot 0 has arrived. The read of slot 1 fails even though the remainder of this generation will arrive later."
+      },
+      {
+        "name": "cold-then-cache", "overrides": ["host.write_mode=burst4096"],
+        "workload": ["WRITE 1 0 4096 content=17", "READ 2 0 64 after=1 expect=17", "READ 3 64 64 after=2 expect=17"],
+        "expected": {"reads": [[2, "Nand", 17, 0, 64], [3, "Cache", 17, 64, 64]]},
+        "reason": "The cold sense fills the page cache. With no intervening eviction or rewrite the subsequent sector of the same page hits."
+      },
+      {
+        "name": "late-retire", "overrides": ["host.write_mode=burst4096"],
+        "workload": ["WRITE 1 0 4096 content=17", "READ 2 64 64 after=1 expect=17", "WRITE 3 0 4096 at=2000000 content=18", "READ 4 64 64 after=3 expect=18"],
+        "expected": {"reads": [[2, "Nand", 17, 64, 64], [4, "Nand", 18, 64, 64]]},
+        "reason": "The first cold sense fixes v17; the legal rewrite invalidates its tag. Hold the physical source read before submission until the rewrite, using independent ownership as in tests/read_interleavings.cpp::invalidation_case."
+      },
+      {
+        "name": "recovery-full", "overrides": ["host.write_mode=burst4096", "host.retained_fragments=128", "host.max_resident_fragments=128", "host.recovery.max_replay_passes=1", "faults.fail_sequence=[1]"],
+        "workload": ["WRITE 1 0 4096 content=17", "WRITE 2 4096 4096 at=2000000 content=17"],
+        "expected": {"writes_success": [1, 2], "program_outcomes": ["Success", "ProgramFail", "Success", "Success"], "replay_passes": 1},
+        "reason": "The failed second program needs both 64-fragment pages of this block. New recovery attempts carry the original bytes, page 0 then page 1."
+      },
+      {
+        "name": "recovery-missing", "overrides": ["host.write_mode=burst4096", "host.retained_fragments=127", "host.max_resident_fragments=128", "host.recovery.max_replay_passes=1", "faults.fail_sequence=[1]"],
+        "workload": ["WRITE 1 0 4096 content=17", "WRITE 2 4096 4096 at=2000000 content=17"],
+        "expected": {"writes_success": [1], "terminal_failure": [2, "MissingRecoveryData"], "missing": [0, 0], "replay_passes": 0},
+        "reason": "The oldest fragment, page 0/slot 0, was evicted. The retained old physical page does not grant replay authority."
+      }
+    ]
+  },
+  "F-LATE": {
+    "fixture_page": {"object": 1, "page": 0, "old": 17, "new": 18, "offset": 64, "bytes": 64},
+    "retire": {"existing_gate": "ReadLifecycle::hold_reads before source submit; run invalidation_case variant with a cold Nand or warmed Cache", "ordered": ["select-v17", "pin-v17", "hold-before-read-submit", "legal-v18-rewrite", "release-gate", "action-read-v17", "deliver-old-bytes"], "forbidden": "Reuse the old allocation while its action or result owns a reference."},
+    "issued": {"ssd_gate": "SsdStore::pause_after_issue(true) / wait_issued; worker holds the job, before execute and native submit", "ram_gate": "TO_IMPLEMENT: after acquiring the job reference, before dereference/memcpy", "ordered": ["fix-source", "pin", "worker-issued", "gate-held", "cancel-before-publish", "release-gate", "physical-terminal", "release-job-ref"], "forbidden": ["native-submit or RAM copy at gate-held", "source reuse before physical-terminal", "late success publish after accepted cancel"]},
+    "single_worker": "Release the issued worker before waiting for any other action queued behind it. The legal rewrite uses the separate pre-submit hold."
+  },
+  "F-GPU": {
+    "content_bytes": 4096, "parent_bytes": 512, "lanes": 32, "lane_bytes": 16,
+    "word_format": "little-endian uint32", "word_A": "4096 + word_index", "word_B": "73728 + 17 * word_index",
+    "word_result": "uint32((word XOR 0x9e3779b9) + lane)",
+    "runs": ["RAM-A", "RAM-B", "SSD-A", "SSD-B"],
+    "original_device": "Restore A before each run. Allocate and read B through the backend for B conditions. Compare every word and all eight 512-byte parents."
+  },
+  "F-CHAIN": {
+    "records": 512, "stride": 64, "fields": "uint32 next, uint32 value; little-endian",
+    "next": "(record_index + 80) modulo 512", "value": "17 + 257 * record_index", "padding_byte": 165,
+    "alternate": "only set record 0 next to 160", "counts": [1, 16], "steps": 8,
+    "start": "chain ID", "acc_init": "2166136261 XOR chain", "acc_step": "uint32((acc XOR value) * 16777619 + next)",
+    "address": "base + record_index * 64", "read_bytes": 8
+  },
+  "F-FAIL": {
+    "cases": [
+      {"input": "Set one external result credit; keep first published result unconsumed; offer a second read", "expect": ["Backpressured", "unchanged model/tracked allocations", "consume first", "retry accepted once"]},
+      {"input": "Inject model program outcome sequence [1] with 128 retained fragments", "expect": ["recoverable ProgramFail", "F-MODEL/recovery-full", "one public success per write"]},
+      {"input": "Repeat at 127 retained fragments", "expect": ["F-MODEL/recovery-missing", "MissingRecoveryData", "zero replay passes", "no bytes for failed request"]},
+      {"input": "Set SsdFault::ShortRead on a 4096-byte read; let the aligned OS read finish successfully", "expect": ["native submit 4096", "native complete actual 4096 Ok", "injected completion actual 2048 ShortIo for same job/action/extent", "BackendError", "zero success publish"]},
+      {"input": "Set SsdFault::ShortWrite on a 4096-byte write; let the aligned OS write finish successfully", "expect": ["native submit 4096", "native complete actual 4096 Ok", "injected completion actual 2048 ShortIo for same job/action/extent", "BackendError", "no published successful commit despite full native write"]},
+      {"input": "Inject RAM executor terminal read or write error independently before copy", "expect": ["BackendError", "no successful bytes or commit", "release all action references after completion"]},
+      {"input": "Cancel admitted request before queue, after worker issue, or after payload ready but before publish", "expect": ["Cancelled", "zero successful publish", "finish actual in-flight jobs with original references"]},
+      {"input": "Cancel after publish but before claim, and again with claimed/consuming result", "expect": ["TooLate", "one original publish", "slot unavailable until ACK/fence and last use"]},
+      {"input": "After old generation finishes, deliver a duplicate success then an old ticket completion against a reused slot", "expect": ["no new success", "no mutation or consumption of new generation", "close-owned job/ref/backing zero"]}
+    ]
+  }
+}

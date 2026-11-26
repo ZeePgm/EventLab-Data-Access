@@ -1,0 +1,71 @@
+{
+  "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+  "suites": {
+    "cpu-ssd": {
+      "discovered": 539,
+      "executed": 539,
+      "passed": 539,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "cpu/tests.json",
+      "junit": "cpu/cpu-r0-test-001/cpu.xml",
+      "junit_sha256": "7f05a49f0c4e6378baa0c50b04de0e53daf583fae14c48094e89a3d2feac84af"
+    },
+    "frontend-cpu": {
+      "discovered": 75,
+      "executed": 75,
+      "passed": 75,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "gpu/frontend-cpu-discovery.log",
+      "junit": "gpu/frontend-cpu.xml",
+      "junit_sha256": "fff6408bf84c1bd62efd34b8f1541dc2933b6cc61b8f136ceb11ff3472bf056c"
+    },
+    "frontend-physical": {
+      "discovered": 2,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "gpu/frontend-physical-discovery.log",
+      "junit": "gpu/frontend-physical.xml",
+      "junit_sha256": "4543c21dd8747ee77268c869b67b3909dc943cca5937e3d6a01465d47f3e4dbd"
+    },
+    "gpu-ssd6": {
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "gpu/gpu-ssd6-discovery.log",
+      "junit": "gpu/gpu-ssd6.xml",
+      "junit_sha256": "909db4e931a9d0a12d73e7bf03d59d3052a5c56953ff4a3e2dd064a9ea83a230"
+    },
+    "gpu130": {
+      "discovered": 130,
+      "executed": 130,
+      "passed": 130,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "gpu/gpu130-discovery.log",
+      "junit": "gpu/gpu130.xml",
+      "junit_sha256": "b57b5cb9d032b62ef9d42cf7551d7b8c8d9b5124ff67bb14b8181b6e066eae55"
+    },
+    "ptx17": {
+      "discovered": 17,
+      "executed": 17,
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "discovery": "gpu/ptx17-discovery.log",
+      "junit": "gpu/ptx17.xml",
+      "junit_sha256": "07d2b3b7083b9353eb632ee84640c1ff6480a8641942fc43e695bdcf1e8c76b0"
+    }
+  },
+  "count_by": "suite+case on the recorded build/run",
+  "actual_testcase_total": 769,
+  "distinct_case_names": 769,
+  "top_level_physical_ssd": 23,
+  "top_level_other": 516,
+  "before_change": true
+}

@@ -1,0 +1,46 @@
+{
+  "profile": "r0-protocol-v1",
+  "scope": "R0 fixture preparation and the worked 64-byte Host read. Design caps for a future implementation are admission requirements, not measurements of that implementation. Original regression cases retain their own compiled limits.",
+  "geometry": {"host_channels": 1, "dies_per_channel": 1, "banks_per_die": 1, "logical_blocks_per_bank": 4, "spare_blocks_per_bank": 1, "pages_per_block": 4, "page_bytes": 4096, "sector_bytes": 64, "tick_ps": 1, "zone_size_dlus": 4},
+  "logical": {"modeled_bytes": 65536, "maximum_registered_range_bytes": 32768, "maximum_registration_count": 2},
+  "working_profile": {
+    "regions_bytes": {"InputRetention": 32768, "Pending": 32768, "Nand": 65536, "Cache": 8192, "Temporary": 8192},
+    "region_backing_bytes": 147456,
+    "extent_handles_live_generations": 36,
+    "jobs_including_queued_and_issued": 8,
+    "workers": 1,
+    "aligned_stage_pages": 8,
+    "working_pages": 8,
+    "snapshot_bytes": 32768,
+    "retention_fragment_bindings": 128,
+    "read_parent_slots": 16,
+    "read_fragment_descriptors": 128,
+    "host_result_bytes": 8192,
+    "write_tickets": 16,
+    "version_descriptors": 256,
+    "audit_buffer_bytes": 65536,
+    "host_payload_and_audit_ceiling_bytes": 319488,
+    "gpu_delivery_bytes_in_cpu_worked_case": 0
+  },
+  "fixture_artifacts": {"byte_input_bytes": 32768, "gpu_A_bytes": 4096, "gpu_B_bytes": 4096, "chain_bytes_each": 32768, "chain_images": 2},
+  "timeouts": {"protocol_check_s": 30, "source_subcommand_s": 60, "request_drain_s": 10, "unregister_close_s": 30},
+  "old_test_parameters": {
+    "case_specific_binding": "Frozen argv and source, CTest discovery and build configuration determine each legacy case. No global replacement of its limits.",
+    "cpu_ssd_example": "tests/read_test_support.hpp::storage/Session: five regions x 20 pages = 409600 file bytes, jobs=32, buffers=32, working_pages=32, one worker, capture=1048576, max_tickets=256, generations_per_page=3, reads=256 parents/4096 fragments. Default geometry in config(channels=1) has 131072 logical bytes.",
+    "gpu_example": "integrations/real_gpu/tests/gpu_ssd_live_fixture.hpp::disk_config/options: 8,8,9,4,2 pages; 8 jobs, 8 buffers, 8 working pages; default 2 return slots, 1 s request timeout, time_scale=1. Per-case overrides are preserved.",
+    "outer_limits": "CPU and GPU external freeze/profile receipts bind run deadlines, free-space and log limits; R5 binds the new two-backend GPU run before its use."
+  },
+  "steady_state": {
+    "request_drain": {"outstanding_jobs": 0, "request_references": 0, "unconsumed_results": 0},
+    "allowed_resident": ["registered live ranges and initialized NAND generation", "current bank cache", "retention entries named by model", "declared allocator/worker pool"],
+    "unregister_close": {"session_references": 0, "backing_bytes": 0, "jobs": 0, "return_slots_in_use": 0},
+    "unknown_completion": "quarantine session and prohibit reuse until native IO/process exit and applicable CUDA event/fence are observed"
+  },
+  "accounting": {
+    "backing": "Per unique allocation/generation charge reserved payload capacity once; record all slices/owners separately. This cap excludes runtime metadata, alignment padding, OS allocator cost and working set; record those separately. Clone/intermediate allocs are charged in their class until release.",
+    "retention": "Retained slices alias captured inputs where they share an allocation. Any distinct retention-region copy consumes the InputRetention budget.",
+    "materialization": "Track reserve, commit/touch if observable, materialize/valid range, allocation size, copy bytes, last-reference release. Reject reads from unmaterialized ranges unless legal initialization has completed.",
+    "os": "Sample process working set and private commit separately. Neither equals valid data bytes. This phase sets protocol bounds and does not claim measured RAM backend RSS, peaks or drain.",
+    "gpu": "For legacy tests use their actual pinned/mapped delivery allocation and case slot count. New Host RAM and SSD-to-GPU test configuration must budget pinned/mapped, device and DMA staging independently before R5 runs."
+  }
+}

@@ -1,0 +1,2583 @@
+{
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-r0-20261126",
+  "entries": [
+    {
+      "command_id": "CMD-SOURCE",
+      "purpose": "R0 本地 Git、来源字节和旧证据；最终候选另行绑定",
+      "status": "BOUND",
+      "coverage": [
+        "RAM01",
+        "RAM43"
+      ],
+      "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+      "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+      "actual": [
+        {
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "validation/ram-r0/source.py",
+            "E:/SSD_Access/experiments/ram-r0-20261126/source-01"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "exit_code": 0,
+          "raw": "source-01",
+          "terminal": "foreground interpreter exited",
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD^{tree}"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "status",
+            "--porcelain=v2",
+            "--branch",
+            "--untracked-files=normal"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "remote",
+            "-v"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "worktree",
+            "list",
+            "--porcelain"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "ls-tree",
+            "-r",
+            "ada0d24642afb6703f7097808d19401f0ca1970a"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\HBF-EventLab",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "c8f06ff2aaf056b1fb6977d936c8a1f99b988ab9^{commit}"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-migration-backup\\restore-check.git",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "1fd138d09267bbc281711f9c3bb8564744be0f20^{commit}"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "41b9f736164c8517c35aaafb6743a803bf656257^{commit}"
+          ],
+          "exit_code": 128,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\HBF-EventLab",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "41b9f736164c8517c35aaafb6743a803bf656257^{commit}"
+          ],
+          "exit_code": 128,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-migration-backup\\GPU_RA.git",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "41b9f736164c8517c35aaafb6743a803bf656257^{commit}"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "cat-file",
+            "-e",
+            "0000000000000000000000000000000000000000^{commit}"
+          ],
+          "exit_code": 128,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        },
+        {
+          "receipt": "source-01/commands.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "evidence/verify.py"
+          ],
+          "exit_code": 0,
+          "timeout_s": 60,
+          "run_bindings": [
+            "repo/validation/ram-r0/source.py",
+            "raw/source-01/source-manifest.json"
+          ]
+        }
+      ],
+      "env": "Per execution receipt; CPU defaults in cpu/cpu-freeze.json; GPU PATH and CUDA_VISIBLE_DEVICES in gpu/commands.jsonl; other probes inherit host environment.",
+      "device": "CPU",
+      "expected": [
+        "source-01/source-manifest.json"
+      ],
+      "terminal": "Per-command timeout and exit in process receipts. Nonzero expected negatives and failed attempts remain distinguishable."
+    },
+    {
+      "command_id": "CMD-DISCOVER",
+      "purpose": "R0 原 CPU/SSD/GPU/PTX/前端配置、构建、发现、准入及基线；含失败及负例",
+      "status": "BOUND",
+      "coverage": [
+        "RAM02",
+        "RAM03",
+        "RAM12",
+        "RAM30",
+        "RAM36",
+        "RAM42",
+        "RAM44"
+      ],
+      "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+      "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+      "actual": [
+        {
+          "receipt": "cpu/cpu-r0-admit-001/commands.jsonl",
+          "run_id": "cpu-r0-admit-001",
+          "label": "invalid-directory",
+          "argv": [
+            "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.EXE",
+            "-NoProfile",
+            "-File",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\acceptance\\ssd_volume.ps1",
+            "-Directory",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\ssd\\cpu-r0-admit-001\\absent"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676990.0522327,
+          "duration_s": 0.6090000001713634,
+          "timeout_s": 30,
+          "pid": 17460,
+          "exit_code": 1,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "invalid-directory.log",
+          "log_bytes": 335,
+          "log_sha256": "a17c7f26cd5e4258bb0c5dc0aa28c04cdf597a092143fc4d8b52a94cf9717eb6",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-audit-001/commands.jsonl",
+          "run_id": "cpu-r0-audit-001",
+          "label": "commit",
+          "argv": [
+            "git.exe",
+            "rev-parse",
+            "HEAD"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677322.8737965,
+          "duration_s": 0.21899999980814755,
+          "timeout_s": 15,
+          "pid": 38316,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "commit.log",
+          "log_bytes": 41,
+          "log_sha256": "f14b0d0c95bc9f22e64df1a2538815ac3c76c6ff044a2753ddb80dcad1fceff3",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-audit-001/commands.jsonl",
+          "run_id": "cpu-r0-audit-001",
+          "label": "tree",
+          "argv": [
+            "git.exe",
+            "rev-parse",
+            "HEAD^{tree}"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677323.083629,
+          "duration_s": 0.20300000021234155,
+          "timeout_s": 15,
+          "pid": 21880,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "tree.log",
+          "log_bytes": 41,
+          "log_sha256": "c7cf71df604ef1ab2478c40dceb9cc6e833e5ec4b7d7209c997d53505b924047",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-audit-001/commands.jsonl",
+          "run_id": "cpu-r0-audit-001",
+          "label": "tracked-changes",
+          "argv": [
+            "git.exe",
+            "status",
+            "--porcelain",
+            "--untracked-files=no"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677323.291606,
+          "duration_s": 0.2029999999795109,
+          "timeout_s": 15,
+          "pid": 20760,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "tracked-changes.log",
+          "log_bytes": 0,
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-build-001/commands.jsonl",
+          "run_id": "cpu-r0-build-001",
+          "label": "build",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+            "--build",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "--config",
+            "Release",
+            "--parallel",
+            "4"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676911.0100813,
+          "duration_s": 144.35900000017136,
+          "timeout_s": 1800,
+          "pid": 15488,
+          "exit_code": 1,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "build.log",
+          "log_bytes": 89,
+          "log_sha256": "37e28b1da12b10dc0fc07f9d9948dcfb67c4856b0ef680f75509884750620feb",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-build-002/commands.jsonl",
+          "run_id": "cpu-r0-build-002",
+          "label": "build",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+            "--build",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "--config",
+            "Release",
+            "--parallel",
+            "4"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677073.8359435,
+          "duration_s": 53.625,
+          "timeout_s": 1800,
+          "pid": 18884,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "build.log",
+          "log_bytes": 11728,
+          "log_sha256": "5be06ede2e504b68214cb7eee69e5dd8a31e3659043ad650cb17b165abd0f6fb",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-configure-001/commands.jsonl",
+          "run_id": "cpu-r0-configure-001",
+          "label": "configure",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+            "-S",
+            "E:\\SSD_Access\\EventLab-SSD-Access",
+            "-B",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "-G",
+            "Visual Studio 17 2022",
+            "-A",
+            "x64",
+            "-DCMAKE_GENERATOR_INSTANCE=C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools",
+            "-DBUILD_TESTING=ON",
+            "-DPython3_EXECUTABLE=C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-DHBF_EVENTLAB_SSD_ACCEPTANCE_ROOT=E:/SSD_Access/experiments/ram-r0-20261126/cpu/ssd"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676892.6848915,
+          "duration_s": 4.016000000061467,
+          "timeout_s": 240,
+          "pid": 9860,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "configure.log",
+          "log_bytes": 868,
+          "log_sha256": "c0d5eeb34dd9f7fdd99cdb24f10e445886906f35b9ea18efaa8b91d4600e953f",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-discover-001/commands.jsonl",
+          "run_id": "cpu-r0-discover-001",
+          "label": "tests",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "-C",
+            "Release",
+            "--show-only=json-v1"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677146.298784,
+          "duration_s": 0.4059999999590218,
+          "timeout_s": 120,
+          "pid": 37320,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "tests.log",
+          "log_bytes": 379477,
+          "log_sha256": "3c97fee927ba85ff1656b9eaa21079cd8c9fd45dfaf54f6276d5201c206dfbcb",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-discover-001/commands.jsonl",
+          "run_id": "cpu-r0-discover-001",
+          "label": "empty-selection",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "-C",
+            "Release",
+            "-R",
+            "^RAM_R0_INTENTIONALLY_ABSENT$",
+            "--no-tests=error"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677146.7211146,
+          "duration_s": 0.2029999999795109,
+          "timeout_s": 30,
+          "pid": 27396,
+          "exit_code": 8,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "empty-selection.log",
+          "log_bytes": 401,
+          "log_sha256": "f64c0d5f433cf46c48a7cc962ebe013e10a29daf3575681e3c715405e873963b",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-freeze-001/commands.jsonl",
+          "run_id": "cpu-r0-freeze-001",
+          "label": "cmake-version",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+            "--version"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676877.7825835,
+          "duration_s": 0.2029999999795109,
+          "timeout_s": 15,
+          "pid": 11460,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "cmake-version.log",
+          "log_bytes": 97,
+          "log_sha256": "02282b1eefbb0dd98bd4578caa8861cc2de062ebcbef435bace0359683bbfa57",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-freeze-001/commands.jsonl",
+          "run_id": "cpu-r0-freeze-001",
+          "label": "ctest-version",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--version"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676877.9988623,
+          "duration_s": 0.21899999980814755,
+          "timeout_s": 15,
+          "pid": 40048,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "ctest-version.log",
+          "log_bytes": 97,
+          "log_sha256": "a1f1a612ac841f12ccc139b534f734d054a3c12b13186dc706bc385b662fa1ac",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-freeze-001/commands.jsonl",
+          "run_id": "cpu-r0-freeze-001",
+          "label": "python-version",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "--version"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795676878.2159567,
+          "duration_s": 0.2190000000409782,
+          "timeout_s": 15,
+          "pid": 9596,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "python-version.log",
+          "log_bytes": 16,
+          "log_sha256": "6a5d9f6462ca5dfc6788cfd216ba579fffd7875776ab9d9b35659be78858f73a",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-test-001/commands.jsonl",
+          "run_id": "cpu-r0-test-001",
+          "label": "ctest",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build",
+            "-C",
+            "Release",
+            "--tests-from-file",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\required.txt",
+            "--no-tests=error",
+            "-j",
+            "1",
+            "--timeout",
+            "120",
+            "--output-on-failure",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\cpu-r0-test-001\\cpu.xml"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677157.997056,
+          "duration_s": 32.812999999849126,
+          "timeout_s": 1200,
+          "pid": 42808,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "ctest.log",
+          "log_bytes": 72599,
+          "log_sha256": "e01631b30faf78d410d03b3f478cbe3ec0341603276b4334b08d608b8ea84019",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "cpu/cpu-r0-volume-receipt-001/commands.jsonl",
+          "run_id": "cpu-r0-volume-receipt-001",
+          "label": "volume",
+          "argv": [
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+            "-NoProfile",
+            "-File",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\acceptance\\ssd_volume.ps1",
+            "-Directory",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\ssd"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "started_epoch_s": 1795677266.045724,
+          "duration_s": 2.0159999998286366,
+          "timeout_s": 30,
+          "pid": 28828,
+          "exit_code": 0,
+          "terminal": "process-wait-returned",
+          "interruption": null,
+          "log": "volume.log",
+          "log_bytes": 462,
+          "log_sha256": "8db8bdffd4d250361c90448a17594abb1d94d80c5913861a2169ff6d6008770d",
+          "run_bindings": [
+            "raw/cpu/cpu-freeze.json",
+            "raw/cpu/required.txt"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "source",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "git",
+            "rev-parse",
+            "HEAD",
+            "HEAD^{tree}"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676939.483218,
+          "host_elapsed_s": 0.20434850011952221,
+          "pid": 30748,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "source.log",
+          "sha256": "8c4abe6fc10aa7e0886a8cc2ffe351028cab22ed0bf05e36515ef834f7fcf44d",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "admit-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676952.5585518,
+          "host_elapsed_s": 0.20342439995147288,
+          "pid": 22948,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "admit-device.log",
+          "sha256": "6a6cb98be22b1c7a9187ab59e5e7d9201cd5366873a01ec6b52981fe2af9a80f",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "driver",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=index,name,uuid,pci.bus_id,driver_version,compute_cap,memory.total,memory.free",
+            "--format=csv"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676952.767971,
+          "host_elapsed_s": 0.20364859979599714,
+          "pid": 27716,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "driver.log",
+          "sha256": "250285732bfe41ed010b2bd9ea77d254dbe2b3065dfbd4bd429ea6c79f0ac54c",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "nvcc-version",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\nvcc.exe",
+            "--version"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676952.9790037,
+          "host_elapsed_s": 0.20387039985507727,
+          "pid": 44692,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "nvcc-version.log",
+          "sha256": "6c5c0e459aabcbe71e55ea691b68e95fc1545815d5ff0f9f24cbee05e34e27ae",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "cmake-version",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe",
+            "--version"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676953.1852527,
+          "host_elapsed_s": 0.20432879985310137,
+          "pid": 37384,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "cmake-version.log",
+          "sha256": "02282b1eefbb0dd98bd4578caa8861cc2de062ebcbef435bace0359683bbfa57",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "ctest-version",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--version"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676953.39344,
+          "host_elapsed_s": 0.20393199985846877,
+          "pid": 20264,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "ctest-version.log",
+          "sha256": "a1f1a612ac841f12ccc139b534f734d054a3c12b13186dc706bc385b662fa1ac",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "cuda-probe",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\gpu\\probe.py",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64\\cudart64_13.dll"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676953.5986247,
+          "host_elapsed_s": 0.2053024999331683,
+          "pid": 38408,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "cuda-probe.log",
+          "sha256": "82613d866227c454b876458709311e65466c1af72ad5d01613c774ad7797a1a2",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "build-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676978.4840024,
+          "host_elapsed_s": 0.20392660005018115,
+          "pid": 4000,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "build-device.log",
+          "sha256": "42045e2e0409d2f9f2667111c017c24ea565500c5f5bcd24e263c7944bfb3420",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "native-build",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.EXE",
+            "-NoProfile",
+            "-File",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\integrations\\real_gpu\\build.ps1",
+            "-Target",
+            "cuda",
+            "-CudaRoot",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0",
+            "-Jobs",
+            "3",
+            "-Python",
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-CudaArchitectures",
+            "120-real",
+            "-PtxArchitecture",
+            "compute_120",
+            "-BuildDir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build",
+            "-BackendSource",
+            "E:\\SSD_Access\\EventLab-SSD-Access",
+            "-SsdAcceptanceRoot",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\ssd"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795676978.6919785,
+          "host_elapsed_s": 64.31866019987501,
+          "pid": 5428,
+          "exit_code": 1,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "native-build.log",
+          "sha256": "8aa166a0235a5aab6313d99be826096e692a008e2aa08ca7aebfcebcf61d207d",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "build-02-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677086.4572694,
+          "host_elapsed_s": 0.20341599988751113,
+          "pid": 45024,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "build-02-device.log",
+          "sha256": "71ce1c7000b2bb79e93f12caef9d4a8dab283150d0c881d060b87ba3e239f91f",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "native-build-02",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.EXE",
+            "-NoProfile",
+            "-File",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\integrations\\real_gpu\\build.ps1",
+            "-Target",
+            "cuda",
+            "-CudaRoot",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0",
+            "-Jobs",
+            "3",
+            "-Python",
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-CudaArchitectures",
+            "120-real",
+            "-PtxArchitecture",
+            "compute_120",
+            "-BuildDir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-BackendSource",
+            "E:\\SSD_Access\\EventLab-SSD-Access",
+            "-SsdAcceptanceRoot",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\ssd"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677086.665095,
+          "host_elapsed_s": 95.58525140001439,
+          "pid": 824,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "native-build-02.log",
+          "sha256": "d61dce166c20d03c49a34180e8b1d6f2d0bb1e9a72bed2ad71a6bdcf40afd0b5",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "all-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677206.1215174,
+          "host_elapsed_s": 0.4043076999951154,
+          "pid": 21132,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "all-discovery.log",
+          "sha256": "3c30534deab713d9371d1ed9d266c2608b422a580d75d47f1ea5f726b479aff9",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu130-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-L",
+            "^gpu$",
+            "-LE",
+            "^p6$",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677206.530745,
+          "host_elapsed_s": 0.20474130008369684,
+          "pid": 23920,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu130-discovery.log",
+          "sha256": "4313fe91d741a3bc51185e2f9803a0e12311e680295cbd85e298bbeb622e2d2d",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu-ssd6-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-L",
+            "^p6$",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677206.7420704,
+          "host_elapsed_s": 0.2039966001175344,
+          "pid": 17808,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu-ssd6-discovery.log",
+          "sha256": "79468017aa2fa4c0212b527e8b31881b0b6e5bdaeca8088f3673346387bf2fff",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "ptx17-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-R",
+            "^lab_(async_)?ptx_",
+            "-LE",
+            "^gpu$",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677206.9508765,
+          "host_elapsed_s": 0.20420549996197224,
+          "pid": 12304,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "ptx17-discovery.log",
+          "sha256": "923b59c4a265b863fcd7627b4fe44a580dbffbe0b1534a49994a9ddba8e006ff",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-physical-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-R",
+            "^data_lifecycle_(block_snapshot_epoch|frontend_read_spans)$",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677207.161537,
+          "host_elapsed_s": 0.2038049001712352,
+          "pid": 10504,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-physical-discovery.log",
+          "sha256": "4e1cb17233f6422f3ea65aa54cff811782df937f626aab8e83f2e873e201c1a5",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-cpu-discovery",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "--tests-from-file",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\frontend-cpu.txt",
+            "--show-only=json-v1"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677207.370777,
+          "host_elapsed_s": 0.20456530014052987,
+          "pid": 2936,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-cpu-discovery.log",
+          "sha256": "c2b9536dfc9eb1a1dda7b39fe200cb3212d74979760f4b18d8f1c584aae13667",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "empty-negative",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-R",
+            "^R0_absent_case_11626$",
+            "--no-tests=error"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677207.581331,
+          "host_elapsed_s": 0.20464059989899397,
+          "pid": 31696,
+          "exit_code": 8,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            8
+          ],
+          "failure": "",
+          "raw": "empty-negative.log",
+          "sha256": "f621e614793751823084fb19ce9ac6f7a55e85fc5f8c38d90c51cb96673f00b6",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu130-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677267.6635356,
+          "host_elapsed_s": 0.20377799984999,
+          "pid": 42152,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu130-device.log",
+          "sha256": "fbef469f6960ba85dd0cea08250bd36b56f60da4b75fd6366dd3338357141a76",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu130",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-L",
+            "^gpu$",
+            "-LE",
+            "^p6$",
+            "--no-tests=error",
+            "--parallel",
+            "1",
+            "--timeout",
+            "120",
+            "--verbose",
+            "--test-output-size-passed",
+            "1048576",
+            "--test-output-size-failed",
+            "1048576",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\gpu130.xml"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677267.8724442,
+          "host_elapsed_s": 24.849635599879548,
+          "pid": 24664,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu130.log",
+          "sha256": "729359b0c5f967fb774cdf9cd02710724c7a0124f0433aeb3dfe0b8aafa033fe",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/case-protocol-v2.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu-ssd6-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677292.8358603,
+          "host_elapsed_s": 0.20324639999307692,
+          "pid": 20920,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu-ssd6-device.log",
+          "sha256": "5f3fcfc9fd8f39acc7278a75896df445a2e9feb4a7f60056fb705fd76e85be14",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "gpu-ssd6",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-L",
+            "^p6$",
+            "--no-tests=error",
+            "--parallel",
+            "1",
+            "--timeout",
+            "120",
+            "--verbose",
+            "--test-output-size-passed",
+            "1048576",
+            "--test-output-size-failed",
+            "1048576",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\gpu-ssd6.xml"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677293.0447068,
+          "host_elapsed_s": 1.4064012998715043,
+          "pid": 25624,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "gpu-ssd6.log",
+          "sha256": "09a4d05afe3ef6986bc0dcc9c8d7956dd0a6b3f18588abc148f007e86e58bd6c",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/case-protocol-v2.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "ptx17-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677294.5629237,
+          "host_elapsed_s": 0.2034321001265198,
+          "pid": 44704,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "ptx17-device.log",
+          "sha256": "8b389ce8a39b87ebce95d5152f858025470bd7c217a30843c80ecd80a243790c",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "ptx17",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-R",
+            "^lab_(async_)?ptx_",
+            "-LE",
+            "^gpu$",
+            "--no-tests=error",
+            "--parallel",
+            "1",
+            "--timeout",
+            "120",
+            "--verbose",
+            "--test-output-size-passed",
+            "1048576",
+            "--test-output-size-failed",
+            "1048576",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\ptx17.xml"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677294.7712348,
+          "host_elapsed_s": 0.4039521000813693,
+          "pid": 41188,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "ptx17.log",
+          "sha256": "e8c92fc2c4de1e9449eef6f306a578a94439c4ebc847770fcdfce316a11cc5b2",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/case-protocol-v2.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-physical-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677295.2864373,
+          "host_elapsed_s": 0.20348799997009337,
+          "pid": 29904,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-physical-device.log",
+          "sha256": "8b389ce8a39b87ebce95d5152f858025470bd7c217a30843c80ecd80a243790c",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-physical",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "-R",
+            "^data_lifecycle_(block_snapshot_epoch|frontend_read_spans)$",
+            "--no-tests=error",
+            "--parallel",
+            "1",
+            "--timeout",
+            "120",
+            "--verbose",
+            "--test-output-size-passed",
+            "1048576",
+            "--test-output-size-failed",
+            "1048576",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\frontend-physical.xml"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677295.4924846,
+          "host_elapsed_s": 0.4049392999149859,
+          "pid": 16556,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-physical.log",
+          "sha256": "e9e707613f675f681f8141af1cf4efd66b15bcc66d212b0b84969cb907258410",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/case-protocol-v2.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-cpu-device",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "nvidia-smi",
+            "--query-gpu=uuid,compute_cap,memory.free",
+            "--format=csv,noheader,nounits"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677296.005621,
+          "host_elapsed_s": 0.20334300003014505,
+          "pid": 27196,
+          "exit_code": 0,
+          "timeout_seconds": 60,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-cpu-device.log",
+          "sha256": "b5a69d6507d6cac76d268812ad50045651a769f5051b5e324c5198ff70751385",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json"
+          ]
+        },
+        {
+          "receipt": "gpu/commands.jsonl",
+          "label": "frontend-cpu",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\ctest.exe",
+            "--test-dir",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\build-02",
+            "-C",
+            "Release",
+            "--tests-from-file",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\frontend-cpu.txt",
+            "--no-tests=error",
+            "--parallel",
+            "1",
+            "--timeout",
+            "120",
+            "--verbose",
+            "--test-output-size-passed",
+            "1048576",
+            "--test-output-size-failed",
+            "1048576",
+            "--output-junit",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\gpu\\frontend-cpu.xml"
+          ],
+          "env_changes": {
+            "CUDA_DEVICE_ORDER": "PCI_BUS_ID",
+            "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+            "PYTHONUTF8": "1",
+            "PYTHONDONTWRITEBYTECODE": "1",
+            "VSLANG": "1033"
+          },
+          "path_prepend": [
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+            "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+          ],
+          "started_unix": 1795677296.213095,
+          "host_elapsed_s": 2.0060656999703497,
+          "pid": 31320,
+          "exit_code": 0,
+          "timeout_seconds": 1200,
+          "expected_exit": [
+            0
+          ],
+          "failure": "",
+          "raw": "frontend-cpu.log",
+          "sha256": "9a9abaea9eee56d859ded32714c2668462d5a57b6851d871be4e8813a1e72895",
+          "run_bindings": [
+            "raw/gpu/profile.json",
+            "raw/gpu/expected.json",
+            "raw/gpu/case-protocol-v2.json",
+            "raw/gpu/build-binding-02.json"
+          ]
+        }
+      ],
+      "env": "Per execution receipt; CPU defaults in cpu/cpu-freeze.json; GPU PATH and CUDA_VISIBLE_DEVICES in gpu/commands.jsonl; other probes inherit host environment.",
+      "device": "CPU, E: physical NVMe, GPU UUID in run-profile.json",
+      "expected": [
+        "cpu/required.txt",
+        "gpu/expected.json"
+      ],
+      "terminal": "Per-command timeout and exit in process receipts. Nonzero expected negatives and failed attempts remain distinguishable."
+    },
+    {
+      "command_id": "CMD-CONTRACT",
+      "purpose": "R0 Host/physical-ssd 协议准入和不支持输入拒绝",
+      "status": "BOUND",
+      "coverage": [
+        "RAM04"
+      ],
+      "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+      "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+      "actual": [
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 73798000,
+          "exit_code": 0,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\positive.log",
+          "sha256": "521b5e0ad5296f658f842e31125c190348e867735292d5a6d73f364b7801285a",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--backend",
+            "unknown"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 68780300,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\unknown-backend.log",
+          "sha256": "041ddb6a2b9521334282aada5736d4034260741dbe66d075dad4dc9f461adda0",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--location",
+            "Device"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 69362800,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\Device.log",
+          "sha256": "e1b1a12545fc8b9a6b2f07aa6e6348729581a40005d4e0f06843837442f1631d",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--version",
+            "2"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 67147500,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\wrong-version.log",
+          "sha256": "817de3516278736db55abfe31f79b1e7f6ba3885f360788a2de4372ead3a2448",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        }
+      ],
+      "env": "Per execution receipt; CPU defaults in cpu/cpu-freeze.json; GPU PATH and CUDA_VISIBLE_DEVICES in gpu/commands.jsonl; other probes inherit host environment.",
+      "device": "CPU",
+      "expected": [
+        "protocol-03/positive.log"
+      ],
+      "terminal": "Per-command timeout and exit in process receipts. Nonzero expected negatives and failed attempts remain distinguishable."
+    },
+    {
+      "command_id": "CMD-BUDGET",
+      "purpose": "R0 数值、资源稳态、手算时间域及坏配置检查",
+      "status": "BOUND",
+      "coverage": [
+        "RAM05"
+      ],
+      "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+      "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+      "actual": [
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 73798000,
+          "exit_code": 0,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\positive.log",
+          "sha256": "521b5e0ad5296f658f842e31125c190348e867735292d5a6d73f364b7801285a",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--backend",
+            "unknown"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 68780300,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\unknown-backend.log",
+          "sha256": "041ddb6a2b9521334282aada5736d4034260741dbe66d075dad4dc9f461adda0",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--location",
+            "Device"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 69362800,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\Device.log",
+          "sha256": "e1b1a12545fc8b9a6b2f07aa6e6348729581a40005d4e0f06843837442f1631d",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        },
+        {
+          "receipt": "protocol-03/commands.jsonl",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/protocol.py",
+            "--version",
+            "2"
+          ],
+          "timeout_s": 30,
+          "host_elapsed_ns": 67147500,
+          "exit_code": 1,
+          "terminal": "wait returned",
+          "env_changes": {},
+          "raw": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\protocol-03\\wrong-version.log",
+          "sha256": "817de3516278736db55abfe31f79b1e7f6ba3885f360788a2de4372ead3a2448",
+          "run_bindings": [
+            "repo/validation/ram-r0/protocol.py",
+            "repo/validation/ram-r0/budgets.json",
+            "repo/validation/ram-r0/clock-schema.json"
+          ]
+        }
+      ],
+      "env": "Per execution receipt; CPU defaults in cpu/cpu-freeze.json; GPU PATH and CUDA_VISIBLE_DEVICES in gpu/commands.jsonl; other probes inherit host environment.",
+      "device": "CPU",
+      "expected": [
+        "protocol-03/positive.log"
+      ],
+      "terminal": "Per-command timeout and exit in process receipts. Nonzero expected negatives and failed attempts remain distinguishable."
+    },
+    {
+      "command_id": "CMD-FIXTURE",
+      "purpose": "R0 生成独立输入、验坏向量、在当前 CLI 上预检六个 F-MODEL 输入",
+      "status": "BOUND",
+      "coverage": [
+        "RAM06"
+      ],
+      "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+      "source": "ada0d24642afb6703f7097808d19401f0ca1970a",
+      "actual": [
+        {
+          "receipt": "fixtures/fixture-run-008/inputs.json",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/fixtures/run.py",
+            "vectors",
+            "E:/SSD_Access/experiments/ram-r0-20261126/fixtures/fixture-run-008"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "exit_code": 0,
+          "terminal": "foreground interpreter exited",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/generate.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\generate.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads"
+          ],
+          "env_overrides": {},
+          "pid": 2608,
+          "timeout_s": 30,
+          "elapsed_ns": 125000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "generate.log",
+          "log_sha256": "8baf161844fdcdb968daa87397dbfd0c6e86c99384f2fc19ba401c556899c0a2",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/reject-byte.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\verify.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads",
+            "--inject",
+            "byte"
+          ],
+          "env_overrides": {},
+          "pid": 44540,
+          "timeout_s": 30,
+          "elapsed_ns": 78000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 1,
+          "expected_exit": 1,
+          "log": "reject-byte.log",
+          "log_sha256": "98bae3d4c20fc0a2beb775a2624c31a9e87f9782ed7e509da053b49062a22fea",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/reject-fallback.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\verify.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads",
+            "--inject",
+            "fallback"
+          ],
+          "env_overrides": {},
+          "pid": 43104,
+          "timeout_s": 30,
+          "elapsed_ns": 78000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 1,
+          "expected_exit": 1,
+          "log": "reject-fallback.log",
+          "log_sha256": "7afaeb92d3b1aebfae7bfebb28e0934fb3949a46702fe5aadae324237b742850",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/reject-next.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\verify.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads",
+            "--inject",
+            "next"
+          ],
+          "env_overrides": {},
+          "pid": 43544,
+          "timeout_s": 30,
+          "elapsed_ns": 78000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 1,
+          "expected_exit": 1,
+          "log": "reject-next.log",
+          "log_sha256": "72e1d8f4fcd2ac0761f5bc1e2d25495a13d320118cb22a6253135882fa8860a0",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/reject-oracle-input.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\verify.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads",
+            "--inject",
+            "oracle-input"
+          ],
+          "env_overrides": {},
+          "pid": 25172,
+          "timeout_s": 30,
+          "elapsed_ns": 94000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 1,
+          "expected_exit": 1,
+          "log": "reject-oracle-input.log",
+          "log_sha256": "86bd15d73b40c9dc395ae943891363f462c78558187ada90878cebf3845e30f8",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/fixture-run-008/verify.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram-r0\\fixtures\\verify.py",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-run-008\\payloads"
+          ],
+          "env_overrides": {},
+          "pid": 4000,
+          "timeout_s": 30,
+          "elapsed_ns": 94000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "verify.log",
+          "log_sha256": "617c6d5006490ad68e5fa5705bfc8f74adf5186459483e986e9b7093aa7f034d",
+          "run_bindings": [
+            "raw/fixtures/fixture-run-008/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/inputs.json",
+          "argv": [
+            "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+            "-B",
+            "validation/ram-r0/fixtures/run.py",
+            "models",
+            "E:/SSD_Access/experiments/ram-r0-20261126/fixtures/model-check-005",
+            "--payloads",
+            "E:/SSD_Access/experiments/ram-r0-20261126/fixtures/fixture-007",
+            "--cli",
+            "E:/SSD_Access/experiments/ram-r0-20261126/cpu/build/Release/hbf_eventlab_cli.exe"
+          ],
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "exit_code": 0,
+          "terminal": "foreground interpreter exited",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/capture-nand/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\capture-nand.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--set",
+            "host.write_mode=burst4096",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\capture-nand\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\capture-nand\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 16916,
+          "timeout_s": 30,
+          "elapsed_ns": 0,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "cli.log",
+          "log_sha256": "87a9a82b2a096d36054633cb99b9b77e2243e957551f3e5d31578af222c0d79d",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/cold-then-cache/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\cold-then-cache.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--set",
+            "host.write_mode=burst4096",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\cold-then-cache\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\cold-then-cache\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 37960,
+          "timeout_s": 30,
+          "elapsed_ns": 16000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "cli.log",
+          "log_sha256": "9624b2bf4df7c9e45ebf7ff466d313c86249b7e9039a25048aba5c269e5057d8",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/late-retire/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\late-retire.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--set",
+            "host.write_mode=burst4096",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\late-retire\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\late-retire\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 29460,
+          "timeout_s": 30,
+          "elapsed_ns": 15000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "cli.log",
+          "log_sha256": "9eb7dc849dcd03db3e3dcf02f50c675a2d0defac09ef61930b25472f4bf9a392",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/pending/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\pending.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\pending\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\pending\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 23920,
+          "timeout_s": 30,
+          "elapsed_ns": 16000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 2,
+          "expected_exit": 2,
+          "log": "cli.log",
+          "log_sha256": "0ab6c508ae862236dda53b97896ce5a0545166361f485aadaeca118cb32b1109",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/recovery-full/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\recovery-full.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--set",
+            "host.write_mode=burst4096",
+            "--set",
+            "host.retained_fragments=128",
+            "--set",
+            "host.max_resident_fragments=128",
+            "--set",
+            "host.recovery.max_replay_passes=1",
+            "--set",
+            "faults.fail_sequence=[1]",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\recovery-full\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\recovery-full\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 15236,
+          "timeout_s": 30,
+          "elapsed_ns": 16000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 0,
+          "expected_exit": 0,
+          "log": "cli.log",
+          "log_sha256": "306a67593ad8a9d72f428c31dc5c85c62f177498fdf0f3f7cd2333b6eed380b0",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        },
+        {
+          "receipt": "fixtures/model-check-005/recovery-missing/cli.command.json",
+          "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+          "argv": [
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\cpu\\build\\Release\\hbf_eventlab_cli.exe",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\recovery-missing.txt",
+            "--config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-MODEL\\small.ini",
+            "--set",
+            "host.write_mode=burst4096",
+            "--set",
+            "host.retained_fragments=127",
+            "--set",
+            "host.max_resident_fragments=128",
+            "--set",
+            "host.recovery.max_replay_passes=1",
+            "--set",
+            "faults.fail_sequence=[1]",
+            "--stats-events",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\recovery-missing\\events.jsonl",
+            "--dump-config",
+            "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\model-check-005\\recovery-missing\\effective.ini"
+          ],
+          "env_overrides": {},
+          "pid": 33116,
+          "timeout_s": 30,
+          "elapsed_ns": 15000000,
+          "clock": "host monotonic",
+          "terminal": "exit",
+          "exit_code": 2,
+          "expected_exit": 2,
+          "log": "cli.log",
+          "log_sha256": "fd920ddca52dc8c46e7bfe4b16b90d3f26ba78d225e4b38c7d97701151b3966a",
+          "run_bindings": [
+            "raw/fixtures/model-check-005/inputs.json"
+          ]
+        }
+      ],
+      "env": "Per execution receipt; CPU defaults in cpu/cpu-freeze.json; GPU PATH and CUDA_VISIBLE_DEVICES in gpu/commands.jsonl; other probes inherit host environment.",
+      "device": "CPU",
+      "expected": [
+        "fixtures/fixture-007/design.json"
+      ],
+      "terminal": "Per-command timeout and exit in process receipts. Nonzero expected negatives and failed attempts remain distinguishable."
+    },
+    {
+      "command_id": "CMD-STORE",
+      "purpose": "R1/R2 后端中立读写/复制及压力",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM08",
+        "RAM09",
+        "RAM10",
+        "RAM13",
+        "RAM14",
+        "RAM15",
+        "RAM16",
+        "RAM17",
+        "RAM18",
+        "RAM21",
+        "RAM24",
+        "RAM40",
+        "RAM44"
+      ]
+    },
+    {
+      "command_id": "CMD-LIFECYCLE",
+      "purpose": "R1–R3 两后端请求、持有、取消和恢复",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM07",
+        "RAM10",
+        "RAM11",
+        "RAM18",
+        "RAM19",
+        "RAM20",
+        "RAM21",
+        "RAM22",
+        "RAM23",
+        "RAM24",
+        "RAM40",
+        "RAM44"
+      ]
+    },
+    {
+      "command_id": "CMD-MODEL",
+      "purpose": "R4 完整独立驱动、已冻结可见反馈的模型单独基准",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM25",
+        "RAM36"
+      ]
+    },
+    {
+      "command_id": "CMD-DIFF",
+      "purpose": "R4 36 份 M/R/S 运行及规范化比较",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM12",
+        "RAM26",
+        "RAM27",
+        "RAM28",
+        "RAM29",
+        "RAM30"
+      ]
+    },
+    {
+      "command_id": "CMD-GPU",
+      "purpose": "R5 两后端内容、反事实与最后使用",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM31",
+        "RAM32",
+        "RAM33",
+        "RAM34",
+        "RAM35",
+        "RAM36",
+        "RAM40",
+        "RAM44"
+      ]
+    },
+    {
+      "command_id": "CMD-PROFILE",
+      "purpose": "R6 分域资源、复制和执行剖析",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM37",
+        "RAM38",
+        "RAM39",
+        "RAM41",
+        "RAM46"
+      ]
+    },
+    {
+      "command_id": "CMD-PAIRED",
+      "purpose": "R6 已选优化分支配对",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM41"
+      ]
+    },
+    {
+      "command_id": "CMD-AUDIT",
+      "purpose": "后续跨后端资源、事件和统计科学复算",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM39",
+        "RAM42",
+        "RAM43",
+        "RAM45",
+        "RAM46",
+        "RAM48"
+      ]
+    },
+    {
+      "command_id": "CMD-VERIFY",
+      "purpose": "R7 提交后、本线所需完整载荷验证",
+      "status": "TO_IMPLEMENT",
+      "coverage": [
+        "RAM47",
+        "RAM48"
+      ]
+    }
+  ],
+  "identity_notes": "run_bindings points to each run's inputs, hardware/name-list freeze, or resulting source identity. The Git query in gpu/commands.jsonl supplied the GPU freeze itself; build/command receipts record attempt-specific paths. New fixture and protocol revisions apply only to their own runs.",
+  "sha256_of_bound_documents": {
+    "repo/validation/ram-r0/source.py": "a9b1c79df440cdc46696db8be3182b97ecf41efa8a364990b50ba491d17b3c26",
+    "raw/source-01/source-manifest.json": "1875a08155d986d0fce4e8dcd4910b968d123854a9c3f564420596182608cb14",
+    "raw/cpu/cpu-freeze.json": "8157de3fee0ab706881aa7f9d162c64f62d28c2845bda9e0070a008c7ba3d8ae",
+    "raw/cpu/required.txt": "b7aa58b5009d1e098c11745ca72e8feaae164d1d7f647949e1c9e6d7dfa63644",
+    "raw/gpu/profile.json": "b80a2d22d7e22da5ce608c4a6aee007c6c40b67be55cc4ac31809878488e8aae",
+    "raw/gpu/expected.json": "b2386a16b85f09bae0ac7a7bada7e5f1b969f8ad254c879662eee993357f5e0d",
+    "raw/gpu/build-binding-02.json": "32b0610c4e99ff4cf5f0026023ef4c651266b6eb5a98e2eed0a5341c056bd051",
+    "raw/gpu/case-protocol-v2.json": "a285fedf44f7b11ae631a582113aa579ee58ada8275930354455ce1f11bf4921",
+    "repo/validation/ram-r0/protocol.py": "bf00eafeadf0c96b243441e4a8350a14f7abca7daa47265d6de5225c0edbce3a",
+    "repo/validation/ram-r0/budgets.json": "1a050e50a431b815e516077b39b6d4e14efb7d16393ba82c4a063d7e451c5d63",
+    "repo/validation/ram-r0/clock-schema.json": "28fe16b20bfada59aa4445770712db4f6f6219abbaea07abfbd5488b1f83e121",
+    "raw/fixtures/fixture-run-008/inputs.json": "b30e96282a91d374b9c2f03de202403f519b1c40ab57d3d492f2e3db4548316f",
+    "raw/fixtures/model-check-005/inputs.json": "0be6bfb4eb97c8a55c15c9da035e62eb3afe031a5f3c9f9281a7d719a595f9c8"
+  }
+}

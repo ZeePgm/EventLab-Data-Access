@@ -1,0 +1,11 @@
+{
+  "scope": "R0 pre-R1 worktree package, raw, fresh build outputs and independent decision. External detached manifest and this pointer excluded from own inputs.",
+  "workspace_root": "E:\\SSD_Access",
+  "manifest": {
+    "path": "experiments/ram-r0-20261126/artifact-sha256.json",
+    "bytes": 591015,
+    "sha256": "87db602f02ee14454522d49159f947ea1cad57f89ef92eb7a63627a1f3c8622a"
+  },
+  "inventoried_files": 2484,
+  "inventoried_bytes": 292337588
+}

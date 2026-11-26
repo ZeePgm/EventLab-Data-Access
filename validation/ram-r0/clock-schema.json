@@ -1,0 +1,28 @@
+{
+  "contract_version": 1,
+  "domains": {
+    "model_tick": {"unit": "ps", "endpoints": ["offered", "released", "accepted", "received", "source_selected", "service_begin", "model_response", "recovery", "logical_terminal"]},
+    "host_steady": {"unit": "ns", "endpoints": ["offer", "accepted", "source_ref", "eligible", "enqueue", "action_begin", "action_end", "payload_ready", "model_join_observed", "publish", "ack_observed", "drain"]},
+    "gpu_globaltimer": {"unit": "ns", "endpoints": ["request", "first_use", "last_use", "ack"]},
+    "gpu_cuda_event": {"unit": "device event duration, report time unit with event pair", "endpoints": ["copy_begin", "copy_ready", "last_use_fence"]},
+    "native_ssd": {"domain": "host_steady", "operation_key": ["session", "job", "action", "extent"], "fields": ["submit_ns", "complete_ns", "offset", "requested_bytes", "actual_bytes", "status", "native_inflight"]},
+    "ram_action": {"domain": "host_steady", "fields": ["session", "generation", "source_ref", "destination_ref", "begin_ns", "end_ns", "bytes_copied", "queue_depth"]}
+  },
+  "join": ["model allows success", "all real bytes ready", "no accepted cancel/terminal fault"],
+  "correlation": "Use request/operation IDs and causal relations across domains. No cross-domain subtraction. Keep raw epochs and time_scale for the historical GPU frontend admission mapping. R0 makes no synchronized latency claim.",
+  "overlap": "Within one clock, clip intervals to the request window and take their union. For dependent requests follow the causal path. Count in-flight native operations at submit/complete.",
+  "worked_example": {
+    "kind": "hand-calculated protocol witness, synthetic timestamps",
+    "request": "One registered object, one initialized NAND page; one 64-byte Cache hit, an already resident cache page and one CPU result. This is resource delta against this named steady state.",
+    "model": {"offered": 95, "accepted": 100, "source_selected": 110, "logical_terminal": 160},
+    "host": {"offer": 900, "accepted": 1000, "source_ref": 1020, "eligible": 1040, "enqueue": 1050, "action_begin": 1100, "model_join_observed": 1120, "action_end": 1170, "payload_ready": 1180, "publish": 1200, "ack_observed": 1300, "drain": 1310},
+    "expected": {"model_service_from_accept_ps": 60, "host_queue_ns": 50, "host_action_ns": 70, "host_eligible_to_publish_ns": 160, "host_publish_to_ack_ns": 100},
+    "resource_delta": [
+      "admit: one parent, one child, one 64-byte result, one lease on existing Cache allocation",
+      "issue: +1 job +1 stage page (4096 B) or a lease on an already reserved page; worker also pins source; shared source adds 0 backing bytes",
+      "take completion: -1 in-flight job; drop op reference; release staging credit when lane released; logical valid result 64 B",
+      "publish: consumer owns the result; cancel now returns TooLate; consume/last use: release result and request leases",
+      "request-drain: request delta 0, registered/cache/pool entries still named; unregister/close: session backing/ref/job deltas all 0"
+    ]
+  }
+}
