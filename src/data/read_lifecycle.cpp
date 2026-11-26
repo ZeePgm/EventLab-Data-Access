@@ -116,13 +116,17 @@ struct ReadLifecycle::Impl {
         trace << '\t' << ++sequence << '\n';
         if (!trace) throw std::runtime_error("read audit failed");
     }
+    void release_scratch() {
+        if (scratch && profile) profile("release-read-scratch",{},0,scratch->size());
+        scratch.reset();
+    }
     void halt(ReadTicketState reason) {
         if (stopped) return;
         stopped = reason;
         if (active) store.abandon(active->job);
         active.reset();
         lane.reset();
-        scratch.reset();
+        release_scratch();
         for (auto& item : parents) {
             auto& p = item.second;
             if (terminal(p.result.state)) continue;
@@ -215,6 +219,7 @@ struct ReadLifecycle::Impl {
         if (new_lane) {
             lane = std::move(new_lane);
             scratch = std::move(new_scratch);
+            if (profile) profile("allocate-read-scratch",{},0,scratch->size());
         }
         admitted_fragments += fragments;
         if(profile)for(const auto& item:pending)profile("result-admitted",item.first,0,item.second.result.bytes.capacity());
@@ -286,7 +291,7 @@ struct ReadLifecycle::Impl {
                 need_lane |= !c.host_finished || (c.fixed && !c.copied);
         if (!need_lane && !active) {
             lane.reset();
-            scratch.reset();
+            release_scratch();
         }
         for (auto b = banks.begin(); b != banks.end();) {
             bool may_fill = false;

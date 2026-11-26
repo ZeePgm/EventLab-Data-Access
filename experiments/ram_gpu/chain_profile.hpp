@@ -75,14 +75,14 @@ struct ChainProfile final : data::StoreProfileSink {
         grants<<"clock_domain\twall_ns\tlaunch\tproducer\tticket\tslot\tgeneration\tbytes\n";
         for(const auto& x:leased)grants<<"steady_ns\t"<<x.wall<<'\t'<<x.key.launch<<'\t'<<x.key.producer<<'\t'<<x.key.ticket
             <<'\t'<<x.key.slot<<'\t'<<x.key.generation<<'\t'<<x.key.bytes<<'\n';
-        m<<"phase\twall_ns\textents\tjobs\tworking\tbuffers\tinflight\tpeak_working\tpeak_buffers\tpeak_inflight\tstage_captured_bytes\tstage_captured_calls\tstage_returned_bytes\tstage_returned_calls\tlogical\tregistered\tbacking\tpeak_backing\tvalid\tstaging\tpeak_staging\tallocations\treleases\tram_reads\tram_writes\tram_copies\tram_zero\tcaptured\tresults\trss\tprivate_commit\tpeak_rss\n";
+        m<<"phase\twall_ns\textents\tjobs\tworking\tbuffers\tinflight\tpeak_working\tpeak_buffers\tpeak_inflight\tstage_captured_bytes\tstage_captured_calls\tstage_returned_bytes\tstage_returned_calls\tlogical\tregistered\tbacking\tpeak_backing\tvalid\tstaging\tpeak_staging\tallocations\treleases\tram_reads\tram_writes\tram_copies\tram_zero\tcaptured\tresults\trss\tprivate_commit\tpeak_rss\tworking_allocations\n";
         for(const auto& x:snapshots)m<<x.phase<<'\t'<<x.wall<<'\t'<<x.usage.extents<<'\t'<<x.usage.jobs<<'\t'<<x.usage.working_pages<<'\t'<<x.usage.buffers
             <<'\t'<<x.usage.outstanding_jobs<<'\t'<<x.peak.working_pages<<'\t'<<x.peak.buffers<<'\t'<<x.peak.outstanding_jobs
             <<'\t'<<x.copies.captured_bytes<<'\t'<<x.copies.captured_calls<<'\t'<<x.copies.returned_bytes<<'\t'<<x.copies.returned_calls
             <<'\t'<<x.ram.logical_bytes<<'\t'<<x.ram.registered_bytes<<'\t'<<x.ram.backing_bytes<<'\t'<<x.ram.peak_backing_bytes
             <<'\t'<<x.ram.valid_bytes<<'\t'<<x.ram.staging_bytes<<'\t'<<x.ram.peak_staging_bytes<<'\t'<<x.ram.allocations<<'\t'<<x.ram.releases
             <<'\t'<<x.ram.read_bytes<<'\t'<<x.ram.write_bytes<<'\t'<<x.ram.copy_bytes<<'\t'<<x.ram.zero_bytes<<'\t'<<x.captured<<'\t'<<x.results
-            <<'\t'<<x.rss<<'\t'<<x.commit<<'\t'<<x.rss_peak<<'\n';
+            <<'\t'<<x.rss<<'\t'<<x.commit<<'\t'<<x.rss_peak<<'\t'<<x.copies.working_page_allocations<<'\n';
     }
     std::size_t scalar_reserved_bytes() const {
         return work.capacity()*sizeof(work[0])+scalars.capacity()*sizeof(scalars[0])+(leased.capacity()+reclaimed.capacity())*sizeof(reclaimed[0])+

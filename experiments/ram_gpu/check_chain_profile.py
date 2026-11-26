@@ -198,6 +198,10 @@ def evaluate(folder,fixture,volume,mutation=None):
         for kind,column in (("read","ram_reads"),("write","ram_writes"),("copy","ram_copies")):
             check(traffic[kind]==after[column]-before[column],"RAM transfer ledger and worker mismatch")
     buffers=keyed(rows(folder/"buffer-classes.tsv"),lambda r:r["class"])
+    if "working_allocations" in before:
+        alloc["read_working_pages"]=live_bytes(scalar,"allocate-read-scratch","release-read-scratch")
+        check(alloc["read_working_pages"]["allocations"]==after["working_allocations"]-before["working_allocations"] and
+              buffers["store-working-pages-peak"]["allocations"]==after["working_allocations"],"working allocation count")
     check(buffers["gpu-scalar-samples"]["bytes"]==4096 and buffers["mapped-return-slots"]["bytes"]==65536,"unexpected duplicated buffers")
     intervals={k:{"union_ns":union(v),"sum_ns":sum(b-a for a,b in v)} for k,v in windows.items()}
     observed_peaks={"request":peak(windows["admit_to_publication"]),"slot":peak(windows["result_leased"]),
@@ -230,6 +234,7 @@ if __name__=="__main__":
     for r,argv in zip(receipts,freeze["argv"]):
         check(r["exit_code"]==0 and not r["timeout"] and r["argv"]==argv and sha(Path(r["log"]["path"]))==r["log"]["sha256"],"receipt")
         result[r["id"]]=evaluate(out/r["id"],payload,volume)
+        if freeze["stage"]=="formal":check("read_working_pages" in result[r["id"]]["allocations"],"missing working-page evidence")
     controls={}
     for mutate in ("cross-clock","release","copy","overlap","post-model-io"):
         try:evaluate(out/receipts[0]["id"],payload,volume,mutate)
