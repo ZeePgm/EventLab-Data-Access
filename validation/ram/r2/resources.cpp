@@ -102,7 +102,7 @@ void sparse(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
     auto write=store.try_write(ranges[0],a.data()+128,64,128).value();
     check(store.wait_issued(write),"first sparse write did not issue");
     check(!store.valid(ranges[0],128,64),"write marked valid before the copy");
-    audit.sample("allocated-before-first-touch",store);
+    audit.sample("allocated-before-first-payload-write",store);
     store.pause_after_issue(false);
     wait(store,write,64);
     check(store.valid(ranges[0],128,64) && !store.valid(ranges[0],127,65) &&
@@ -113,6 +113,7 @@ void sparse(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
     audit.observe(returned.data(),64);
     audit.sample("one-partial",store);
     auto alias=ranges[0];
+    audit.sample("two-live-aliases",store);
     ranges[0]={};
     audit.sample("shared-alias",store);
     wait(store,store.try_write(ranges[1],a.data()).value());
@@ -160,6 +161,24 @@ void byte_cases(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
     audit.observe(span.data(),span.size());
     audit.sample("readback",store);
     ranges={}; destination={};
+    store.close();
+    audit.sample("closed",store);
+}
+
+void borrowed(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
+    RamStore store(dir/"medium",limits({0,0,1,0,0},1),page);
+    auto range=store.allocate(StoreRegion::Nand).value();
+    auto caller=input(fixtures,0);
+    const auto* borrowed_address=caller.data();
+    audit.sample("borrow-caller-address",store);
+    caller.fill(0xea);
+    audit.sample("overwrite-before-submission",store);
+    wait(store,store.try_write(range,borrowed_address).value());
+    Bytes returned{};
+    wait(store,store.try_read(range).value(),page,returned.data());
+    audit.observe(returned.data(),returned.size());
+    audit.sample("read-borrowed-input",store);
+    range={};
     store.close();
     audit.sample("closed",store);
 }
@@ -315,6 +334,7 @@ int main(int argc,char** argv) {
         Audit audit(dir);
         if(name=="sparse") sparse(dir,fixtures,audit);
         else if(name=="bytes") byte_cases(dir,fixtures,audit);
+        else if(name=="borrowed") borrowed(dir,fixtures,audit);
         else if(name=="quotas") quotas(dir,fixtures,audit);
         else if(name=="cycles") cycles(dir,fixtures,audit);
         else throw std::invalid_argument("unknown R2 case");
