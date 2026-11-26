@@ -8,16 +8,16 @@ namespace hbf_eventlab::data {
 
 static_assert(fragments_per_dlu == std::numeric_limits<std::uint64_t>::digits);
 
-std::unique_ptr<PendingPage> PendingPage::try_open(SsdStore& store, SsdRegion region) {
-    if (region != SsdRegion::Pending && region != SsdRegion::InputRetention)
+std::unique_ptr<PendingPage> PendingPage::try_open(ByteStore& store, StoreRegion region) {
+    if (region != StoreRegion::Pending && region != StoreRegion::InputRetention)
         throw std::invalid_argument("fragment staging requires an input or Pending region");
     auto lane = store.try_reserve_lane();
     if (!lane) return {};
     return try_open(store, region, *lane);
 }
 
-std::unique_ptr<PendingPage> PendingPage::try_open(SsdStore& store, SsdRegion region, const SsdLane& lane) {
-    if (region != SsdRegion::Pending && region != SsdRegion::InputRetention)
+std::unique_ptr<PendingPage> PendingPage::try_open(ByteStore& store, StoreRegion region, const StoreLane& lane) {
+    if (region != StoreRegion::Pending && region != StoreRegion::InputRetention)
         throw std::invalid_argument("fragment staging requires an input or Pending region");
     if (lane.session()!=store.session()) throw std::invalid_argument("Pending lane belongs to another session");
     auto working = store.try_working_page();
@@ -27,7 +27,7 @@ std::unique_ptr<PendingPage> PendingPage::try_open(SsdStore& store, SsdRegion re
     return std::unique_ptr<PendingPage>(new PendingPage(store, std::move(*extent), lane.share(), std::move(working)));
 }
 
-PendingPage::PendingPage(SsdStore& store, SsdExtent extent, SsdLane lane, std::shared_ptr<SsdWorkingPage> working)
+PendingPage::PendingPage(ByteStore& store, StoreExtent extent, StoreLane lane, std::shared_ptr<StoreWorkingPage> working)
     : store_(store), extent_(std::move(extent)), lane_(std::move(lane)), working_(std::move(working)) {}
 
 PendingPage::~PendingPage() {
@@ -44,12 +44,12 @@ void PendingPage::accept_fragment(std::size_t slot, const std::uint8_t* bytes, s
     received_ |= bit;
 }
 
-void PendingPage::finish(const SsdCompletion& completion) {
-    if (completion.status == SsdStatus::Ok && completion.actual_bytes == working_->size()) {
+void PendingPage::finish(const StoreCompletion& completion) {
+    if (completion.status == StoreStatus::Ok && completion.actual_bytes == working_->size()) {
         ready_ = issued_mask_;
     } else {
         failure_ = PendingFailure{PendingFailureOrigin::Write,
-            completion.status == SsdStatus::Ok ? SsdStatus::ShortIo : completion.status, completion};
+            completion.status == StoreStatus::Ok ? StoreStatus::ShortIo : completion.status, completion};
         ready_ = 0;
     }
     job_.reset();
@@ -65,9 +65,9 @@ void PendingPage::submit_dirty() {
         // Preserve that job's diagnostic without inventing an I/O for this page.
         const auto stop = store_.stop_reason();
         if (!stop) throw;
-        const bool clean_close = stop->status == SsdStatus::Cancelled;
+        const bool clean_close = stop->status == StoreStatus::Cancelled;
         failure_ = PendingFailure{clean_close ? PendingFailureOrigin::StoreClosed : PendingFailureOrigin::StoreFailed,
-                                  clean_close ? SsdStatus::Cancelled : SsdStatus::Error,
+                                  clean_close ? StoreStatus::Cancelled : StoreStatus::Error,
                                   clean_close ? std::nullopt : stop};
         ready_ = 0;
         return;
@@ -95,7 +95,7 @@ void PendingPage::drain() {
     while (job_) wait_one();
 }
 
-bool PendingPage::try_renew(SsdExtent& destination) {
+bool PendingPage::try_renew(StoreExtent& destination) {
     if (job_ || failure_ || !store_.try_renew_pair(extent_, destination)) return false;
     working_->fill(0);
     received_ = ready_ = issued_mask_ = 0;

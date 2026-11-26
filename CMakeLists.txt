@@ -54,6 +54,7 @@ add_library(hbf_eventlab_data
     src/data/payload.cpp
     src/data/controlled_io.cpp
     src/data/direct_file.cpp
+    src/data/byte_store.cpp
     src/data/ssd_store.cpp
     src/data/pending_store.cpp
     src/data/write_lifecycle.cpp

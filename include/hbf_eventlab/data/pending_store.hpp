@@ -1,7 +1,8 @@
 #pragma once
 
 #include "hbf_eventlab/common/types.hpp"
-#include "hbf_eventlab/data/ssd_store.hpp"
+#include "hbf_eventlab/data/byte_store.hpp"
+#include "hbf_eventlab/data/ssd_store.hpp" // compatibility for existing clients of this header
 #include <array>
 #include <cstddef>
 #include <cstdint>
@@ -14,10 +15,10 @@ enum class PendingFailureOrigin { Write, StoreFailed, StoreClosed };
 
 struct PendingFailure {
     PendingFailureOrigin origin;
-    SsdStatus status;
+    StoreStatus status;
     // Actual failing write or store's first failing job. Empty for a clean
     // close that prevented submission of a dirty page.
-    std::optional<SsdCompletion> cause;
+    std::optional<StoreCompletion> cause;
 };
 
 // One generation of one DLU. The model owner accepts fragments first, then
@@ -27,8 +28,8 @@ class PendingPage {
 public:
     // Reserve the extent, one working page and the reusable job/buffer for
     // every subsequent snapshot before handing this DLU to the model.
-    static std::unique_ptr<PendingPage> try_open(SsdStore& store, SsdRegion region = SsdRegion::Pending);
-    static std::unique_ptr<PendingPage> try_open(SsdStore& store, SsdRegion region, const SsdLane&);
+    static std::unique_ptr<PendingPage> try_open(ByteStore& store, StoreRegion region = StoreRegion::Pending);
+    static std::unique_ptr<PendingPage> try_open(ByteStore& store, StoreRegion region, const StoreLane&);
     ~PendingPage();
     PendingPage(const PendingPage&) = delete;
     PendingPage& operator=(const PendingPage&) = delete;
@@ -37,26 +38,26 @@ public:
     void flush();     // Nonblocking. Also consumes a completed write, if any.
     void wait_one();  // Wait for the current write, then flush accumulated fragments.
     void drain();     // Flush even a final, partial page and wait for its result.
-    bool try_renew(SsdExtent& reserved_destination);
+    bool try_renew(StoreExtent& reserved_destination);
 
-    const SsdExtent& extent() const noexcept { return extent_; }
+    const StoreExtent& extent() const noexcept { return extent_; }
     std::uint64_t received_mask() const noexcept { return received_; }
     std::uint64_t ready_mask() const noexcept { return ready_; }
     std::uint64_t in_flight_mask() const noexcept { return issued_mask_; }
-    std::optional<SsdJob> in_flight_job() const noexcept { return job_; }
+    std::optional<StoreJob> in_flight_job() const noexcept { return job_; }
     const std::optional<PendingFailure>& failure() const noexcept { return failure_; }
 
 private:
-    PendingPage(SsdStore&, SsdExtent, SsdLane, std::shared_ptr<SsdWorkingPage>);
-    void finish(const SsdCompletion&);
+    PendingPage(ByteStore&, StoreExtent, StoreLane, std::shared_ptr<StoreWorkingPage>);
+    void finish(const StoreCompletion&);
     void submit_dirty();
 
-    SsdStore& store_;
-    SsdExtent extent_;
-    SsdLane lane_;
-    std::shared_ptr<SsdWorkingPage> working_;
+    ByteStore& store_;
+    StoreExtent extent_;
+    StoreLane lane_;
+    std::shared_ptr<StoreWorkingPage> working_;
     std::uint64_t received_ = 0, ready_ = 0, issued_mask_ = 0;
-    std::optional<SsdJob> job_;
+    std::optional<StoreJob> job_;
     std::optional<PendingFailure> failure_;
 };
 

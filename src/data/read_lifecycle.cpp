@@ -18,11 +18,11 @@ struct CacheVersion {
     std::uint64_t epoch = 0;
     std::optional<OperationId> program;
     std::weak_ptr<CacheVersion> previous;
-    SsdExtent extent;
+    StoreExtent extent;
     bool ready = false;
 };
 struct CacheSlot {
-    SsdExtent allocation;
+    StoreExtent allocation;
     bool used = false;
     std::weak_ptr<CacheVersion> last;
     std::shared_ptr<CacheVersion> visible;
@@ -49,8 +49,9 @@ struct Issued {
     GlobalRequestId id;
     std::size_t index;
     unsigned revision;
-    SsdJob job;
+    StoreJob job;
     Action action;
+    StoreRange range{0, dlu_bytes};
 };
 bool terminal(ReadTicketState state) {
     return state != ReadTicketState::InFlight && state != ReadTicketState::AwaitPayload;
@@ -68,9 +69,9 @@ const char* name(ReadSource source) {
 } // namespace
 
 struct ReadLifecycle::Impl {
-    Impl(SsdStore& s,WriteLifecycle& w,ReadLimits l)
+    Impl(ByteStore& s,WriteLifecycle& w,ReadLimits l)
         : store(s), writes(w), limits(l),
-          trace_file(s.info().final_path.native() + std::filesystem::path(".read.tsv").native()) {
+          trace_file(s.trace_base().native() + std::filesystem::path(".read.tsv").native()) {
         if (!limits.max_parents || !limits.max_fragments) throw std::invalid_argument("positive read limits required");
         if (s.session() != w.store_session()) throw std::invalid_argument("read and write ports need the same store");
         if (std::filesystem::exists(trace_file)) throw std::invalid_argument("read audit already exists");
@@ -79,7 +80,7 @@ struct ReadLifecycle::Impl {
                  "\tcache_slot\tcache_generation\tregion\textent\tallocation_generation\tfile_offset\tjob"
                  "\tnand_program\tchannel\tdie\tbank\tblock\tpage\tpage_offset\n";
         if (!trace) throw std::runtime_error("cannot open read audit");
-        auto erased = store.allocate(SsdRegion::Nand);
+        auto erased = store.allocate(StoreRegion::Nand);
         if (!erased) throw std::invalid_argument("read port requires a reserved erased NAND template");
         erased_page = std::make_shared<PhysicalReadVersion>();
         erased_page->extent = std::move(*erased);
@@ -88,7 +89,7 @@ struct ReadLifecycle::Impl {
     ~Impl() { if (active) store.abandon(active->job); }
 
     void log(const char* event, GlobalRequestId id, const ReadFragmentResult& f = {},
-             const SsdExtent& extent = {}, std::optional<SsdJob> job = {}) {
+             const StoreExtent& extent = {}, std::optional<StoreJob> job = {}) {
         const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count();
         trace << ns << '\t' << now.value << '\t' << event << '\t' << id.value << '\t' << f.request_offset
@@ -158,12 +159,12 @@ struct ReadLifecycle::Impl {
         if (write_pages.size() >= std::min({cap.jobs,cap.buffers,cap.working_pages}))
             return InputDisposition::TooLarge; // A mixed batch must also reserve the read path.
         if (count > limits.max_parents || fragments > limits.max_fragments ||
-            touched.size() > store.config().region_pages[static_cast<unsigned>(SsdRegion::Cache)] / 2)
+            touched.size() > store.config().region_pages[static_cast<unsigned>(StoreRegion::Cache)] / 2)
             return InputDisposition::TooLarge;
         if (parents.size() > limits.max_parents - count || admitted_fragments > limits.max_fragments - fragments)
             return InputDisposition::Backpressured;
-        std::optional<SsdLane> new_lane;
-        std::shared_ptr<SsdWorkingPage> new_scratch;
+        std::optional<StoreLane> new_lane;
+        std::shared_ptr<StoreWorkingPage> new_scratch;
         if (!lane) {
             new_lane = store.try_reserve_lane();
             if (!new_lane) return InputDisposition::Backpressured;
@@ -173,14 +174,14 @@ struct ReadLifecycle::Impl {
         // Prepare nodes and both possible fill slots per addressed physical bank.
         // A zone swap preserves die/bank; block replacement is bank-local.
         std::map<BankKey,CacheBank> new_banks;
-        std::map<BankKey,std::array<SsdExtent,2>> extras;
+        std::map<BankKey,std::array<StoreExtent,2>> extras;
         for (auto key : touched) {
             auto b = banks.find(key);
             auto& allocated = extras[key];
             if (b == banks.end()) new_banks.try_emplace(key);
             for (std::size_t i = 0; i < allocated.size(); ++i) {
                 if (b != banks.end() && b->second[i].allocation) continue;
-                auto extent = store.allocate(SsdRegion::Cache);
+                auto extent = store.allocate(StoreRegion::Cache);
                 if (!extent) return InputDisposition::Backpressured;
                 allocated[i] = std::move(*extent);
             }
@@ -304,7 +305,7 @@ struct ReadLifecycle::Impl {
         auto& c = p.children[i];
         auto& f = p.result.fragments[i];
         if (held || held_parent == id || !c.fixed || c.copied || f.source == ReadSource::None) return false;
-        SsdExtent source;
+        StoreExtent source;
         Action action = Action::Read;
         if (f.source == ReadSource::Cache) {
             if (!c.cache->ready) return false;
@@ -317,14 +318,19 @@ struct ReadLifecycle::Impl {
             source = c.version->extent;
         }
         if (!source || !lane) throw std::logic_error("fixed source or progress lane missing");
-        std::optional<SsdJob> job;
+        std::optional<StoreJob> job;
+        StoreRange range{0, dlu_bytes};
         if (action == Action::InitializeErased) {
             scratch->fill(0xff);
             job = store.try_write(*lane,source,scratch->data());
             log("erased-template-write",id,f,source,job);
         } else {
-            job = store.try_read(*lane,source,dlu_bytes,0,next_fault);
-            next_fault = SsdFault::None;
+            // A NAND sense supplies a full Cache fill. Other sources supply
+            // the requested sector, widened only to the medium's native granule.
+            if (f.source != ReadSource::Nand)
+                range = store.read_window(c.offset, host_unit_bytes);
+            job = store.try_read(*lane,source,range.bytes,range.offset,next_fault);
+            next_fault = StoreFault::None;
             f.extent = source.id();
             if (f.source == ReadSource::Pending) ++counters.pending_reads;
             else if (f.source == ReadSource::Cache) ++counters.cache_reads;
@@ -332,7 +338,7 @@ struct ReadLifecycle::Impl {
             log("source-read",id,f,source,job);
         }
         if (!job) throw std::logic_error("reserved read lane busy");
-        active = Issued{id,i,c.revision,*job,action};
+        active = Issued{id,i,c.revision,*job,action,range};
         return true;
     }
     bool complete(bool wait) {
@@ -341,11 +347,11 @@ struct ReadLifecycle::Impl {
         auto& c = p.children.at(current.index);
         auto& f = p.result.fragments.at(current.index);
         auto* output = current.action == Action::Read ? scratch->data() : nullptr;
-        auto done = wait ? std::optional<SsdCompletion>{store.wait(current.job,output,scratch->size())}
+        auto done = wait ? std::optional<StoreCompletion>{store.wait(current.job,output,scratch->size())}
                          : store.try_take(current.job,output,scratch->size());
         if (!done) return false;
         active.reset();
-        if (done->status != SsdStatus::Ok || done->actual_bytes != dlu_bytes) {
+        if (done->status != StoreStatus::Ok || done->actual_bytes != current.range.bytes) {
             halt(ReadTicketState::BackendError);
             return true;
         }
@@ -356,7 +362,7 @@ struct ReadLifecycle::Impl {
         if (current.revision != c.revision) return true;
         if (current.action == Action::Read) {
             if (f.source != ReadSource::ErasedNand)
-                std::copy_n(scratch->data()+c.offset,host_unit_bytes,p.result.bytes.data()+f.request_offset);
+                std::copy_n(scratch->data()+(c.offset-current.range.offset),host_unit_bytes,p.result.bytes.data()+f.request_offset);
             if (f.source == ReadSource::Nand) {
                 auto job = store.try_write(*lane,c.cache->extent,scratch->data());
                 if (!job) throw std::logic_error("reserved Cache fill lane busy");
@@ -388,7 +394,7 @@ struct ReadLifecycle::Impl {
                     if (active) break;
                 }
             }
-        } catch (const SsdStopped&) { halt(ReadTicketState::BackendError); }
+        } catch (const StoreStopped&) { halt(ReadTicketState::BackendError); }
         if (!stopped) {
             for (auto& item : parents) settle(item.first,item.second);
             collect();
@@ -403,16 +409,16 @@ struct ReadLifecycle::Impl {
         return changed;
     }
 
-    SsdStore& store;
+    ByteStore& store;
     WriteLifecycle& writes;
     ReadLimits limits;
     std::map<BankKey,CacheBank> banks;
     Parents parents;
     std::size_t admitted_fragments = 0;
-    std::optional<SsdLane> lane;
+    std::optional<StoreLane> lane;
     std::optional<Issued> active;
     std::shared_ptr<PhysicalReadVersion> erased_page;
-    std::shared_ptr<SsdWorkingPage> scratch;
+    std::shared_ptr<StoreWorkingPage> scratch;
     std::filesystem::path trace_file;
     std::ofstream trace;
     Tick now{};
@@ -422,10 +428,10 @@ struct ReadLifecycle::Impl {
     bool held = false;
     std::optional<GlobalRequestId> held_parent;
     std::optional<ReadTicketState> stopped;
-    SsdFault next_fault = SsdFault::None;
+    StoreFault next_fault = StoreFault::None;
 };
 
-ReadLifecycle::ReadLifecycle(SsdStore& store,WriteLifecycle& writes,ReadLimits limits)
+ReadLifecycle::ReadLifecycle(ByteStore& store,WriteLifecycle& writes,ReadLimits limits)
     : impl_(std::make_unique<Impl>(store,writes,limits)) {}
 ReadLifecycle::~ReadLifecycle() = default;
 ReadTicketState ReadLifecycle::status(GlobalRequestId id) const { return impl_->parents.at(id).result.state; }
@@ -479,12 +485,12 @@ WriteLifecycle& ReadLifecycle::write_port() const { return impl_->writes; }
 const std::filesystem::path& ReadLifecycle::trace_path() const { return impl_->trace_file; }
 void ReadLifecycle::hold_reads(bool held) { impl_->held = held; }
 void ReadLifecycle::hold_read(std::optional<GlobalRequestId> id) { impl_->held_parent = id; }
-std::optional<SsdJob> ReadLifecycle::read_io(GlobalRequestId id,std::uint64_t offset) const {
+std::optional<StoreJob> ReadLifecycle::read_io(GlobalRequestId id,std::uint64_t offset) const {
     const auto& active = impl_->active;
     if (!active || active->id != id || offset != active->index * host_unit_bytes) return {};
     return active->job;
 }
-void ReadLifecycle::inject_next_read(SsdFault fault) { impl_->next_fault = fault; }
+void ReadLifecycle::inject_next_read(StoreFault fault) { impl_->next_fault = fault; }
 void ReadLifecycle::poll() {
     impl_->writes.poll();
     impl_->progress(false);
@@ -503,7 +509,7 @@ void ReadLifecycle::configure_host(const HostConfiguration& host) {
 }
 void ReadLifecycle::configure_device(const Geometry& geometry) {
     const auto banks = checked_mul(geometry.host_channels,geometry.lanes());
-    if (banks > impl_->store.config().region_pages[static_cast<unsigned>(SsdRegion::Cache)] / 2)
+    if (banks > impl_->store.config().region_pages[static_cast<unsigned>(StoreRegion::Cache)] / 2)
         throw std::invalid_argument("physical Cache geometry requires two pages per model bank");
     if (impl_->attached) throw std::logic_error("physical read port already belongs to a model session");
     impl_->writes.configure_host(impl_->pending_host);
@@ -512,7 +518,7 @@ void ReadLifecycle::configure_device(const Geometry& geometry) {
 bool ReadLifecycle::admission_stopped() const { return impl_->stopped || impl_->writes.admission_stopped(); }
 InputDisposition ReadLifecycle::reserve_batch(std::vector<PreparedGlobal>& batch) {
     try { return impl_->reserve(batch); }
-    catch (const SsdStopped&) { impl_->halt(ReadTicketState::BackendError); return InputDisposition::BackendError; }
+    catch (const StoreStopped&) { impl_->halt(ReadTicketState::BackendError); return InputDisposition::BackendError; }
 }
 void ReadLifecycle::accepted(const HostCommand& cmd,const std::vector<CommandFragment>& parts,
                              const std::vector<FragmentBinding>& bindings,Generation gen,Tick at) {

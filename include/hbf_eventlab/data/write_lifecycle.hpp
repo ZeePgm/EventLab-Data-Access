@@ -27,13 +27,13 @@ struct WriteCompletion {
 struct PendingState {
     Generation generation;
     std::uint64_t received_mask, ready_mask;
-    SsdExtent extent;
+    StoreExtent extent;
 };
 
 struct NandPage {
     std::uint64_t epoch;
     OperationId operation;
-    SsdExtent extent;
+    StoreExtent extent;
     bool ready;
 };
 
@@ -41,7 +41,7 @@ struct NandPage {
 // Only the owner thread updates this state. A retained reference pins its
 // exact extent once materialized, even after model retirement or erase.
 struct PhysicalReadVersion {
-    SsdExtent extent;
+    StoreExtent extent;
     std::uint64_t ready_mask = 0;
 };
 
@@ -67,7 +67,7 @@ private:
 // object and the bound Session is destroyed first. Poll never drives the model.
 class WriteLifecycle final : public IModelDataPort {
 public:
-    explicit WriteLifecycle(SsdStore&, WriteLimits = {});
+    explicit WriteLifecycle(ByteStore&, WriteLimits = {});
     ~WriteLifecycle();
     WriteLifecycle(const WriteLifecycle&) = delete;
     WriteLifecycle& operator=(const WriteLifecycle&) = delete;
@@ -83,8 +83,8 @@ public:
     WriteTicketState status(GlobalRequestId) const;
     std::optional<WriteCompletion> take(GlobalRequestId);
     std::optional<PendingState> pending(DluKey) const;
-    std::optional<SsdJob> pending_io(DluKey) const;
-    std::optional<SsdJob> program_io(DluKey) const;
+    std::optional<StoreJob> pending_io(DluKey) const;
+    std::optional<StoreJob> program_io(DluKey) const;
     std::optional<NandPage> nand(PhysicalNandAddress) const;
     std::shared_ptr<const PhysicalReadVersion> pin_pending(DluKey, Generation, std::uint32_t slot) const;
     std::shared_ptr<const PhysicalReadVersion> pin_nand(PhysicalNandAddress, std::uint64_t epoch) const;
@@ -94,7 +94,7 @@ public:
     std::size_t tickets() const;
     std::optional<WriteTicketState> stop_reason() const;
     bool admission_stopped() const override { return stop_reason().has_value(); }
-    void inject_next_program(SsdFault);
+    void inject_next_program(StoreFault);
     const std::filesystem::path& trace_path() const;
 
     void configure_host(const HostConfiguration&) override;

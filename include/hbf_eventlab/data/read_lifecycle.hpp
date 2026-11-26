@@ -54,7 +54,7 @@ private:
 // The store and writes must outlive this port, and the model is destroyed first.
 class ReadLifecycle final : public IModelDataPort {
 public:
-    ReadLifecycle(SsdStore&, WriteLifecycle&, ReadLimits = {});
+    ReadLifecycle(ByteStore&, WriteLifecycle&, ReadLimits = {});
     ~ReadLifecycle();
     ReadLifecycle(const ReadLifecycle&) = delete;
     ReadLifecycle& operator=(const ReadLifecycle&) = delete;
@@ -73,8 +73,8 @@ public:
     // Pause one parent's next physical source action before it takes the lane.
     // The model and other bound parents can still progress. nullopt releases it.
     void hold_read(std::optional<GlobalRequestId>);
-    std::optional<SsdJob> read_io(GlobalRequestId, std::uint64_t request_offset = 0) const;
-    void inject_next_read(SsdFault);
+    std::optional<StoreJob> read_io(GlobalRequestId, std::uint64_t request_offset = 0) const;
+    void inject_next_read(StoreFault);
     void poll();
     void drain_io();
     void abort();

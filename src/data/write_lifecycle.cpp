@@ -34,8 +34,8 @@ struct Destination : PhysicalReadVersion {
 };
 
 struct GenerationStorage {
-    SsdExtent pending;
-    SsdExtent destination;
+    StoreExtent pending;
+    StoreExtent destination;
     bool used = false;
 };
 
@@ -46,8 +46,8 @@ struct Attempt {
     std::shared_ptr<Destination> version;
     std::shared_ptr<PhysicalReadVersion> pending_version;
     std::uint64_t received = 0, snapshot_mask = 0;
-    std::optional<SsdJob> snapshot, program_copy;
-    SsdFault fault = SsdFault::None;
+    std::optional<StoreJob> snapshot, program_copy;
+    StoreFault fault = StoreFault::None;
     bool issued = false, retired = false, finished = false;
 };
 
@@ -58,8 +58,8 @@ struct InputPage final : ByteSource {
     std::shared_ptr<const RetentionMembership> retention_membership() const noexcept override { return membership; }
     std::shared_ptr<const RetentionMembership> membership = std::make_shared<RetentionMembership>();
     std::unique_ptr<PendingPage> staging;
-    std::optional<SsdLane> lane;
-    SsdExtent extent;
+    std::optional<StoreLane> lane;
+    StoreExtent extent;
     std::uint64_t content = 0, captured = 0, ready = 0;
     std::vector<GenerationStorage> provisioned;
     Nodes descriptors;
@@ -81,9 +81,9 @@ bool terminal(WriteTicketState state) {
 } // namespace
 
 struct WriteLifecycle::Impl {
-    Impl(SsdStore& storage, WriteLimits bounds)
+    Impl(ByteStore& storage, WriteLimits bounds)
         : store(storage), limits(bounds), memory(Demand{bounds.capture_bytes, 0, 0}, 0), registry(memory),
-          trace_file(storage.info().final_path.native() + std::filesystem::path(".model.tsv").native()) {
+          trace_file(storage.trace_base().native() + std::filesystem::path(".model.tsv").native()) {
         if (!bounds.max_tickets || !bounds.generations_per_page || !bounds.capture_bytes)
             throw std::invalid_argument("positive write lifecycle limits required");
         if (std::filesystem::exists(trace_file)) throw std::invalid_argument("model data trace already exists");
@@ -93,7 +93,7 @@ struct WriteLifecycle::Impl {
     }
     void log(const char* event, GlobalRequestId parent = {}, CommandId cmd = {}, DluKey key = {},
              Generation generation = {}, std::uint64_t mask = 0, std::uint64_t epoch = 0,
-             OperationId op = {}, const SsdExtent& extent = {}, std::optional<SsdJob> job = {}) {
+             OperationId op = {}, const StoreExtent& extent = {}, std::optional<StoreJob> job = {}) {
         const auto ns = std::chrono::duration_cast<std::chrono::nanoseconds>(
             std::chrono::steady_clock::now().time_since_epoch()).count();
         trace << ns << '\t' << now.value << '\t' << event << '\t' << parent.value << '\t' << cmd.value
@@ -127,9 +127,9 @@ struct WriteLifecycle::Impl {
         std::vector<GenerationStorage> slots;
         slots.reserve(limits.generations_per_page);
         for (std::size_t i = 0; i < limits.generations_per_page; ++i) {
-            auto pending = store.allocate(SsdRegion::Pending);
+            auto pending = store.allocate(StoreRegion::Pending);
             if (!pending) return {};
-            auto destination = store.allocate(SsdRegion::Nand);
+            auto destination = store.allocate(StoreRegion::Nand);
             if (!destination) return {};
             slots.push_back({std::move(*pending), std::move(*destination)});
         }
@@ -138,7 +138,7 @@ struct WriteLifecycle::Impl {
     bool provision(InputPage& input) {
         input.lane = store.try_reserve_lane();
         if (!input.lane) return false;
-        input.staging = PendingPage::try_open(store, SsdRegion::InputRetention, *input.lane);
+        input.staging = PendingPage::try_open(store, StoreRegion::InputRetention, *input.lane);
         if (!input.staging) return false;
         input.extent = input.staging->extent();
         input.provisioned = provision_slots();
@@ -305,7 +305,7 @@ struct WriteLifecycle::Impl {
         if (total > remaining_descriptors()) return InputDisposition::Backpressured;
         std::map<std::shared_ptr<InputPage>, Nodes> nodes;
         std::map<std::shared_ptr<InputPage>,std::vector<GenerationStorage>> rearmed;
-        std::map<std::shared_ptr<InputPage>,SsdLane> new_lanes;
+        std::map<std::shared_ptr<InputPage>,StoreLane> new_lanes;
         for (auto& item : extra) {
             if (!item.second) continue;
             auto& page = *item.first;
@@ -366,8 +366,8 @@ struct WriteLifecycle::Impl {
         ++counters.external_commits;
         log("global-commit", id);
     }
-    bool check(const SsdCompletion& completion) {
-        if (completion.status == SsdStatus::Ok && completion.actual_bytes == dlu_bytes) return true;
+    bool check(const StoreCompletion& completion) {
+        if (completion.status == StoreStatus::Ok && completion.actual_bytes == dlu_bytes) return true;
         fail(WriteTicketState::BackendError);
         return false;
     }
@@ -412,7 +412,7 @@ struct WriteLifecycle::Impl {
             log("pending-write", {}, {}, key.first, key.second, visible, 0, {}, a.storage.pending, a.snapshot);
         }
         if (a.snapshot) {
-            auto completion = wait ? std::optional<SsdCompletion>{store.wait(*a.snapshot)} : store.try_take(*a.snapshot);
+            auto completion = wait ? std::optional<StoreCompletion>{store.wait(*a.snapshot)} : store.try_take(*a.snapshot);
             if (!completion) return false;
             a.snapshot.reset();
             if (!check(*completion)) return false;
@@ -426,7 +426,7 @@ struct WriteLifecycle::Impl {
                 log("program-copy", {}, {}, key.first, key.second, full_page, destination->epoch,
                     destination->operation, destination->extent, a.program_copy);
             }
-            auto completion = wait ? std::optional<SsdCompletion>{store.wait(*a.program_copy)}
+            auto completion = wait ? std::optional<StoreCompletion>{store.wait(*a.program_copy)}
                                    : store.try_take(*a.program_copy);
             if (completion) {
                 a.program_copy.reset();
@@ -498,7 +498,7 @@ struct WriteLifecycle::Impl {
         return changed;
     }
 
-    SsdStore& store;
+    ByteStore& store;
     WriteLimits limits;
     ResourcePool memory;
     PayloadRegistry registry;
@@ -512,11 +512,11 @@ struct WriteLifecycle::Impl {
     std::weak_ptr<const PhysicalReadVersion> erased_template;
     WriteStats counters;
     std::optional<WriteTicketState> stop;
-    SsdFault next_fault = SsdFault::None;
+    StoreFault next_fault = StoreFault::None;
     HostConfiguration host;
 };
 
-WriteLifecycle::WriteLifecycle(SsdStore& store, WriteLimits limits)
+WriteLifecycle::WriteLifecycle(ByteStore& store, WriteLimits limits)
     : impl_(std::make_unique<Impl>(store, limits)) {}
 WriteLifecycle::~WriteLifecycle() {
     for (auto& item : impl_->attempts) impl_->abandon(item.second);
@@ -525,7 +525,7 @@ void WriteLifecycle::configure_host(const HostConfiguration& host) { impl_->host
 
 std::optional<std::vector<ByteSlice>> WriteLifecycle::capture_pages(std::size_t bytes, const PageReader& read) {
     auto& s = *impl_;
-    if (s.stop || s.store.stop_reason()) throw SsdStopped();
+    if (s.stop || s.store.stop_reason()) throw StoreStopped();
     if (!read || !bytes || bytes % dlu_bytes) throw std::invalid_argument("whole initialization pages required");
     auto reservation = s.memory.try_reserve({bytes, 0, 0});
     if (!reservation) return {};
@@ -592,17 +592,17 @@ InputDisposition WriteLifecycle::reserve_block(const std::vector<DluKey>& dlus, 
     s.pages.merge(index);
     out = std::move(draft);
     return InputDisposition::Registered;
-} catch (const SsdStopped&) {
+} catch (const StoreStopped&) {
     return InputDisposition::BackendError;
 }
 InputDisposition WriteLifecycle::reserve_batch(std::vector<PreparedGlobal>& batch) {
     try { return impl_->reserve(batch); }
-    catch (const SsdStopped&) { return InputDisposition::BackendError; }
+    catch (const StoreStopped&) { return InputDisposition::BackendError; }
 }
 
 InputDisposition WriteLifecycle::reserve_with_reads(std::vector<PreparedGlobal>& batch) {
     try { return impl_->reserve(batch, true); }
-    catch (const SsdStopped&) { return InputDisposition::BackendError; }
+    catch (const StoreStopped&) { return InputDisposition::BackendError; }
 }
 void WriteLifecycle::register_erased_template(const std::shared_ptr<const PhysicalReadVersion>& page) {
     if (!impl_->erased_template.expired()) throw std::logic_error("read template already installed");
@@ -661,7 +661,7 @@ void WriteLifecycle::program_issued(const ProgramOperation& op, std::uint64_t ep
     a.version->epoch = epoch;
     a.version->operation = op.id;
     a.fault = s.next_fault;
-    s.next_fault = SsdFault::None;
+    s.next_fault = StoreFault::None;
     ++s.counters.program_issued;
     s.log("program-issued", {}, {}, op.dlu, op.context, a.received, epoch, op.id, a.version->extent);
 }
@@ -766,13 +766,13 @@ std::optional<NandPage> WriteLifecycle::nand(PhysicalNandAddress page) const {
     const auto& p = *i->second;
     return NandPage{p.epoch,p.operation,p.extent,p.ready};
 }
-std::optional<SsdJob> WriteLifecycle::program_io(DluKey key) const {
+std::optional<StoreJob> WriteLifecycle::program_io(DluKey key) const {
     auto i = impl_->attempts.lower_bound({key,Generation{}});
     for (; i != impl_->attempts.end() && !(key < i->first.first); ++i)
         if (i->second.program_copy) return i->second.program_copy;
     return {};
 }
-std::optional<SsdJob> WriteLifecycle::pending_io(DluKey key) const {
+std::optional<StoreJob> WriteLifecycle::pending_io(DluKey key) const {
     auto i = impl_->attempts.lower_bound({key,Generation{}});
     for (; i != impl_->attempts.end() && !(key < i->first.first); ++i)
         if (i->second.snapshot) return i->second.snapshot;
@@ -792,7 +792,7 @@ std::shared_ptr<const PhysicalReadVersion> WriteLifecycle::pin_nand(
         throw std::logic_error("issued sense has no matching published NAND version");
     return it->second;
 }
-void WriteLifecycle::inject_next_program(SsdFault fault) { impl_->next_fault = fault; }
+void WriteLifecycle::inject_next_program(StoreFault fault) { impl_->next_fault = fault; }
 WriteStats WriteLifecycle::stats() const { return impl_->counters; }
 WriteLimits WriteLifecycle::limits() const noexcept { return impl_->limits; }
 std::uint64_t WriteLifecycle::store_session() const noexcept { return impl_->store.session(); }
