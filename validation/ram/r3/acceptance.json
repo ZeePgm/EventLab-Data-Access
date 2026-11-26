@@ -1,0 +1,472 @@
+{
+  "stage": "R3",
+  "gate": "GR3",
+  "source": "93953225207b93fbd0b42cfb64f726425adebf37",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r3.json",
+  "manifest_sha256": "6f9f2c8bfced66a132f7e1c968403c14496846f1c30cad1eb5c3554418fb1706",
+  "stage_status": "ACCEPTED",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r3",
+  "items": [
+    {
+      "acceptance_id": "RAM19",
+      "owner_task": "T-R3-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "native/runs/formal-002"
+      ],
+      "actual_commands": [
+        "native/runs/formal-002/ram-pending.json",
+        "native/runs/formal-002/ram-cold.json",
+        "native/runs/formal-002/ram-warm.json",
+        "native/runs/formal-002/ssd-pending.json",
+        "native/runs/formal-002/ssd-cold.json",
+        "native/runs/formal-002/ssd-warm.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "native/runs/formal-002/ram-pending",
+        "native/runs/formal-002/ram-cold",
+        "native/runs/formal-002/ram-warm",
+        "native/runs/formal-002/ssd-pending",
+        "native/runs/formal-002/ssd-cold",
+        "native/runs/formal-002/ssd-warm"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "backends": [
+          "ram",
+          "ssd"
+        ],
+        "model_sources": [
+          "pending",
+          "nand",
+          "cache"
+        ],
+        "versions": [
+          17,
+          18
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM20",
+      "owner_task": "T-R3-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "native/runs/formal-002"
+      ],
+      "actual_commands": [
+        "native/runs/formal-002/ram-dual.json",
+        "native/runs/formal-002/ram-backend-error.json",
+        "native/runs/formal-002/ram-write-error.json",
+        "native/runs/formal-002/ram-pending.json",
+        "native/runs/formal-002/ssd-dual.json",
+        "native/runs/formal-002/ssd-backend-error.json",
+        "native/runs/formal-002/ssd-write-error.json",
+        "native/runs/formal-002/ssd-pending.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 8,
+      "executed": 8,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "native/runs/formal-002/ram-dual",
+        "native/runs/formal-002/ram-backend-error",
+        "native/runs/formal-002/ram-write-error",
+        "native/runs/formal-002/ram-pending",
+        "native/runs/formal-002/ssd-dual",
+        "native/runs/formal-002/ssd-backend-error",
+        "native/runs/formal-002/ssd-write-error",
+        "native/runs/formal-002/ssd-pending"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "joined_orders": [
+          "model then bytes",
+          "bytes then model"
+        ],
+        "terminal_errors": [
+          "missing model fragment",
+          "data read",
+          "data write"
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM21",
+      "owner_task": "T-R3-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "native/runs/formal-002"
+      ],
+      "actual_commands": [
+        "native/runs/formal-002/ram-cold.json",
+        "native/runs/formal-002/ram-warm.json",
+        "native/runs/formal-002/ram-stale.json",
+        "native/runs/formal-002/ssd-cold.json",
+        "native/runs/formal-002/ssd-warm.json",
+        "native/runs/formal-002/ssd-stale.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "native/runs/formal-002/ram-cold",
+        "native/runs/formal-002/ram-warm",
+        "native/runs/formal-002/ram-stale",
+        "native/runs/formal-002/ssd-cold",
+        "native/runs/formal-002/ssd-warm",
+        "native/runs/formal-002/ssd-stale"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "delayed_sources": [
+          "Nand",
+          "Cache"
+        ],
+        "version_slices": [
+          17,
+          18
+        ],
+        "also_checked": [
+          "late model completion",
+          "duplicate model completion",
+          "stale and foreign job identity"
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM22",
+      "owner_task": "T-R3-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "cancel/runs/cpu-002",
+        "repair-001/cancel-medium/runs/native-001"
+      ],
+      "actual_commands": [
+        "cancel\\runs\\cpu-002\\execute-host-ram-before-queue.json",
+        "cancel\\runs\\cpu-002\\execute-host-ram-consuming.json",
+        "cancel\\runs\\cpu-002\\execute-host-ram-issued.json",
+        "cancel\\runs\\cpu-002\\execute-host-ram-published-unclaimed.json",
+        "cancel\\runs\\cpu-002\\execute-host-ram-ready-unpublished.json",
+        "cancel\\runs\\cpu-002\\execute-physical-ssd-before-queue.json",
+        "cancel\\runs\\cpu-002\\execute-physical-ssd-consuming.json",
+        "cancel\\runs\\cpu-002\\execute-physical-ssd-issued.json",
+        "cancel\\runs\\cpu-002\\execute-physical-ssd-published-unclaimed.json",
+        "cancel\\runs\\cpu-002\\execute-physical-ssd-ready-unpublished.json",
+        "repair-001\\cancel-medium\\runs\\native-001\\execute-host-ram-medium-01.json",
+        "repair-001\\cancel-medium\\runs\\native-001\\execute-physical-ssd-medium-01.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 12,
+      "executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "cancel/runs/cpu-002/binding.json",
+        "repair-001/cancel-medium/runs/native-001/binding.json",
+        "independent/worker-issued-003.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "host-ram": {
+          "positions": [
+            "before-queue",
+            "ready-unpublished",
+            "published-unclaimed",
+            "consuming",
+            "medium-active"
+          ],
+          "prior_worker_gate_supplementary": true,
+          "attempts": 1,
+          "native_window": {
+            "parent": 2,
+            "job": 4,
+            "allocated_slot": 17,
+            "allocation_generation": 1,
+            "native_submit_ns": 1265056239693300,
+            "pre_ns": 1265056239698400,
+            "cancel_ns": 1265056239698600,
+            "post_ns": 1265056239701100,
+            "release_permission_ns": 1265056240075800,
+            "physical_complete_ns": 1265056240086200,
+            "worker_terminal_ns": 1265056240090100,
+            "captured_half_bytes": 2048,
+            "windows_result": null
+          }
+        },
+        "physical-ssd": {
+          "positions": [
+            "before-queue",
+            "ready-unpublished",
+            "published-unclaimed",
+            "consuming",
+            "medium-active"
+          ],
+          "prior_worker_gate_supplementary": true,
+          "attempts": 1,
+          "native_window": {
+            "parent": 2,
+            "job": 4,
+            "allocated_slot": 17,
+            "allocation_generation": 1,
+            "native_submit_ns": 1265057704580200,
+            "pre_ns": 1265057704625200,
+            "cancel_ns": 1265057704626000,
+            "post_ns": 1265057704629800,
+            "release_permission_ns": 1265057704772700,
+            "physical_complete_ns": 1265057704780800,
+            "worker_terminal_ns": 1265057704786800,
+            "captured_half_bytes": 0,
+            "windows_result": [
+              997,
+              258,
+              258
+            ]
+          }
+        }
+      }
+    },
+    {
+      "acceptance_id": "RAM23",
+      "owner_task": "T-R3-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "native/runs/formal-002"
+      ],
+      "actual_commands": [
+        "native/runs/formal-002/ram-full.json",
+        "native/runs/formal-002/ram-missing.json",
+        "native/runs/formal-002/ram-mixed.json",
+        "native/runs/formal-002/ssd-full.json",
+        "native/runs/formal-002/ssd-missing.json",
+        "native/runs/formal-002/ssd-mixed.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "native/runs/formal-002/ram-full",
+        "native/runs/formal-002/ram-missing",
+        "native/runs/formal-002/ram-mixed",
+        "native/runs/formal-002/ssd-full",
+        "native/runs/formal-002/ssd-missing",
+        "native/runs/formal-002/ssd-mixed"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "retention_fragments": {
+          "complete": 128,
+          "missing": 127
+        },
+        "missing_fragment": [
+          0,
+          0
+        ],
+        "residual_bytes_per_backend": 4096,
+        "restored_bytes_per_successful_trial": 8192,
+        "recovery_error": "MissingRecoveryData",
+        "retry": true
+      }
+    },
+    {
+      "acceptance_id": "RAM24",
+      "owner_task": "T-R3-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-002/source.json",
+        "repair-001/runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "native/runs/formal-002"
+      ],
+      "actual_commands": [
+        "native/runs/formal-002/ram-mixed.json",
+        "native/runs/formal-002/ram-stale.json",
+        "native/runs/formal-002/ssd-mixed.json",
+        "native/runs/formal-002/ssd-stale.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts listed; shared receipts deduplicated by path across acceptance rows",
+      "discovered": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "native/runs/formal-002/ram-mixed",
+        "native/runs/formal-002/ram-stale",
+        "native/runs/formal-002/ssd-mixed",
+        "native/runs/formal-002/ssd-stale"
+      ],
+      "independent_review": "independent/review-001.json",
+      "finding": {
+        "status": "ACCEPTED",
+        "mixed_sequence": [
+          "recover",
+          "space refusal",
+          "retry",
+          "temporary page copy/read/release",
+          "cancel",
+          "success",
+          "error",
+          "drain",
+          "close"
+        ],
+        "temporary_bytes": 4096,
+        "both_closed": true
+      }
+    }
+  ],
+  "source_comparison": {
+    "candidate": "93953225207b93fbd0b42cfb64f726425adebf37",
+    "previous_candidate": "7f1aac2b2805e563f999c3ff90e93a1546dd56a5",
+    "baseline_cpu_tests": 637,
+    "repair_cpu_tests": 34,
+    "baseline_git_inputs": 324,
+    "repair_git_inputs": 325,
+    "inherited_core_paths_changed": [
+      "include/hbf_eventlab/data/byte_store.hpp",
+      "include/hbf_eventlab/data/direct_file.hpp",
+      "include/hbf_eventlab/data/read_transfer_probe.hpp",
+      "src/data/direct_file.cpp",
+      "src/data/ram_store.cpp",
+      "src/data/ssd_store.cpp"
+    ],
+    "native_run": "E:\\SSD_Access\\experiments\\ram-plan\\r3\\native\\runs\\formal-002",
+    "cancellation_run": "E:\\SSD_Access\\experiments\\ram-plan\\r3\\cancel\\runs\\cpu-002",
+    "native_active_run": "E:\\SSD_Access\\experiments\\ram-plan\\r3\\repair-001\\cancel-medium\\runs\\native-001",
+    "native_binary": "d9e8d671fb0356630c2456641e378ac87436210683f2a410e1e54fd41d25a58b",
+    "repair_cancel_binary": "d06c003d592e6c22e030611579a74948b3ff2fa2d71b4a8cb9dd97b582c37d0e"
+  },
+  "commands": [
+    "runs/build-002/build.json",
+    "runs/ctest-001/ctest.json",
+    "repair-001/runs/build-001/build.json",
+    "repair-001/runs/ctest-001/ctest.json",
+    "native/runs/formal-002/binding.json",
+    "cancel/runs/cpu-002/binding.json",
+    "repair-001/cancel-medium/runs/native-001/binding.json",
+    "independent/review-001.json"
+  ],
+  "regression_before": {
+    "executed": 637,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "b306c4a1a6e600a29da9a7345e94484bf7a0186fc51d88fb1138e964ebd1f475",
+    "discovery_count": 637
+  },
+  "regression_repair": {
+    "executed": 34,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "3f6f3f3a28105c0d58dcd7201c660881da92a558bd8c2203c2093b9fcae08b4d",
+    "discovery_count": 637
+  },
+  "retained_failures": [
+    "resume-001/identity.json",
+    "independent/worker-issued-003.json",
+    "cancel/runs/cpu-002",
+    "cancel/runs/cpu-001",
+    "native/runs/preflight-001"
+  ],
+  "handoff": "T-R4-01 through 04. Run M/R/S on same core, 36 finite samples, separate Host-online self replay, each with independent expected bytes and physical ownership. GPU and profile are still pending."
+}
