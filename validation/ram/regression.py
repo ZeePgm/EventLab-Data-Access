@@ -127,10 +127,14 @@ class Run:
                     if p.is_file() and (p.suffix.lower() in (".exe", ".lib", ".dll") or p.name in ("build.ninja","CMakeCache.txt"))}
         write(self.directory/"products.json", products)
 
-    def ctest(self, extra):
+    def ctest(self, extra, required_file=None):
         base = [TOOLCHAIN/"CMake/bin/ctest.exe", "--test-dir", self.build, "-C", "Release"]
         discovery = json.loads(self.call("discover", base+["--show-only=json-v1"], 120).read_bytes())["tests"]
         expected = self.config["expected"] + extra
+        if required_file:
+            expected = required_file.read_text(encoding="ascii").splitlines()
+            write(self.directory/"selection.json", {"path":str(required_file.resolve()),
+                  "sha256":sha(required_file),"selected":len(expected)})
         known = [t["name"] for t in discovery]
         missing = set(expected) - set(known)
         if not expected or missing or len(set(known)) != len(known) or len(set(expected)) != len(expected):
@@ -157,6 +161,8 @@ def main():
     parser.add_argument("--mode", choices=["cpu","cuda"], default="cuda")
     parser.add_argument("--extra", action="append", default=[])
     parser.add_argument("--id")
+    parser.add_argument("--required-file",type=Path,
+                        help="Run the names in a previously frozen scope for a targeted repair.")
     args = parser.parse_args()
     root = args.stage_root.resolve()
     if args.action == "freeze":
@@ -178,7 +184,7 @@ def main():
     if args.action == "build":
         run.build_all()
     else:
-        run.ctest(args.extra)
+        run.ctest(args.extra,args.required_file)
 
 
 if __name__ == "__main__":

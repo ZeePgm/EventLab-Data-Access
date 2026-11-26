@@ -13,15 +13,54 @@ from regression import REPO, Run, sha, write
 from check_cancel import POSITIONS
 
 
+def run_medium(run,fixtures,executable,physical,build_run,origin):
+    controls = {"host-ram": ("complete-before-cancel","RAM destination not partial"),
+                "physical-ssd": ("native-finished","SSD native pending")}
+    write(run.directory/"binding.json", {
+        "build":str(build_run), "build_head":origin["head"], "binary_sha256":sha(executable),
+        "build_products_sha256":sha(build_run/"products.json"), "checker_sha256":sha(HERE/"check_cancel.py"),
+        "fixture":str(fixtures), "fixture_manifest_sha256":sha(fixtures/"manifest.json"),
+        "ssd_attempt_cap":24, "ram_attempt_cap":1, "attempt_deadline_s":120, "drain_s":10,
+        "close_s":30, "stage":"RAM22 issued correction", "physical_raw_root":str(physical),
+        "request":{"address":192,"read_bytes":64,"physical_read_bytes":4096,"version":17,
+                   "read_parents":1,"last_use":"CPU claim/consume","tail_address":2048,"tail_bytes":2048},
+        "qualified_ssd":"ReadFile ERROR_IO_PENDING plus zero-time native event WAIT_TIMEOUT immediately before and after owner cancel",
+        "qualified_ram":"first 2048 bytes equal F-BYTES, second 2048 bytes equal poison during owner cancel; all tail bytes checked after completion"})
+    attempts=[]
+    for backend in controls:
+        for index in range(1,2 if backend=="host-ram" else 25):
+            key=f"{backend}-medium-{index:02d}"
+            raw=(physical if backend=="physical-ssd" else run.directory)/key
+            run.call("execute-"+key,[executable,backend,"medium-active",fixtures,raw],120,expected=(0,77))
+            code=json.loads((run.directory/("execute-"+key+".json")).read_bytes())["exit_code"]
+            verifier=[sys.executable,"-B",HERE/"check_cancel.py",raw,fixtures,backend,"medium-active"]
+            run.call("verify-"+key,verifier+([] if code==0 else ["--miss"]),30)
+            attempts.append({"backend":backend,"attempt":index,"raw":str(raw),"exit_code":code})
+            if code:
+                continue
+            for mutation,reason in (controls[backend],("early-take","premature reuse"),
+                                    ("before-physical-submit","worker gate chronology"),
+                                    ("wrong-extent","real action identity"),("publish-after-cancel","prohibited external-ready")):
+                log=run.call("reject-"+key+"-"+mutation,verifier+["--mutate",mutation],30,expected=(1,))
+                if not log.read_text().strip().splitlines()[-1].startswith("ValueError: "+reason):
+                    raise RuntimeError("wrong rejection for "+mutation)
+            break
+    accepted={a["backend"] for a in attempts if a["exit_code"]==0}
+    write(run.directory/"outcomes.json",{"attempts":attempts,"qualified":sorted(accepted),"all_qualified":len(accepted)==2})
+    if len(accepted)!=2:
+        raise RuntimeError("no qualified actual transfer for "+str(controls.keys()-accepted))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", type=Path)
     parser.add_argument("run_id")
     parser.add_argument("fixtures", type=Path)
     parser.add_argument("--build-run", required=True)
+    parser.add_argument("--medium-active",action="store_true")
     args = parser.parse_args()
     stage = args.stage.resolve(strict=True)
-    root = stage/"cancel"
+    root = stage / ("cancel-medium" if args.medium_active else "cancel")
     root.mkdir(exist_ok=True)
     stage_profile = json.loads((stage/"profile.json").read_bytes())
     if not (root/"profile.json").exists():
@@ -50,6 +89,8 @@ def main():
         raise ValueError("insufficient resources")
     physical = run.ssd/("ram22-"+args.run_id)
     physical.mkdir()
+    if args.medium_active:
+        return run_medium(run,fixtures,executable,physical,build_run,origin)
     locations = {}
     for backend in ("host-ram", "physical-ssd"):
         for pos in POSITIONS:
