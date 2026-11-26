@@ -6,6 +6,7 @@
 #include <memory>
 
 namespace hbf_eventlab::data {
+class ReadTransferProbe;
 
 enum class DirectFileMode { OpenReadOnly };
 
@@ -48,7 +49,8 @@ public:
     DirectFile& operator=(const DirectFile&) = delete;
 
     const DirectFileInfo& info() const noexcept { return info_; }
-    std::size_t read(std::uint64_t offset, std::uint8_t* buffer, std::size_t bytes);
+    std::size_t read(std::uint64_t offset, std::uint8_t* buffer, std::size_t bytes,
+                     ReadTransferProbe* probe = nullptr);
     std::size_t write(std::uint64_t offset, const std::uint8_t* buffer, std::size_t bytes);
 
 private:

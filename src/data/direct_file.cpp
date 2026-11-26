@@ -1,4 +1,5 @@
 #include "hbf_eventlab/data/direct_file.hpp"
+#include "hbf_eventlab/data/read_transfer_probe.hpp"
 
 #include <algorithm>
 #include <limits>
@@ -146,7 +147,7 @@ struct DirectFile::Impl {
     }
 
     std::size_t transfer(const DirectFileInfo& info, std::uint64_t offset, std::size_t bytes,
-                         std::uint8_t* destination, const std::uint8_t* source) {
+                         std::uint8_t* destination, const std::uint8_t* source, ReadTransferProbe* probe = nullptr) {
         const void* buffer = destination ? destination : source;
         if (!buffer || bytes == 0 || bytes > std::numeric_limits<DWORD>::max() ||
             reinterpret_cast<std::uintptr_t>(buffer) % info.alignment_bytes != 0 ||
@@ -166,10 +167,9 @@ struct DirectFile::Impl {
         const BOOL started = destination
             ? ReadFile(file.value, destination, length, nullptr, &request)
             : WriteFile(file.value, source, length, nullptr, &request);
-        if (!started) {
-            const auto error = GetLastError();
-            if (error != ERROR_IO_PENDING) windows_error(destination ? "ReadFile" : "WriteFile", error);
-        }
+        const DWORD error = started ? ERROR_SUCCESS : GetLastError();
+        if (!started && error != ERROR_IO_PENDING) windows_error(destination ? "ReadFile" : "WriteFile", error);
+        if (probe) probe->observe({offset,bytes,0,destination,&request,event.value,error});
         DWORD completed = 0;
         if (!GetOverlappedResult(file.value, &request, &completed, TRUE)) {
             windows_error(destination ? "GetOverlappedResult(read)" : "GetOverlappedResult(write)");
@@ -232,11 +232,11 @@ DirectFile::DirectFile(const std::filesystem::path& path, DirectFileMode mode) {
 
 DirectFile::~DirectFile() = default;
 
-std::size_t DirectFile::read(std::uint64_t offset, std::uint8_t* buffer, std::size_t bytes) {
+std::size_t DirectFile::read(std::uint64_t offset, std::uint8_t* buffer, std::size_t bytes, ReadTransferProbe* probe) {
 #ifdef _WIN32
-    return impl_->transfer(info_, offset, bytes, buffer, nullptr);
+    return impl_->transfer(info_, offset, bytes, buffer, nullptr, probe);
 #else
-    (void)offset; (void)buffer; (void)bytes;
+    (void)offset; (void)buffer; (void)bytes; (void)probe;
     unsupported();
 #endif
 }

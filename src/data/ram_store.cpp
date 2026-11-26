@@ -1,4 +1,5 @@
 #include "hbf_eventlab/data/ram_store.hpp"
+#include "hbf_eventlab/data/read_transfer_probe.hpp"
 #include "hbf_eventlab/data/ssd_store.hpp"
 
 #include <algorithm>
@@ -74,7 +75,8 @@ struct RamPage final : StoreBacking {
 
 class RamMedium final : public ByteMedium {
 public:
-    explicit RamMedium(std::size_t limit) : ledger_(std::make_shared<RamLedger>(limit)) {}
+    RamMedium(std::size_t limit, std::shared_ptr<ReadTransferProbe> probe)
+        : ledger_(std::make_shared<RamLedger>(limit)), probe_(std::move(probe)) {}
 
     std::filesystem::path open(const std::filesystem::path& prefix, std::uint64_t logical_bytes) override {
         const auto path = prefix.native() + std::filesystem::path(".memory.tsv").native();
@@ -142,7 +144,14 @@ public:
         auto& p = page(extent);
         std::lock_guard<std::mutex> guard(ledger_->mutex);
         if (!p.contains(range)) throw std::logic_error("uninitialized RAM read");
-        std::memcpy(dst, p.payload.get() + range.offset, range.bytes);
+        const auto source = p.payload.get() + range.offset;
+        if (probe_ && extent.region() == StoreRegion::Nand && range.bytes > 1) {
+            const auto half = range.bytes / 2;
+            std::memset(dst + half, 0xd3, range.bytes - half);
+            std::memcpy(dst, source, half);
+            probe_->observe({extent.offset()+range.offset,range.bytes,half,dst,source,nullptr,0});
+            std::memcpy(dst + half, source + half, range.bytes - half);
+        } else std::memcpy(dst, source, range.bytes);
         ledger_->counters.read_bytes += range.bytes;
         ledger_->record("read", p.id, p.region, range);
         return range.bytes;
@@ -221,12 +230,13 @@ private:
         return *p;
     }
     std::shared_ptr<RamLedger> ledger_;
+    std::shared_ptr<ReadTransferProbe> probe_;
 };
 
 } // namespace
 
 RamStore::RamStore(const std::filesystem::path& path, const StoreConfig& config, std::size_t limit)
-    : ByteStore(path, config, std::make_unique<RamMedium>(limit)) {}
+    : ByteStore(path, config, std::make_unique<RamMedium>(limit,config.nand_read_probe)) {}
 RamUsage RamStore::memory() const { return static_cast<const RamMedium&>(medium()).memory(); }
 bool RamStore::valid(const StoreExtent& extent, std::size_t offset, std::size_t bytes) const {
     if (!extent || extent.id().session != session()) throw std::invalid_argument("foreign RAM extent");

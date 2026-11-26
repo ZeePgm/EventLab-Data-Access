@@ -1,6 +1,13 @@
 #include "hbf_eventlab/data/ram_store.hpp"
 #include "hbf_eventlab/data/ssd_store.hpp"
 #include "hbf_eventlab/data/read_lifecycle.hpp"
+#include "hbf_eventlab/data/read_transfer_probe.hpp"
+#include <atomic>
+#include <thread>
+#ifdef _WIN32
+#define NOMINMAX
+#include <windows.h>
+#endif
 #include <algorithm>
 #include <chrono>
 #include <fstream>
@@ -27,6 +34,22 @@ ResolvedSimulationConfiguration config(const fs::path& fixtures) {
     cfg.host.max_replay_passes=1;
     return resolve_configuration(cfg);
 }
+struct MediumProbe final : ReadTransferProbe {
+    ReadTransferObservation sample{};
+    std::atomic<bool> entered{false}, released{false};
+    bool qualified = false;
+    void observe(ReadTransferObservation s) noexcept override {
+        sample=s;
+        entered.store(true,std::memory_order_release);
+        while (!released.load(std::memory_order_acquire)) std::this_thread::yield();
+    }
+    unsigned event_state() const {
+#ifdef _WIN32
+        if (sample.completion_event) return WaitForSingleObject(sample.completion_event,0);
+#endif
+        return 0;
+    }
+};
 class Case {
 public:
     Case(ByteStore& medium,const fs::path& fixtures,const fs::path& directory)
@@ -39,8 +62,13 @@ public:
         file.read(reinterpret_cast<char*>(page.data()),page.size());
         check(file.gcount()==dlu_bytes,"missing data fixture");
     }
-    void run(const std::string& position) {
-        const bool before=position=="before-queue",issued=position=="issued",
+    void run(const std::string& position,MediumProbe& probe) {
+        struct Release {
+            MediumProbe& probe;
+            ~Release() { probe.released.store(true,std::memory_order_release); }
+        } release{probe};
+        const bool inside=position=="medium-active";
+        const bool before=position=="before-queue",issued=position=="issued" || inside,
                    hidden=position=="ready-unpublished",unclaimed=position=="published-unclaimed",
                    consuming=position=="consuming";
         check(before||issued||hidden||unclaimed||consuming,"unknown position");
@@ -60,13 +88,41 @@ public:
             const auto job=reads.read_io(id);
             check(job && store.wait_issued(*job),"gate did not hold a worker-issued source read");
             log("issued-held",id);
-            accept_cancel(id);
+            if (inside) {
+                store.pause_after_issue(false);
+                const auto deadline=wall()+10'000'000'000ull;
+                while (!probe.entered.load(std::memory_order_acquire))
+                    check(wall()<deadline,"worker never entered actual medium");
+                const auto s=probe.sample;
+                const auto pre=wall();
+                const auto pre_state=probe.event_state();
+                const auto verdict=reads.cancel(id);
+                const auto post_state=probe.event_state();
+                const auto post=wall();
+                check(verdict==RequestCancel::Accepted && reads.cancel(id)==RequestCancel::AlreadyCancelled &&
+                      reads.status(id)==ReadTicketState::Cancelled,"in-medium cancel verdict");
+                probe.qualified = s.completion_event ? s.submit_error==997 && pre_state==258 && post_state==258 :
+                                  s.copied==s.bytes/2 && s.bytes==4096;
+                if (!s.completion_event)
+                    save("partial-destination",{s.destination,s.destination+s.bytes});
+                const auto attempt=sim.try_submit(request(3,Op::Read));
+                const auto prematurely_taken=store.try_take(*job).has_value();
+                std::ofstream evidence(out/"medium.tsv");
+                evidence<<"job\tslot\tsession\toffset\tbytes\tcopied\toperation\tdestination\tevent\tsubmit_error\tpre_state\tpost_state\tpre_ns\tpost_ns\tattempt_blocked\tjob_taken\n"
+                        <<job->generation<<'\t'<<job->slot<<'\t'<<job->session<<'\t'<<s.offset<<'\t'<<s.bytes<<'\t'<<s.copied<<'\t'
+                        <<s.operation<<'\t'<<static_cast<const void*>(s.destination)<<'\t'<<s.completion_event<<'\t'
+                        <<s.submit_error<<'\t'<<pre_state<<'\t'<<post_state<<'\t'<<pre<<'\t'<<post<<'\t'
+                        <<(attempt.disposition==InputDisposition::Backpressured)<<'\t'<<prematurely_taken<<'\n';
+                check(attempt.disposition==InputDisposition::Backpressured && !prematurely_taken,
+                      "in-medium job or parent reused before last use");
+            } else accept_cancel(id);
             const auto pinned=reads.read_io(id);
             check(pinned && pinned->session==job->session && pinned->generation==job->generation &&
                   pinned->slot==job->slot && store.usage().outstanding_jobs==1 &&
                   reads.outstanding_results()==1 && !reads.consume(id),"cancel prematurely reclaimed issued read");
             log("issued-still-owned",id);
             log("release-worker",id);
+            probe.released.store(true,std::memory_order_release);
             store.pause_after_issue(false);
         }
         reads.drain_io();
@@ -115,6 +171,18 @@ public:
               "cancel broke required Cache fill");
         save("next-cache",result->bytes);
         check(reads.consume(next.id),"next result consumption");
+        if (inside) {
+            auto tail=request(4,Op::Read);
+            tail.address=GlobalByteAddress{2048};
+            tail.bytes=2048;
+            check(sim.try_submit(tail).disposition==InputDisposition::Registered,"tail admission");
+            model_done(tail.id);
+            reads.drain_io();
+            const auto* full=reads.peek(tail.id);
+            check(full && full->state==ReadTicketState::Ready,"tail unavailable");
+            save("completed-tail",full->bytes);
+            check(reads.consume(tail.id),"tail not consumed");
+        }
         log("drain-start",next.id);
         sim.close_input();
         const auto report=sim.run_to_completion();
@@ -188,6 +256,9 @@ int main(int argc,char** argv) try {
     StoreConfig cfg;
     cfg.region_pages={8,8,16,2,2};
     cfg.jobs=cfg.buffers=cfg.working_pages=8;
+    auto probe=std::make_shared<MediumProbe>();
+    const bool inside=std::string(argv[2])=="medium-active";
+    if (inside) cfg.nand_read_probe=probe;
     auto store=open_byte_store(argv[1],"Host",out/"backing",cfg,147456);
     if (const auto* ssd=dynamic_cast<const SsdStore*>(store.get())) {
         const auto& i=ssd->info();
@@ -196,7 +267,7 @@ int main(int argc,char** argv) try {
             <<i.final_path.string()<<'\t'<<i.volume_guid_path.string()<<'\t'<<i.volume_serial<<'\t'
             <<i.file_bytes<<'\t'<<i.logical_sector_bytes<<'\t'<<i.physical_sector_bytes<<'\t'<<i.alignment_bytes<<'\n';
     }
-    { Case session(*store,argv[3],out); session.run(argv[2]); }
+    { Case session(*store,argv[3],out); session.run(argv[2],*probe); }
     const auto start=wall();
     store->close();
     const auto u=store->usage();
@@ -204,7 +275,7 @@ int main(int argc,char** argv) try {
     close<<"extents\tjobs\tbuffers\tworking\toutstanding\tclose_ns\n"
          <<u.extents<<'\t'<<u.jobs<<'\t'<<u.buffers<<'\t'<<u.working_pages<<'\t'<<u.outstanding_jobs<<'\t'<<wall()-start<<'\n';
     check(!u.extents && !u.jobs && !u.buffers && !u.working_pages && !u.outstanding_jobs,"close retained credits");
-    return 0;
+    return inside && !probe->qualified ? 77 : 0;
 } catch (const std::exception& ex) {
     std::cerr<<ex.what()<<'\n';
     return 1;

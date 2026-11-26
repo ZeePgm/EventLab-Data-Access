@@ -9,6 +9,7 @@
 #include <stdexcept>
 
 namespace hbf_eventlab::data {
+class ReadTransferProbe;
 
 enum class StoreRegion { InputRetention, Pending, Nand, Cache, Temporary };
 enum class StoreFault { None, ShortRead, ShortWrite, Error };
@@ -25,6 +26,7 @@ struct StoreConfig {
     // Mutable assembly/read pages are independent of in-flight transfer buffers.
     // Zero selects the same bound as buffers.
     std::size_t working_pages = 0;
+    std::shared_ptr<ReadTransferProbe> nand_read_probe{};
 };
 
 struct StoreUsage {
