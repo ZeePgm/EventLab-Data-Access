@@ -66,7 +66,14 @@ def native(folder,medium,volume):
     starts=keyed([r for r in io if r["event"]=="submit"],identity)
     ends=keyed([r for r in io if r["event"]=="complete"],identity)
     check(starts and starts.keys()==ends.keys(),"unpaired physical actions")
-    check(all(starts[k]["wall_ns"]<=r["wall_ns"] and r["actual_bytes"]==r["expected_bytes"] for k,r in ends.items()),"incomplete actual transfer")
+    partial=(folder/"partial-read.tsv").exists()
+    failed=[r for r in ends.values() if r["status"]!="Ok"]
+    if partial:
+        check(medium=="host-ram" and len(failed)==1 and failed[0]["status"]=="Error" and
+              failed[0]["region"]=="Nand" and failed[0]["action"]=="read" and failed[0]["actual_bytes"]==0,"partial-read terminal")
+    else:check(not failed,"unexpected failed native action")
+    check(all(starts[k]["wall_ns"]<=r["wall_ns"] and (r["status"]!="Ok" or r["actual_bytes"]==r["expected_bytes"])
+              for k,r in ends.items()),"incomplete actual transfer")
     if medium=="physical-ssd":
         v=(folder/"backing.bin.volume.tsv").read_text().strip().split("\t")
         actual=Path(v[0].removeprefix("\\\\?\\"))
@@ -178,7 +185,24 @@ def accepted_case(folder,replay,fixture,uuid,volume,mutation=None):
                   (folder/"returned.bin").read_bytes()==bytes([0x6d])*4096,"success consumer after failure/cancel")
             if mode=="error":
                 expected_status=("ShortIo",2048) if medium=="physical-ssd" else ("Error",0)
-                check(any((r["event"],r["status"],r["actual_bytes"])==("injected",*expected_status) for r in io),"wrong fault layer")
+                if (folder/"partial-read.tsv").exists():
+                    sample=rows(folder/"partial-read.tsv")[0]
+                    probe=(folder/"worker-at-failure.bin").read_bytes()
+                    if mutation=="early-error":probe=bytes([0xd3])*4096
+                    independent=(fixture/"F-GPU/B.bin").read_bytes()
+                    check(probe==independent[:2048]+bytes([0xd3])*2048 and
+                          (sample["requested"],sample["copied"],sample["probe_calls"])==(4096,2048,1),"RAM failed before the proven copy boundary")
+                    job=rows(folder/"held-job.tsv")[0]
+                    terminal=rows(folder/"device-terminal.tsv")[0]
+                    check(terminal["status"]==3 and terminal["success_consumed"]==0 and
+                          0<terminal["entered_gpu_ns"]<=terminal["exit_gpu_ns"],"device did not finish with BackendError")
+                    action=keyed([r for r in io if r["job"]==job["generation"] and r["job_slot"]==job["slot"]],lambda r:r["event"])
+                    record,=[r for r in rows(folder/"backing.bin.memory.tsv") if r["event"]=="read-partial-error"]
+                    check(set(action)=={"submit","complete","terminal"} and action["submit"]["offset"]==sample["offset"] and
+                          action["submit"]["wall_ns"]<=sample["wall_ns"]<=record["wall_ns"]<=action["complete"]["wall_ns"]<=action["terminal"]["wall_ns"] and
+                          (record["bytes"],record["slot"],record["generation"])==(2048,action["submit"]["extent"],action["submit"]["generation"]) and
+                          (action["terminal"]["status"],action["terminal"]["actual_bytes"])==("Error",0),"partial medium cause, job or terminal mismatch")
+                else:check(any((r["event"],r["status"],r["actual_bytes"])==("injected",*expected_status) for r in io),"wrong fault layer")
     if mode not in ("cancel","error"):
         check(len(pub)==n,"missing actual successful publications")
         for r,a,e in zip(pub,actual,expected):
@@ -191,6 +215,7 @@ def main():
     parser=argparse.ArgumentParser()
     for name in ("raw","replay","fixtures","profile"):
         parser.add_argument("--"+name,required=True,type=Path)
+    parser.add_argument("--partial-ram-error",action="store_true")
     args=parser.parse_args()
     args.raw=args.raw.resolve(strict=True)
     p=json.loads(args.profile.read_text(encoding="utf-8-sig"))
@@ -203,6 +228,9 @@ def main():
     receipts=[json.loads(s) for s in (args.raw/"commands.jsonl").read_text().splitlines()]
     expected={f"{m}-{s}" for m in ("host-ram","physical-ssd") for s in
               ("content-A","content-B","slot-B","cancel-B","error-B","progress-B","chain-base-1","chain-base-16","chain-alternate-1")}
+    if args.partial_ram_error:
+        expected={"host-ram-error-B"}
+        check((args.raw/"host-ram-error-B"/"partial-read.tsv").is_file(),"missing RAM partial proof")
     check(set(keyed(receipts,lambda r:r["id"]))==expected,"incomplete run set")
     for receipt in receipts:
         check(receipt["exit_code"]==0 and not receipt["timeout"] and receipt["env_gpu"]==p["gpu"] and
@@ -211,8 +239,10 @@ def main():
     for name in sorted(expected):
         runs[name]=accepted_case(args.raw/name,args.replay/name,args.fixtures,uuid,volume)
     controls={}
-    for mode,suffix in (("fallback","content-B"),("lane","content-B"),("address","chain-alternate-1"),("early-slot","slot-B"),
-                        ("false-success","cancel-B"),("heartbeat","progress-B")):
+    mutations=(("fallback","content-B"),("lane","content-B"),("address","chain-alternate-1"),("early-slot","slot-B"),
+               ("false-success","cancel-B"),("heartbeat","progress-B"))
+    if args.partial_ram_error:mutations=(("early-error","error-B"),("false-success","error-B"))
+    for mode,suffix in mutations:
         name="host-ram-"+suffix
         try:accepted_case(args.raw/name,args.replay/name,args.fixtures,uuid,volume,mode)
         except ValueError as e:controls[mode]=str(e)

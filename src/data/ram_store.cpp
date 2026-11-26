@@ -150,6 +150,11 @@ public:
             std::memset(dst + half, 0xd3, range.bytes - half);
             std::memcpy(dst, source, half);
             probe_->observe({extent.offset()+range.offset,range.bytes,half,dst,source,nullptr,0});
+            if (probe_->fail_partial_ram_read()) {
+                ledger_->counters.read_bytes += half;
+                ledger_->record("read-partial-error",p.id,p.region,{range.offset,half});
+                throw std::runtime_error("injected inside RAM read after partial copy");
+            }
             std::memcpy(dst + half, source + half, range.bytes - half);
         } else std::memcpy(dst, source, range.bytes);
         ledger_->counters.read_bytes += range.bytes;

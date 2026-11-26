@@ -1,6 +1,7 @@
 #include "hbflab/async_device.cuh"
 #include "gpu_byte_store.hpp"
 #include "gpu_run_trace.hpp"
+#include "hbf_eventlab/data/read_transfer_probe.hpp"
 
 #include <fstream>
 
@@ -81,6 +82,19 @@ std::ofstream output(const fs::path& path) {
     f.exceptions(std::ios::failbit|std::ios::badbit);
     return f;
 }
+struct PartialReadFault final : data::ReadTransferProbe {
+    Page at_failure{};
+    std::size_t calls=0,copied=0;
+    std::uint64_t wall=0,offset=0;
+    void observe(data::ReadTransferObservation step) noexcept override {
+        ++calls;
+        if (step.destination && step.bytes==at_failure.size()) {
+            std::copy_n(step.destination,step.bytes,at_failure.data());
+            copied=step.copied;offset=step.offset;wall=wall_ns();
+        }
+    }
+    bool fail_partial_ram_read() const noexcept override { return true; }
+};
 void run(const std::string& mode,const std::string& backend,const fs::path& image_a,
          const fs::path& payload,const fs::path& dir) {
     require(fs::is_directory(dir) && fs::is_empty(dir),"fresh run directory required");
@@ -88,12 +102,17 @@ void run(const std::string& mode,const std::string& backend,const fs::path& imag
     auto a=read_page(image_a),input=read_page(payload);
     const auto path=dir/"backing.bin";
     auto cfg=disk_config();cfg.jobs=cfg.buffers=cfg.working_pages=9;
+    std::shared_ptr<PartialReadFault> partial;
+    if (mode=="partial-error") {
+        require(backend=="host-ram","partial RAM read requires Host RAM");
+        partial=std::make_shared<PartialReadFault>();cfg.nand_read_probe=partial;
+    }
     auto store=gpu_store_test::open(backend,path,cfg);
     data::WriteLifecycle writes(*store);data::ReadLifecycle reads(*store,writes);
     DeviceBytes original(4096);Stream stream;Mapped<Observed> obs;
     std::fill_n(obs.host->bytes,4096,0x6d);
     const bool warp=mode=="content",one=mode=="slot",heartbeat=mode=="progress";
-    const bool cancel=mode=="cancel",error=mode=="error";
+    const bool cancel=mode=="cancel",error=mode=="error" || bool(partial);
     require(warp||one||heartbeat||cancel||error,"unknown case");
     const unsigned producers=warp?32:((one||heartbeat)?2:1);
     auto options=gpu_ssd_test::options(false,one?1:2);
@@ -117,7 +136,7 @@ void run(const std::string& mode,const std::string& backend,const fs::path& imag
     };
     if(heartbeat||cancel||error)store->pause_after_issue(true);
     struct Resume {data::ByteStore& s;~Resume(){s.pause_after_issue(false);}} resume{*store};
-    if(error)reads.inject_next_read(backend=="host-ram"?data::StoreFault::Error:data::StoreFault::ShortRead);
+    if(error && !partial)reads.inject_next_read(backend=="host-ram"?data::StoreFault::Error:data::StoreFault::ShortRead);
     bool progress=heartbeat;
     auto start=wall_ns();
     const auto launch=warp?runtime.launch_live({1,32},reinterpret_cast<const void*>(content),{&original.pointer,&obs.device},stream.handle)
@@ -177,11 +196,19 @@ void run(const std::string& mode,const std::string& backend,const fs::path& imag
         const auto bad=*store->stop_reason();
         require(bad.status==(backend=="host-ram"?data::StoreStatus::Error:data::StoreStatus::ShortIo),"wrong store failure");
         event("terminal-error-fenced");
+        if (partial) {
+            require(partial->calls==1 && partial->copied==2048,"missing physical RAM prefix");
+            output(dir/"worker-at-failure.bin").write(reinterpret_cast<const char*>(partial->at_failure.data()),partial->at_failure.size());
+            output(dir/"partial-read.tsv")<<"wall_ns\toffset\trequested\tcopied\tprobe_calls\n"
+                <<partial->wall<<'\t'<<partial->offset<<"\t4096\t"<<partial->copied<<'\t'<<partial->calls<<'\n';
+        }
     } else {
         until([&]{return runtime.live_idle();});runtime.finish_live();require(runtime.drained(),"runtime drain");
     }
     cuda_check(cudaStreamSynchronize(stream.handle));event("last-use-fenced");
     const auto stats=runtime.statistics();
+    if(partial)output(dir/"device-terminal.tsv")<<"status\tsuccess_consumed\tentered_gpu_ns\texit_gpu_ns\n"
+        <<unsigned(obs.host->status[0])<<'\t'<<obs.host->consumed<<'\t'<<obs.host->entered<<'\t'<<obs.host->left<<'\n';
     if(error||cancel)require(stats.submitted==1 && !stats.completed && !stats.result_acks && !stats.active_results &&
         !obs.host->consumed && obs.host->status[0]==(error?Status::BackendError:Status::Cancelled) &&
         std::all_of(obs.host->bytes,obs.host->bytes+4096,[](auto b){return b==0x6d;}),"false delivery after terminal");
@@ -208,6 +235,6 @@ void run(const std::string& mode,const std::string& backend,const fs::path& imag
 }
 }
 int main(int argc,char** argv) try {
-    if(argc!=6)throw std::invalid_argument("gpu_ram_client content|slot|cancel|error|progress BACKEND ORIGINAL_A PAYLOAD OUT_DIR");
+    if(argc!=6)throw std::invalid_argument("gpu_ram_client content|slot|cancel|error|partial-error|progress BACKEND ORIGINAL_A PAYLOAD OUT_DIR");
     run(argv[1],argv[2],argv[3],argv[4],argv[5]);return 0;
 } catch(const std::exception& e) {std::cerr<<e.what()<<'\n';return 1;}

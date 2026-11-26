@@ -12,12 +12,14 @@ from run import exclusive_json, fingerprint
 parser=argparse.ArgumentParser()
 for arg in ("raw","build","fixtures","profile","output"):
     parser.add_argument("--"+arg,type=Path,required=True)
+parser.add_argument("--partial-ram-error",action="store_true")
 args=parser.parse_args()
 out=args.output.resolve()
 out.mkdir(parents=False,exist_ok=False)
 raw=args.raw.resolve(strict=True)
 entries=[json.loads(line) for line in (raw/"commands.jsonl").read_text().splitlines()]
-if len(entries)!=18 or len({r["id"] for r in entries})!=18 or any(r["exit_code"]!=0 or r["timeout"] for r in entries):
+count=1 if args.partial_ram_error else 18
+if len(entries)!=count or len({r["id"] for r in entries})!=count or any(r["exit_code"]!=0 or r["timeout"] for r in entries):
     raise ValueError("original run terminals missing")
 exe=args.build.resolve(strict=True)/"hbflab_dependent_replay.exe"
 source=Path(__file__).resolve().parent
@@ -37,4 +39,5 @@ for record in entries:
     name=record["id"]
     invoke(name,[exe,"--registered",raw/name,out/name])
 invoke("verify",[sys.executable,"-B",source/"verify.py","--raw",raw,"--replay",out,
-                 "--fixtures",args.fixtures.resolve(),"--profile",args.profile.resolve()])
+                 "--fixtures",args.fixtures.resolve(),"--profile",args.profile.resolve()] +
+                 (["--partial-ram-error"] if args.partial_ram_error else []))

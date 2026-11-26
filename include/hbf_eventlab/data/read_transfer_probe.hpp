@@ -18,5 +18,8 @@ class ReadTransferProbe {
 public:
     virtual ~ReadTransferProbe() = default;
     virtual void observe(ReadTransferObservation) noexcept = 0;
+    // A diagnostic RAM read can fail after the observed prefix reaches the
+    // real worker buffer. Existing observers continue the remainder normally.
+    virtual bool fail_partial_ram_read() const noexcept { return false; }
 };
 }

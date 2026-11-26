@@ -54,12 +54,17 @@ def run(args):
         for image,chains in (("base",1),("base",16),("alternate",1)):
             folder=base/f"{medium}-chain-{image}-{chains}"
             conditions.append((folder,[build/"hbflab_gpu_dependent_access.exe",fixtures/f"F-CHAIN/{image}.bin",folder,chains,8,0,medium]))
+    if args.partial_ram_error:
+        conditions=[(base/"host-ram-error-B",[build/"hbflab_gpu_ram_client.exe","partial-error","host-ram",a,
+                     fixtures/"F-GPU/B.bin",base/"host-ram-error-B"])]
     cmds=[(f,[str(x) for x in cmd]) for f,cmd in conditions]
     receipts=base/"commands.jsonl"
     sources=[root/"experiments/ram_gpu/client.cu",root/"experiments/gpu_dependent_access/workload.cu",
              root/"integrations/real_gpu/include/hbflab/async_device.cuh",root/"integrations/real_gpu/src/async_runtime.cu",
              root/"integrations/real_gpu/src/backend.cpp",root/"integrations/real_gpu/tests/gpu_run_trace.hpp",
              root/"integrations/real_gpu/tests/gpu_byte_store.hpp"]
+    if args.partial_ram_error:
+        sources += [root/"src/data/ram_store.cpp",root/"include/hbf_eventlab/data/read_transfer_probe.hpp"]
     exclusive_json(base/"freeze.json",dict(command_argv=[c for _,c in cmds],cwd=str(root),
                source_commit_tree=subprocess.check_output(["git","rev-parse","HEAD","HEAD^{tree}"],cwd=root,text=True).splitlines(),
                gpu=env["CUDA_VISIBLE_DEVICES"],profile=fingerprint(args.profile),
@@ -116,4 +121,5 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser()
     for arg in ("build","fixtures","volume","profile","output"):
         parser.add_argument("--"+arg,type=Path,required=True)
+    parser.add_argument("--partial-ram-error",action="store_true")
     run(parser.parse_args())
