@@ -68,6 +68,7 @@ for label,cmd in conditions:
         host<profile["min_host_free_bytes"] or disk<profile["min_disk_free_bytes"]):raise RuntimeError("headroom guard")
     log=directory/(label+".log")
     start=time.monotonic_ns()
+    started_unix_ns=time.time_ns()
     with log.open("xb") as output:
         # This native client has no subprocesses. GPU kernel polling also has a
         # bounded timeout and synchronizes the recorded CUDA event before return.
@@ -76,7 +77,9 @@ for label,cmd in conditions:
         try:code=proc.wait(timeout=profile["test_timeout_s"])
         except subprocess.TimeoutExpired:
             timeout=True;proc.kill();code=proc.wait(timeout=profile["child_exit_timeout_s"])
+    ended_unix_ns=time.time_ns()
     receipt=dict(id=label,argv=cmd,cwd=str(source),pid=proc.pid,exit_code=code,timeout=timeout,
+                 started_unix_ns=started_unix_ns,ended_unix_ns=ended_unix_ns,
                  elapsed_ns=time.monotonic_ns()-start,device=gpu[0],guard_argv=guard,
                  guard_exit=q.returncode,disk_free=disk,host_free=host,log=fingerprint(log))
     with (directory/"commands.jsonl").open("a",encoding="utf8") as f:f.write(json.dumps(receipt)+"\n")

@@ -222,6 +222,11 @@ if __name__=="__main__":
     v=Path(freeze["volume"]["path"]);check(sha(v)==freeze["volume"]["sha256"],"volume drift");volume=json.loads(v.read_bytes())
     receipts=[json.loads(line) for line in (out/"commands.jsonl").read_text().splitlines()];result={}
     check(len({r["id"] for r in receipts})==len(receipts)==len(freeze["schedule"]),"sample set")
+    if freeze["stage"]=="formal":
+        last=0
+        for r in receipts:
+            check(last<=r["started_unix_ns"]<r["ended_unix_ns"],"overlapping formal W-CHAIN processes")
+            last=r["ended_unix_ns"]
     for r,argv in zip(receipts,freeze["argv"]):
         check(r["exit_code"]==0 and not r["timeout"] and r["argv"]==argv and sha(Path(r["log"]["path"]))==r["log"]["sha256"],"receipt")
         result[r["id"]]=evaluate(out/r["id"],payload,volume)
