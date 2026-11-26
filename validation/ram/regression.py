@@ -125,6 +125,10 @@ class Run:
         if target:
             args += ["-BuildTarget",target]
         self.call("build", args, 1200)
+        configuration = self.directory / "configuration"
+        configuration.mkdir()
+        for name in ("build.ninja", "CMakeCache.txt"):
+            shutil.copyfile(self.build / name, configuration / name)
         products = {str(p.relative_to(self.build)): sha(p) for p in self.build.rglob("*")
                     if p.is_file() and (p.suffix.lower() in (".exe", ".lib", ".dll") or p.name in ("build.ninja","CMakeCache.txt"))}
         write(self.directory/"products.json", products)
