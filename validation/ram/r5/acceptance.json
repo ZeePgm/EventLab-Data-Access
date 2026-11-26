@@ -1,0 +1,284 @@
+{
+  "stage": "R5",
+  "gate": "GR5",
+  "stage_status": "ACCEPTED",
+  "source": "02ad4787eb36cbe31bfbe87b96a6fa109d80672f",
+  "original_candidate": "7a7dccc20bd271dd5d9a11196f94896101736086",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r5.json",
+  "manifest_sha256": "d4abeb8264f0a051a04d36ae8e640c6232da53ef6c00acaa27ecb4fa774925d8",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r5",
+  "items": [
+    {
+      "acceptance_id": "RAM31",
+      "owner_task": "T-R5-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 4,
+      "executed": 4,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-content-A",
+        "ssd/matrix-001/host-ram-content-B",
+        "ssd/matrix-001/physical-ssd-content-A",
+        "ssd/matrix-001/physical-ssd-content-B",
+        "replay-001"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 four hardware A/B runs, 8 parents \u00d7 32 lanes \u00d7 16 B. Returned bytes and GPU arithmetic match the independent inputs."
+    },
+    {
+      "acceptance_id": "RAM32",
+      "owner_task": "T-R5-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-chain-base-1",
+        "ssd/matrix-001/host-ram-chain-base-16",
+        "ssd/matrix-001/host-ram-chain-alternate-1",
+        "ssd/matrix-001/physical-ssd-chain-base-1",
+        "ssd/matrix-001/physical-ssd-chain-base-16",
+        "ssd/matrix-001/physical-ssd-chain-alternate-1",
+        "replay-001"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 1 and 16 chains \u00d7 8 steps on both media. The counterfactual changes only next[0] and the observed second request changes from 5120 to 10240."
+    },
+    {
+      "acceptance_id": "RAM33",
+      "owner_task": "T-R5-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 2,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-slot-B",
+        "ssd/matrix-001/physical-ssd-slot-B",
+        "replay-001"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 the claimed slot remains locked while the second producer waits, then the final ACK releases it while the CUDA stream is active."
+    },
+    {
+      "acceptance_id": "RAM34",
+      "owner_task": "T-R5-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001",
+        "repair-002/ssd/matrix-002",
+        "repair-002/replay-002"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl",
+        "repair-002/ssd/matrix-002/commands.jsonl",
+        "repair-002/replay-002/commands.jsonl"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 7,
+      "executed": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-slot-B",
+        "ssd/matrix-001/host-ram-cancel-B",
+        "ssd/matrix-001/host-ram-error-B",
+        "ssd/matrix-001/physical-ssd-slot-B",
+        "ssd/matrix-001/physical-ssd-cancel-B",
+        "ssd/matrix-001/physical-ssd-error-B",
+        "replay-001",
+        "repair-002/ssd/matrix-002/host-ram-error-B",
+        "repair-002/replay-002"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 original pre-medium RAM rejection, native SSD success followed by short-read injection and the repaired real 2048 B RAM prefix failure have distinct witnesses. Both backend cancellations drain."
+    },
+    {
+      "acceptance_id": "RAM35",
+      "owner_task": "T-R5-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 2,
+      "executed": 2,
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-progress-B",
+        "ssd/matrix-001/physical-ssd-progress-B",
+        "replay-001"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 the device heartbeat advances on a live stream while the observed NAND job is held on both media."
+    },
+    {
+      "acceptance_id": "RAM36",
+      "owner_task": "T-R5-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "runs/build-suite-001/source.json",
+        "repair-002/runs/build-002/source.json"
+      ],
+      "run_ids": [
+        "ssd/matrix-001",
+        "replay-001",
+        "repair-002/ssd/matrix-002",
+        "repair-002/replay-002"
+      ],
+      "actual_commands": [
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl",
+        "repair-002/ssd/matrix-002/commands.jsonl",
+        "repair-002/replay-002/commands.jsonl",
+        "runs/ctest-001/ctest.json",
+        "repair-002/runs/ctest-002/ctest.json"
+      ],
+      "exit_codes": [
+        0
+      ],
+      "counts_unit": "physical GPU process conditions, including necessary distinct repair if applicable; replay, named CTest, negative controls tracked separately",
+      "discovered": 19,
+      "executed": 19,
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "ssd/matrix-001/host-ram-content-A",
+        "ssd/matrix-001/host-ram-content-B",
+        "ssd/matrix-001/host-ram-slot-B",
+        "ssd/matrix-001/host-ram-cancel-B",
+        "ssd/matrix-001/host-ram-error-B",
+        "ssd/matrix-001/host-ram-progress-B",
+        "ssd/matrix-001/host-ram-chain-base-1",
+        "ssd/matrix-001/host-ram-chain-base-16",
+        "ssd/matrix-001/host-ram-chain-alternate-1",
+        "ssd/matrix-001/physical-ssd-content-A",
+        "ssd/matrix-001/physical-ssd-content-B",
+        "ssd/matrix-001/physical-ssd-slot-B",
+        "ssd/matrix-001/physical-ssd-cancel-B",
+        "ssd/matrix-001/physical-ssd-error-B",
+        "ssd/matrix-001/physical-ssd-progress-B",
+        "ssd/matrix-001/physical-ssd-chain-base-1",
+        "ssd/matrix-001/physical-ssd-chain-base-16",
+        "ssd/matrix-001/physical-ssd-chain-alternate-1",
+        "replay-001",
+        "repair-002/ssd/matrix-002/host-ram-error-B",
+        "repair-002/replay-002",
+        "runs/ctest-001/results.xml",
+        "repair-002/runs/ctest-002/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "PASS \u2014 18 primary GPU runs and 18 own-input CPU model replays, one supplemental RAM run and replay. Full model events, parent-sector identities, native jobs and actual GPU output are joined."
+    }
+  ],
+  "model_events_original": 19060,
+  "model_events_repair": 227,
+  "admitted_parents_original": 330,
+  "device": {
+    "gpu130": 130,
+    "gpu-ssd6": 6,
+    "ptx17": 17,
+    "frontend-physical": 2,
+    "frontend-cpu": 75
+  },
+  "named_primary": {
+    "executed": 230,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "df34669d680b698d2859fa54a35d83be0153b0c4f3f5487b4628776a50470418",
+    "discovery_count": 773
+  },
+  "named_repair": {
+    "executed": 4,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "6cfd2b605eeeb6d33b97b6a5c844f199f6623d42e51132b7c48a6cbae8221a2e",
+    "discovery_count": 773
+  },
+  "failure_history": "The original RAM worker fault returned before medium entry. It remains usable for worker-level error delivery; the additional true in-copy terminal failure and independent replay on 02ad478 close RAM34.",
+  "handoff": "T-R6-01: sample W-PAGE, W-BULK, W-CHAIN, two physical media, three separate processes each; freeze any optimization choice after independent cost measurement."
+}
