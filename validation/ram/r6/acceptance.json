@@ -1,0 +1,418 @@
+{
+  "stage": "R6",
+  "gate": "GR6",
+  "stage_status": "ACCEPTED",
+  "source": "717c317cf388b1bbbef0ebba7fedff6470483025",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r6.json",
+  "manifest_sha256": "71826919f79dd7e69f50e555ba9f514deb7c760cdb49cc229413054ebb7981be",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r6",
+  "items": [
+    {
+      "acceptance_id": "RAM37",
+      "owner_task": "T-R6-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "host-invocation.json",
+        "runs/chain-001/command.json",
+        "runs/chain-analysis-001/command.json",
+        "runs/summarize-001/command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "host/runs/formal-001",
+        "ssd/chain-001",
+        "profile-summary.json",
+        "host-protocol.json",
+        "chain-protocol.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "三种工作负载各两种介质、每组三个独立进程。按各自时钟和真实动作复算。"
+    },
+    {
+      "acceptance_id": "RAM38",
+      "owner_task": "T-R6-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "host-invocation.json",
+        "runs/chain-001/command.json",
+        "runs/chain-analysis-001/command.json",
+        "runs/summarize-001/command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "host/runs/formal-001",
+        "ssd/chain-001",
+        "independent/measurement-001.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "逐条复算物化、分配、传输、输入捕获、返回复制、有效载荷、最后使用和回收。"
+    },
+    {
+      "acceptance_id": "RAM39",
+      "owner_task": "T-R6-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "independent/measurement-001.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "decision.json",
+        "profile-summary.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "18 份正式测量结束并独立复算后冻结 NONE。"
+    },
+    {
+      "acceptance_id": "RAM40",
+      "owner_task": "T-R6-03",
+      "scope_status": "NOT_SELECTED",
+      "execution_status": "NOT_RUN",
+      "actual_commands": [
+        "independent/measurement-001.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "decision.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "条件分支未选。"
+    },
+    {
+      "acceptance_id": "RAM41",
+      "owner_task": "T-R6-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "host-invocation.json",
+        "runs/chain-001/command.json",
+        "runs/chain-analysis-001/command.json",
+        "runs/summarize-001/command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "decision.json",
+        "independent/measurement-001.json",
+        "profile-summary.json"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "已审查 NONE 的定量依据。配对轮次为零，优化效应未测。"
+    },
+    {
+      "acceptance_id": "RAM42",
+      "owner_task": "T-R6-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "runs/ctest-001/ctest.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "capabilities.json",
+        "affected-ctest.txt",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": "按冻结名单核对全部受影响用例和零跳过。"
+    }
+  ],
+  "branch": "NONE",
+  "named": {
+    "executed": 262,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "0d3e47b7e33830eb3be2fdcc43d52c9bc59790c7af0dfefbb5317fc8ea891c13",
+    "discovery_count": 773
+  },
+  "measured_processes": 18,
+  "distributions": {
+    "ram W-PAGE": {
+      "host_ms": [
+        1.1223,
+        1.5613,
+        1.2439
+      ],
+      "median_host_ms": 1.2439,
+      "min_host_ms": 1.1223,
+      "max_host_ms": 1.5613,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "write": 32768,
+          "copy": 32768,
+          "read": 32768
+        },
+        {
+          "write": 32768,
+          "copy": 32768,
+          "read": 32768
+        },
+        {
+          "write": 32768,
+          "copy": 32768,
+          "read": 32768
+        }
+      ]
+    },
+    "ram W-BULK": {
+      "host_ms": [
+        176.5031,
+        178.6448,
+        181.0998
+      ],
+      "median_host_ms": 178.6448,
+      "min_host_ms": 176.5031,
+      "max_host_ms": 181.0998,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "write": 6291456,
+          "copy": 6291456,
+          "read": 6291456
+        },
+        {
+          "write": 6291456,
+          "copy": 6291456,
+          "read": 6291456
+        },
+        {
+          "write": 6291456,
+          "copy": 6291456,
+          "read": 6291456
+        }
+      ]
+    },
+    "ssd W-PAGE": {
+      "host_ms": [
+        8.9156,
+        8.7815,
+        9.4336
+      ],
+      "median_host_ms": 8.9156,
+      "min_host_ms": 8.7815,
+      "max_host_ms": 9.4336,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "write": 65536,
+          "read": 65536
+        },
+        {
+          "write": 65536,
+          "read": 65536
+        },
+        {
+          "write": 65536,
+          "read": 65536
+        }
+      ]
+    },
+    "ssd W-BULK": {
+      "host_ms": [
+        1603.0535,
+        1561.9101,
+        1565.8069
+      ],
+      "median_host_ms": 1565.8069,
+      "min_host_ms": 1561.9101,
+      "max_host_ms": 1603.0535,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "write": 12582912,
+          "read": 12582912
+        },
+        {
+          "write": 12582912,
+          "read": 12582912
+        },
+        {
+          "write": 12582912,
+          "read": 12582912
+        }
+      ]
+    },
+    "ram W-CHAIN": {
+      "host_ms": [
+        11.2294,
+        11.5172,
+        11.8701
+      ],
+      "median_host_ms": 11.5172,
+      "min_host_ms": 11.2294,
+      "max_host_ms": 11.8701,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "read": 40448,
+          "write": 32768
+        },
+        {
+          "read": 40448,
+          "write": 32768
+        },
+        {
+          "read": 40448,
+          "write": 32768
+        }
+      ]
+    },
+    "ssd W-CHAIN": {
+      "host_ms": [
+        12.7705,
+        13.5518,
+        12.589
+      ],
+      "median_host_ms": 12.7705,
+      "min_host_ms": 12.589,
+      "max_host_ms": 13.5518,
+      "sample_count": 3,
+      "physical_bytes_per_sample": [
+        {
+          "read": 524288,
+          "write": 32768
+        },
+        {
+          "read": 524288,
+          "write": 32768
+        },
+        {
+          "read": 524288,
+          "write": 32768
+        }
+      ]
+    }
+  },
+  "limits": {
+    "source": "717c317cf388b1bbbef0ebba7fedff6470483025",
+    "default": {
+      "dependent_client_when_backend_omitted": "physical-ssd (workload.cu CLI)",
+      "explicit_backends": [
+        "host-ram",
+        "physical-ssd"
+      ],
+      "selected_optimization": null,
+      "profiling": "opt-in scalar observers; normal service and final acknowledgement retained"
+    },
+    "host_ram": {
+      "granule_bytes": 1,
+      "payload_allocation": "on first write or destination of a copy; extents and guaranteed credits tracked separately",
+      "data": "registered bounded valid ranges, version isolation, real whole-page programs/moves, cache range reads",
+      "lifetime": "job/extent/returned-buffer held to cancellation, drain and final consumption as applicable",
+      "persistent": false
+    },
+    "physical_ssd": {
+      "model": "Predator SSD GM7 1TB",
+      "volume_guid": "dd9de56f-973a-448d-8500-984a57ecf416",
+      "native_flags": [
+        "CREATE_NEW",
+        "FILE_FLAG_NO_BUFFERING",
+        "FILE_FLAG_OVERLAPPED"
+      ],
+      "transfer_bytes": 4096,
+      "explicit_flush_or_powerloss_guarantee": false,
+      "changes_to_native_io_policy": false
+    },
+    "gpu": {
+      "device": "GeForce RTX 5070",
+      "uuid": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+      "real_paths": [
+        "8 parents x 512 B, 32 lanes x 16 B",
+        "1 or 16 dependent chains x 8 steps",
+        "single-slot final ACK, active CUDA stream, real error and cancellation"
+      ],
+      "sampled_buffers": "device, pinned-mapped host, staging and working page classes in each sample"
+    },
+    "observed": {
+      "three_samples_per_backend_workload": {
+        "ram-W-PAGE": {
+          "service_ns": [
+            1122300,
+            1561300,
+            1243900
+          ],
+          "median_ns": 1243900,
+          "minimum_ns": 1122300,
+          "maximum_ns": 1561300
+        },
+        "ssd-W-PAGE": {
+          "service_ns": [
+            8915600,
+            8781500,
+            9433600
+          ],
+          "median_ns": 8915600,
+          "minimum_ns": 8781500,
+          "maximum_ns": 9433600
+        },
+        "ssd-W-BULK": {
+          "service_ns": [
+            1603053500,
+            1561910100,
+            1565806900
+          ],
+          "median_ns": 1565806900,
+          "minimum_ns": 1561910100,
+          "maximum_ns": 1603053500
+        },
+        "ram-W-BULK": {
+          "service_ns": [
+            176503100,
+            178644800,
+            181099800
+          ],
+          "median_ns": 178644800,
+          "minimum_ns": 176503100,
+          "maximum_ns": 181099800
+        },
+        "ram-W-CHAIN": {
+          "service_ns": [
+            11229400,
+            11517200,
+            11870100
+          ],
+          "median_ns": 11517200,
+          "minimum_ns": 11229400,
+          "maximum_ns": 11870100
+        },
+        "ssd-W-CHAIN": {
+          "service_ns": [
+            12770500,
+            13551800,
+            12589000
+          ],
+          "median_ns": 12770500,
+          "minimum_ns": 12589000,
+          "maximum_ns": 13551800
+        }
+      },
+      "payload_and_allocations": "independent/measurement-001.json",
+      "affected_suite": "runs/ctest-001/results.xml",
+      "scope": "Capacity and timing apply only to the frozen cases and host. OS and controller cache states uncontrolled."
+    },
+    "exclusions": [
+      "SSD optimization",
+      "new GPU_RA or unified platform",
+      "GDDR model",
+      "new LLM or throughput prediction",
+      "power-loss durability",
+      "RAM optimization speedup"
+    ]
+  },
+  "failure_history": "measurements-001.json records the rejected mixed-clock endpoint inference; timed sample payloads were retained.",
+  "handoff": "T-R7-01：冻结本仓 source A，从新的 CUDA 构建目录执行全部适用测试及两后端专项。"
+}
