@@ -400,7 +400,7 @@ def fingerprint(f):
     need(sha(f["path"])==f["sha256"],"file digest "+str(f["path"]))
 
 
-def review_runs(host_dir,chain_dir,pilot=False,protocols=None,chain_products=None):
+def review_runs(host_dir,chain_dir,pilot=False,protocols=None,chain_products=None,stage=None):
     hf=load(host_dir/"freeze.json")
     cf=load(chain_dir/"freeze.json")
     need(hf["preflight"]==pilot and cf["stage"]==("pilot" if pilot else "formal"),"preflight/formal boundary")
@@ -408,9 +408,14 @@ def review_runs(host_dir,chain_dir,pilot=False,protocols=None,chain_products=Non
          hf["targets"]["worker_count"]==hf["targets"]["jobs"]==hf["targets"]["buffers"]==1,"Host measurement controls")
     need(cf["warmups"]==cf["correctness_only_full_step_copies"]==0 and cf["initialization_outside_interval"],"GPU controls")
     if not pilot:
-        core=load(hf["core_source"])
+        bound=Path(hf["core_source"])
+        expected=(stage/"runs/build-001/source.json").resolve(strict=True)
+        launch=Path(load(host_dir/"ram-W-PAGE-1.json")["cwd"])
+        candidates=[bound] if bound.is_absolute() else [cwd/bound for cwd in (stage,launch,launch.parent)]
+        need(any(p.resolve()==expected for p in candidates),"Host core receipt outside frozen stage/cwd")
+        core=load(expected)
         need([core["head"],core["tree"]]==cf["source"],"different source/tree identities between the two workload groups")
-        core_products=load(Path(hf["core_source"]).with_name("products.json"))
+        core_products=load(expected.with_name("products.json"))
         host_libs={Path(k).name:v for k,v in hf["sources"].items() if k.lower().endswith(".lib")}
         need(host_libs and all(core_products[str(Path("eventlab")/name)]==digest for name,digest in host_libs.items()),
              "Host libraries differ from product receipt")
@@ -450,8 +455,12 @@ def review_runs(host_dir,chain_dir,pilot=False,protocols=None,chain_products=Non
         argv=list(map(str,[hb["path"],m,k,hf["input"][k]["file"],host_dir/slug]))
         need(receipt["argv"]==argv and receipt["exit_code"]==0 and not receipt["reason"] and receipt["pid"]>0 and
              sha(host_dir/receipt["log"])==receipt["sha256"],"Host process receipt")
-        a=int(receipt["started_unix"]*1e9)
-        z=a+round(receipt["elapsed_host_s"]*1e9)
+        # The synchronous runner writes this exclusive receipt after wait().
+        # Its Unix filesystem timestamp bounds termination in the same domain
+        # as started_unix. A monotonic duration carries no Unix epoch.
+        # Compare at microsecond resolution for binary64 Windows wall times.
+        a=round(receipt["started_unix"]*1e6)*1000
+        z=round((host_dir/(slug+".json")).stat().st_mtime_ns/1000)*1000
         times.append((slug,a,z))
         receipts[slug]=receipt
         samples[slug]=host(host_dir/slug,m,k)
@@ -473,6 +482,17 @@ def review_runs(host_dir,chain_dir,pilot=False,protocols=None,chain_products=Non
     if not pilot:
         for j,(_,a,z) in enumerate(times):
             need(a<z and (not j or times[j-1][2]<=a),"overlapping process windows")
+        qpc=[]
+        for slug,_,_ in times:
+            if "CHAIN" in slug:
+                b=keyed(table(chain_dir/slug/"memory.tsv"),"phase")
+                qpc.append((slug,b["before-init"]["wall_ns"],b["after-drain"]["wall_ns"]))
+            else:
+                b=keyed(table(host_dir/slug/"boundaries.tsv"),"event")
+                qpc.append((slug,b["source-start"]["wall_ns"],b["close-end"]["wall_ns"]))
+        need(all(left[2]<right[1] for left,right in zip(qpc,qpc[1:])),"concurrent QPC workload windows")
+        for slug,a,z in qpc:
+            samples[slug]["same_machine_qpc_envelope_ns"]=[a,z]
     return samples,receipts,times
 
 
@@ -534,10 +554,11 @@ def review(stage,pilot,measurement_only):
     h,c=path("host_run"),path("chain_run")
     protocols={} if pilot else {"host":path("host_protocol"),"chain":path("chain_protocol")}
     gpu_products=(stage/routing.get("chain_products","runs/build-suite-001/products.json")).resolve()
-    samples,receipts,times=review_runs(h,c,pilot,protocols,gpu_products)
+    samples,receipts,times=review_runs(h,c,pilot,protocols,gpu_products,stage)
     mutations=controls(h,c,Path(load(c/"freeze.json")["fixture"]["path"]))
     report={"status":"PREFLIGHT_CHECKED" if pilot else "MEASUREMENTS_CHECKED","branch":None,"samples":samples,
             "summary":summarise(samples),"negative_controls":mutations,"processes":receipts,"process_windows_unix_ns":times}
+    report["process_windows_note"]="Host termination bounded by receipt file written after wait, Unix microsecond resolution; GPU Unix Popen/wait brackets measured directly. Service times use separate per-process clocks."
     raw_digests={}
     for root in (h,c):
         for slug in samples:
@@ -551,6 +572,19 @@ def review(stage,pilot,measurement_only):
         return report
     decision=load(path("decision"))
     branch=decision["branch"]
+    core=load(stage/"runs/build-001/source.json")
+    costs=decision["observed_costs"]
+    need(decision["source"]==core["head"] and costs["service_ns"]==report["summary"],"decision source or service time")
+    for tag,key in (("bulk_ram_actual_action_ns","W-BULK"),("chain_ram_actual_action_ns","W-CHAIN")):
+        need(costs[tag]==[samples[f"ram-{key}-{i}"]["windows_steady_ns"]["actual"]["wall_union"] for i in range(1,4)],
+             "decision actual medium service")
+    scratch=[samples[f"ram-W-CHAIN-{i}"]["copy_classes"]["allocate-read-scratch"] for i in range(1,4)]
+    need([r["allocations"] for r in scratch]==costs["working_page_allocations_in_chain"] and
+         all(r["peak_bytes"]==PAGE for r in scratch),"decision scratch allocations")
+    need(all([samples[f"{m}-W-CHAIN-{i}"]["action_bytes"]["read"] for m in ("ram","ssd")]==costs["chain_native_read_bytes"]
+             for i in range(1,4)) and all(samples[f"ram-W-BULK-{i}"]["memory"]["counts"]["allocate-backing"]==
+                                          samples[f"ram-W-BULK-{i}"]["memory"]["counts"]["release-backing"]==3072
+                                          for i in range(1,4)), "decision bytes/backing lifetimes")
     for k in ("source","based_on","primary_endpoint","observed_costs","candidates_considered","default","affected_tests","scope"):
         need(bool(decision.get(k)) or (k=="default" and decision.get(k) is False),"missing decision field "+k)
     need(branch in ("NONE","RAM_OPT") and decision["frozen_unix_ns"]>=max(z for _,a,z in times),
@@ -573,10 +607,30 @@ def review(stage,pilot,measurement_only):
          checked["failed"]==checked["skipped"]==0 and not any(any(r.find(tag) is not None for tag in ("failure","error","skipped"))
                                                               for r in cases),"affected regression")
     capabilities=load(cap)
-    need(bool(capabilities),"empty capability ledger")
+    affected=stage/"affected-ctest.txt"
+    required=regression.parent/"required.txt"
+    names=sorted(r.get("name") for r in cases)
+    need(names==sorted(affected.read_text().splitlines())==sorted(required.read_text().splitlines()) and
+         all(r.get("status")=="run" for r in cases),"affected CTest names or status")
+    proc=load(regression.parent/"ctest.json")
+    need(proc["exit_code"]==0 and not proc["reason"] and sha(regression.parent/proc["log"])==proc["sha256"],"CTest execution receipt")
+    defaults=capabilities["default"]
+    ssd=capabilities["physical_ssd"]
+    need(capabilities["source"]==decision["source"] and capabilities["observed"]["three_samples_per_backend_workload"]==
+         report["summary"] and set(defaults["explicit_backends"])=={"host-ram","physical-ssd"} and
+         defaults["dependent_client_when_backend_omitted"].startswith("physical-ssd") and
+         defaults["selected_optimization"] is None and capabilities["host_ram"]["granule_bytes"]==1 and
+         not capabilities["host_ram"]["persistent"] and not ssd["changes_to_native_io_policy"] and
+         not ssd["explicit_flush_or_powerloss_guarantee"] and ssd["transfer_bytes"]==PAGE and
+         set(ssd["native_flags"])=={"CREATE_NEW","FILE_FLAG_NO_BUFFERING","FILE_FLAG_OVERLAPPED"} and
+         ssd["volume_guid"]=="dd9de56f-973a-448d-8500-984a57ecf416" and
+         capabilities["gpu"]["uuid"].lower()=="gpu-1db35d10-e07d-84ba-3646-9c7be020f183" and
+         all(any(k in row.lower() for row in capabilities["exclusions"]) for k in ("llm","gddr","gpu_ra")),
+         "capability/source/scope")
     report.update(status="ACCEPTED",branch=branch,decision=decision,capability=capabilities,
                   affected_tests=[r.get("name") for r in cases],RAM37="PASS",RAM38="PASS",RAM39="PASS",RAM41="PASS",RAM42="PASS")
-    for item in (regression,junit[0],cap,path("decision"),*protocols.values(),stage/"review-inputs.json"):
+    for item in (regression,junit[0],required,affected,regression.parent/"ctest.json",regression.parent/proc["log"],
+                 cap,path("decision"),*protocols.values(),stage/"review-inputs.json"):
         report["raw_sha256"][str(item)]=sha(item)
     return report
 
