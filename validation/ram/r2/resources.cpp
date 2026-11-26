@@ -138,7 +138,9 @@ void byte_cases(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
         store.pause_after_issue(true);
         auto job=store.try_write(ranges[i],bytes.data()).value();
         check(store.wait_issued(job),"write failed to reach pre-copy barrier");
+        audit.sample("issued-capture-held",store,i);
         bytes.fill(0xea);
+        audit.sample("source-overwritten-worker-paused",store,i);
         store.pause_after_issue(false);
         wait(store,job);
     }
@@ -276,9 +278,10 @@ void cycles(const fs::path& dir, const fs::path& fixtures, Audit& audit) {
                 std::vector<std::uint8_t> caller(original.begin(),original.end());
                 auto captured=writes.try_capture(caller.data(),caller.size());
                 check(bool(captured),"capture rejected");
+                audit.sample("captured",store,cycle,&writes,&reads);
                 std::fill(caller.begin(),caller.end(),0xea);
-                caller.clear();
-                caller.shrink_to_fit();
+                std::vector<std::uint8_t>().swap(caller);
+                audit.sample("caller-overwritten-and-released",store,cycle,&writes,&reads);
                 auto write=request(id,Op::Write,0,page,object_version);
                 write.bytes_source=std::move(*captured);
                 check(sim.try_submit(write).disposition==InputDisposition::Registered,"write rejected");
