@@ -64,7 +64,7 @@ def main():
     root.mkdir(exist_ok=True)
     stage_profile = json.loads((stage/"profile.json").read_bytes())
     if not (root/"profile.json").exists():
-        write(root/"profile.json", {k: stage_profile[k] for k in ("mode","build","ssd","cuda","free_disk_min","free_host_min")} |
+        write(root/"profile.json", {k: stage_profile[k] for k in ("mode","build","ssd","cuda","free_disk_min","free_host_min","free_gpu_min_mib")} |
               {"command_log_bytes": 16*1024*1024})
     run = Run(root,args.run_id)
     run.admit()

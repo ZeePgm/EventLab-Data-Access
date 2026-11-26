@@ -115,13 +115,15 @@ class Run:
                 raise RuntimeError(f"GPU identity or headroom changed: {match}")
         write(self.directory/"headroom.json", {"free_disk_bytes": remaining, "free_host_bytes": available})
 
-    def build_all(self):
+    def build_all(self, target=None):
         args = [shutil.which("pwsh"), "-NoProfile", "-File", REPO/"integrations/real_gpu/build.ps1",
                 "-Target", self.config["mode"], "-Jobs", self.config["jobs"], "-Python", sys.executable,
                 "-BuildDir", self.build, "-BackendSource", REPO, "-SsdAcceptanceRoot", self.ssd]
         if self.config["mode"] == "cuda":
             args += ["-CudaRoot", self.cuda, "-CudaArchitectures", PROFILE["gpu"]["cuda_arch"],
                      "-PtxArchitecture", PROFILE["gpu"]["ptx_arch"]]
+        if target:
+            args += ["-BuildTarget",target]
         self.call("build", args, 1200)
         products = {str(p.relative_to(self.build)): sha(p) for p in self.build.rglob("*")
                     if p.is_file() and (p.suffix.lower() in (".exe", ".lib", ".dll") or p.name in ("build.ninja","CMakeCache.txt"))}
@@ -161,6 +163,7 @@ def main():
     parser.add_argument("--mode", choices=["cpu","cuda"], default="cuda")
     parser.add_argument("--extra", action="append", default=[])
     parser.add_argument("--id")
+    parser.add_argument("--target",help="Named supplemental target in the same bound build tree.")
     parser.add_argument("--required-file",type=Path,
                         help="Run the names in a previously frozen scope for a targeted repair.")
     args = parser.parse_args()
@@ -182,7 +185,7 @@ def main():
     run = Run(root, args.id)
     run.admit()
     if args.action == "build":
-        run.build_all()
+        run.build_all(args.target)
     else:
         run.ctest(args.extra,args.required_file)
 
