@@ -139,6 +139,7 @@ struct AsyncRuntime::Impl {
     }
     void reclaim(std::uint32_t i,bool fence) {
         auto& d=deliveries[i];free_slots.push_back(d.key.slot);
+        if(options.on_result_reclaimed)options.on_result_reclaimed(d.key,wall_ns(),fence);
         if(fence){release(host[i].fenced_sequence,d.key.ticket);++stats.fence_reclaims;}
         else {
             d.last_ack=d.key;
@@ -221,6 +222,7 @@ struct AsyncRuntime::Impl {
             if(!d.write) {
                 if(r.bytes.size()!=d.key.bytes)return Status::ProtocolError;
                 std::memcpy(host_pool+static_cast<std::size_t>(d.key.slot)*max_read_bytes,r.bytes.data(),r.bytes.size());
+                if(options.backend.on_payload_memory)options.backend.on_payload_memory("copy-mapped",r.bytes.data(),r.bytes.size());
             } else ++stats.committed_writes;
             m.returned=d.key;d.published=true;d.last_published=d.key;
         }
@@ -234,6 +236,8 @@ struct AsyncRuntime::Impl {
                 d.key.slot,d.key.generation,d.admitted_ps,d.ready_ns,published,published>target?published-target:0,d.write,d.admitted_wall_ns});
         }else ++stats.audit_dropped;
         order->complete(i,state.ticket);m.completion=c;release(m.done_sequence,state.ticket);
+        if(reads && !d.write && options.backend.on_payload_memory)
+            options.backend.on_payload_memory("release-parent",r.bytes.data(),r.bytes.capacity());
         d.result.reset();++stats.completed;--inflight;--launch_inflight[owners[i]];return Status::Ok;
     }
     Status poll() {
@@ -259,6 +263,7 @@ struct AsyncRuntime::Impl {
                     free_slots.pop_back();
                     d.key={session,l.view.launch,want,++generations[slot],i,slot,0,max_read_bytes};
                     d.claimed=true;m.grant=d.key;++stats.result_leases;++stats.active_results;
+                    if(options.on_result_leased)options.on_result_leased(d.key,wall_ns());
                     stats.peak_results=std::max(stats.peak_results,stats.active_results);
                     grant_cursor=static_cast<std::uint32_t>((i+1)%owners.size());
                 }

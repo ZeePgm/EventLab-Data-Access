@@ -162,8 +162,10 @@ struct TimingBackend::Impl {
     for (const auto& span:p.spans) {
       const auto lo=std::max(range.address,span.logical);
       const auto hi=std::min(range.address+range.bytes,span.logical+span.bytes);
-      if (lo<hi)
+      if (lo<hi) {
         std::copy_n(bytes.data()+(lo-range.address),hi-lo,p.result.bytes.data()+out+(lo-span.logical));
+        if(options.on_payload_memory)options.on_payload_memory("copy-spans",p.result.bytes.data(),hi-lo);
+      }
       out+=span.bytes;
     }
   }
@@ -448,6 +450,7 @@ struct TimingBackend::Impl {
       std::size_t size=0;
       for (const auto& span:input.spans) size+=span.bytes;
       p->result.bytes.resize(size);
+      if(options.on_payload_memory)options.on_payload_memory("allocate-parent",p->result.bytes.data(),p->result.bytes.capacity());
       p->spans=input.spans;
     }
     std::set<std::uint64_t> sectors;

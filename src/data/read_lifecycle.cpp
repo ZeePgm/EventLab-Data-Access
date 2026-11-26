@@ -217,6 +217,7 @@ struct ReadLifecycle::Impl {
             scratch = std::move(new_scratch);
         }
         admitted_fragments += fragments;
+        if(profile)for(const auto& item:pending)profile("result-admitted",item.first,0,item.second.result.bytes.capacity());
         parents.merge(pending);
         return result;
     }
@@ -339,6 +340,7 @@ struct ReadLifecycle::Impl {
             // the requested sector, widened only to the medium's native granule.
             if (f.source != ReadSource::Nand)
                 range = store.read_window(c.offset, host_unit_bytes);
+            if(profile)profile("source-eligible",id,f.request_offset,range.bytes);
             job = store.try_read(*lane,source,range.bytes,range.offset,next_fault);
             next_fault = StoreFault::None;
             f.extent = source.id();
@@ -371,8 +373,10 @@ struct ReadLifecycle::Impl {
         }
         if (current.revision != c.revision) return true;
         if (current.action == Action::Read) {
-            if (f.source != ReadSource::ErasedNand)
+            if (f.source != ReadSource::ErasedNand) {
                 std::copy_n(scratch->data()+(c.offset-current.range.offset),host_unit_bytes,p.result.bytes.data()+f.request_offset);
+                if(profile)profile("result-copy",current.id,f.request_offset,host_unit_bytes);
+            }
             if (f.source == ReadSource::Nand) {
                 auto job = store.try_write(*lane,c.cache->extent,scratch->data());
                 if (!job) throw std::logic_error("reserved Cache fill lane busy");
@@ -412,6 +416,7 @@ struct ReadLifecycle::Impl {
         for (auto p = parents.begin(); p != parents.end();) {
             if (p->second.consumed && (!active || active->id != p->first)) {
                 admitted_fragments -= p->second.children.size();
+                if(profile)profile("result-release",p->first,0,p->second.result.bytes.capacity());
                 p = parents.erase(p);
             } else ++p;
         }
@@ -422,6 +427,7 @@ struct ReadLifecycle::Impl {
     ByteStore& store;
     WriteLifecycle& writes;
     ReadLimits limits;
+    ProfileObserver profile;
     std::map<BankKey,CacheBank> banks;
     Parents parents;
     std::size_t admitted_fragments = 0;
@@ -499,6 +505,7 @@ void ReadLifecycle::consume_result(GlobalRequestId id) {
     if (impl_->active && impl_->active->id == id) entry->second.consumed = true;
     else {
         impl_->admitted_fragments -= entry->second.children.size();
+        if(impl_->profile)impl_->profile("result-release",id,0,entry->second.result.bytes.capacity());
         impl_->parents.erase(entry);
     }
 }
@@ -531,6 +538,7 @@ ReadLimits ReadLifecycle::limits() const noexcept { return impl_->limits; }
 WriteLifecycle& ReadLifecycle::write_port() const { return impl_->writes; }
 const std::filesystem::path& ReadLifecycle::trace_path() const { return impl_->trace_file; }
 void ReadLifecycle::hold_reads(bool held) { impl_->held = held; }
+void ReadLifecycle::set_profile_observer(ProfileObserver observer) {impl_->profile=std::move(observer);}
 void ReadLifecycle::hold_read(std::optional<GlobalRequestId> id) { impl_->held_parent = id; }
 void ReadLifecycle::hold_publication(std::optional<GlobalRequestId> id) { impl_->held_publication = id; }
 bool ReadLifecycle::delivery_ready(GlobalRequestId id) const { return impl_->parents.at(id).delivery_ready; }

@@ -27,6 +27,9 @@ struct BackendOptions {
     std::function<void(std::uint64_t,std::uint64_t,bool)> on_model_read_finished;
     // Optional observer of the one core session. The caller owns its lifetime.
     hbf_eventlab::IStatisticsSink* model_statistics = nullptr;
+    // Optional scalar profiler. Identity correlates the returned vector as it
+    // moves from the model-facing parent to the mapped GPU delivery worker.
+    std::function<void(const char*,const void*,std::size_t)> on_payload_memory;
 };
 struct ReadResult {
     Status status = Status::BackendError;

@@ -1,4 +1,5 @@
 #pragma once
+#include <functional>
 
 #include "hbf_eventlab/data/write_lifecycle.hpp"
 #include "hbf_eventlab/runtime/bank_cache.hpp"
@@ -76,6 +77,8 @@ public:
     // The returned job owns the exact extent until the caller takes its completion.
     std::optional<StoreJob> try_read_cache_page(CacheFill) const;
     ReadLimits limits() const noexcept;
+    using ProfileObserver = std::function<void(const char*,GlobalRequestId,std::size_t,std::size_t)>;
+    void set_profile_observer(ProfileObserver);
     WriteLifecycle& write_port() const;
     const std::filesystem::path& trace_path() const;
     void hold_reads(bool);

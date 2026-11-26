@@ -1,0 +1,32 @@
+{
+  "state": "frozen",
+  "pilots": ["prep/gpu/ssd/profile-pilot-01", "prep/gpu/ssd/profile-pilot-02"],
+  "workload": "W-CHAIN",
+  "schedule": [
+    ["ram", "W-CHAIN", 1], ["ssd", "W-CHAIN", 1],
+    ["ssd", "W-CHAIN", 2], ["ram", "W-CHAIN", 2],
+    ["ram", "W-CHAIN", 3], ["ssd", "W-CHAIN", 3]
+  ],
+  "input": "Frozen R0 F-CHAIN/base.bin, 32768 bytes, eight registered pages. Sixteen dependent producers each consume eight records of two uint32 fields on the GPU.",
+  "process": {
+    "processes_per_medium": 3,
+    "launches_per_process": 1,
+    "warmups": 0,
+    "modeled_delay_override_ns": 0,
+    "result_slots": 16,
+    "store_workers": 1,
+    "store_jobs_and_buffers": 9,
+    "store_working_pages_limit": 9,
+    "ram_backing_limit_bytes": 126976,
+    "cache": "New process, fresh store and model session each time. Eight native programs initialize the input. DirectFile retains its original flags. Device and OS cache state are uncontrolled."
+  },
+  "interval": "steady_ns just before launch_live to live_idle observed. Registration, runtime setup, cleanup, host downloads and verification are outside. No correctness pauses, per-consume resets or complete correctness step traces.",
+  "domains": {
+    "host": "steady_ns",
+    "gpu": "GPU global timer ns",
+    "model": "core Tick in ps"
+  },
+  "observers": "Scalar GPU request timestamps, host selection/eligibility/model-done observation, actual native worker method intervals, shared result slot lifetimes, CUDA final event, ordinary metadata-only lifecycle and medium logs. No full correctness model stream and no result-byte audit copy inside service.",
+  "acceptance": "Match the independently generated initial image and all 128 successive host-visible addresses plus final GPU values. Join ticket, Global, extent, job, return generation and ACK. Recompute host, GPU and model intervals within their own domains, overlap unions, allocation lifetimes, actual copy counts and OS cross-checks.",
+  "guards": "Check signed device UUID/compute capability and at least 1024 MiB free VRAM, 2 GiB free host, and 8 GiB free disk. Each process has 120 seconds and at most 30 seconds to exit after requested termination."
+}

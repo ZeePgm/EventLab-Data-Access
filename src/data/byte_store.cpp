@@ -247,6 +247,7 @@ struct ByteStore::Impl {
         for (auto& slot : working) {
             if (!slot.expired()) continue;
             auto page = std::make_shared<StoreWorkingPage>();
+            ++staging.working_page_allocations;
             slot = page;
             record_peak();
             return page;

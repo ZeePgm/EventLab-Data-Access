@@ -18,6 +18,8 @@ struct AsyncRuntimeOptions {
     // Called on the owner after a real input enters the single model. Kept
     // separate from successful publication so failed/cancelled offers can replay.
     std::function<void(const AsyncPayloadKey&,std::uint64_t,std::uint64_t,const TimedRead&)> on_read_admitted;
+    std::function<void(const AsyncPayloadKey&,std::uint64_t,bool)> on_result_reclaimed;
+    std::function<void(const AsyncPayloadKey&,std::uint64_t)> on_result_leased;
 };
 struct AsyncServiceTrace {
     std::uint64_t launch=0,ticket=0,arrival_ns=0,arrival_ps=0,end_ps=0;
