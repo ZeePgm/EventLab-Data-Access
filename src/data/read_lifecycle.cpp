@@ -80,7 +80,7 @@ struct ReadLifecycle::Impl {
                  "\tcache_slot\tcache_generation\tregion\textent\tallocation_generation\tfile_offset\tjob"
                  "\tnand_program\tchannel\tdie\tbank\tblock\tpage\tpage_offset\n";
         if (!trace) throw std::runtime_error("cannot open read audit");
-        auto erased = store.allocate(StoreRegion::Nand);
+        auto erased = store.allocate_writable(StoreRegion::Nand);
         if (!erased) throw std::invalid_argument("read port requires a reserved erased NAND template");
         erased_page = std::make_shared<PhysicalReadVersion>();
         erased_page->extent = std::move(*erased);
@@ -181,7 +181,7 @@ struct ReadLifecycle::Impl {
             if (b == banks.end()) new_banks.try_emplace(key);
             for (std::size_t i = 0; i < allocated.size(); ++i) {
                 if (b != banks.end() && b->second[i].allocation) continue;
-                auto extent = store.allocate(StoreRegion::Cache);
+                auto extent = store.allocate_writable(StoreRegion::Cache);
                 if (!extent) return InputDisposition::Backpressured;
                 allocated[i] = std::move(*extent);
             }
@@ -478,6 +478,12 @@ bool ReadLifecycle::consume(ReadResultClaim& claim) {
     consume_result(*claim.key_);
     claim.key_.reset();
     return true;
+}
+std::size_t ReadLifecycle::outstanding_results() const { return impl_->parents.size(); }
+std::size_t ReadLifecycle::result_bytes() const {
+    std::size_t bytes = 0;
+    for (const auto& item : impl_->parents) bytes += item.second.result.bytes.capacity();
+    return bytes;
 }
 ReadStats ReadLifecycle::stats() const { return impl_->counters; }
 ReadLimits ReadLifecycle::limits() const noexcept { return impl_->limits; }

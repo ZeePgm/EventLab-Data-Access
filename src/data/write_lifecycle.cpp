@@ -127,9 +127,9 @@ struct WriteLifecycle::Impl {
         std::vector<GenerationStorage> slots;
         slots.reserve(limits.generations_per_page);
         for (std::size_t i = 0; i < limits.generations_per_page; ++i) {
-            auto pending = store.allocate(StoreRegion::Pending);
+            auto pending = store.allocate_writable(StoreRegion::Pending);
             if (!pending) return {};
-            auto destination = store.allocate(StoreRegion::Nand);
+            auto destination = store.allocate_writable(StoreRegion::Nand);
             if (!destination) return {};
             slots.push_back({std::move(*pending), std::move(*destination)});
         }
@@ -796,6 +796,7 @@ void WriteLifecycle::inject_next_program(StoreFault fault) { impl_->next_fault =
 WriteStats WriteLifecycle::stats() const { return impl_->counters; }
 WriteLimits WriteLifecycle::limits() const noexcept { return impl_->limits; }
 std::uint64_t WriteLifecycle::store_session() const noexcept { return impl_->store.session(); }
+std::size_t WriteLifecycle::captured_bytes() const { return impl_->memory.used().payload_bytes; }
 std::size_t WriteLifecycle::tickets() const { return impl_->tickets.size(); }
 std::optional<WriteTicketState> WriteLifecycle::stop_reason() const {
     if (impl_->stop) return impl_->stop;

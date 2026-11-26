@@ -1,0 +1,31 @@
+{
+  "state": "R2 protocol; actual process receipts are separate",
+  "source_budget": "validation/ram-r0/budgets.json",
+  "fixture_manifest_sha256": "c8e75b75ee188bff6c4d4dc791aa27eddca1e6e9352ae732c6fdb7c9372152a9",
+  "os_metrics": ["GetProcessMemoryInfo.WorkingSetSize", "GetProcessMemoryInfo.PrivateUsage"],
+  "units": {"page_bytes":4096,"sector_bytes":64,"host_clock":"steady_clock nanoseconds"},
+  "outer_limits": {"case_s":120,"request_drain_s":10,"close_s":30,"log_per_child_bytes":16777216,"disk_headroom_bytes":8589934592},
+  "cases": {
+    "sparse": {
+      "logical_registration_bytes":16384,"maximum_materialized_pages":2,
+      "witness":["four logical page handles", "fresh untouched range read rejected", "write 64 B into bytes 128..191 of page zero", "outside valid range read rejected", "read inside returns all 64 bytes", "share handle and drop original", "second distinct full page uses remaining 4 KiB credit", "third physical allocation refused without altering page state", "release final old reference, retry the identical third request", "close with zero backing"]
+    },
+    "bytes": {
+      "fixture":"two objects x two versions x two pages", "bytes_observed":32768,
+      "writes_in_page_order":[7,0,3,4,1,6,2,5], "span_start":4079, "span_bytes":97,
+      "witness":["page writes take a copy before returning; overwrite caller before actual write", "join out-of-order 64 B read fragments by their logical offsets", "full-page copy to Cache or Temporary", "suffix 17 B + prefix 80 B read by actual range operations", "archive all observed bytes"]
+    },
+    "quotas": {
+      "resources":["region handles","actual backing","job/staging lane","working page","immutable capture credit","unconsumed read result slot"],
+      "criterion":"use the smallest per-case limits that isolate the selected failure. Freeze the named profile before use. Compare before vs after rejection, release exactly the held owner, then retry the same input. Permanent oversize is tested separately from transient pressure."
+    },
+    "cycles": {
+      "count":32,"model_geometry":[1,1,1,4,4,1],"region_pages":[8,8,16,2,2],
+      "region_backing_limit_bytes":147456,"job_slots":8,"stage_pages":8,"working_pages":8,
+      "capture_limit_bytes":32768,"read_parent_limit":1,"read_fragments_limit":128,"write_ticket_limit":16,
+      "max_attempt_descriptors":256,"retain_fragments":0,
+      "witness":"One RamStore, model and read/write-owner lifetime; create each new request, capture a 4096 B source, overwrite and release caller, commit, read one 64 B sector, try a second while first result is retained, consume, retry, consume. Check real counter deltas relative to named model-retained pages. After all 32 cycles destroy model/read/write owners and close the medium; take separate RSS/private-commit snapshots."
+    }
+  },
+  "independent_negatives":["mutate byte/offset after capture","return caller-overwritten B instead of frozen A","double count shared allocation","treat logical capacity as backing","omit a stage allocation","remove a release","admit a result beyond its limit","allow an unmaterialized byte to succeed"]
+}

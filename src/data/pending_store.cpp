@@ -22,7 +22,7 @@ std::unique_ptr<PendingPage> PendingPage::try_open(ByteStore& store, StoreRegion
     if (lane.session()!=store.session()) throw std::invalid_argument("Pending lane belongs to another session");
     auto working = store.try_working_page();
     if (!working) return {};
-    auto extent = store.allocate(region);
+    auto extent = store.allocate_writable(region);
     if (!extent) return {};
     return std::unique_ptr<PendingPage>(new PendingPage(store, std::move(*extent), lane.share(), std::move(working)));
 }

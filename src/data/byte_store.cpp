@@ -173,7 +173,7 @@ struct ByteStore::Impl {
         if (stopping || backend_failed) throw StoreStopped();
     }
 
-    std::optional<StoreExtent> allocate(StoreRegion region) {
+    std::optional<StoreExtent> allocate(StoreRegion region, bool guarantee_write) {
         std::lock_guard<std::mutex> lock(mutex);
         require_accepting();
         const auto r = static_cast<std::size_t>(region);
@@ -183,7 +183,7 @@ struct ByteStore::Impl {
             if (!s.owner.expired() || s.generation == std::numeric_limits<std::uint64_t>::max())
                 continue;
             const ExtentId id{session, i, s.generation + 1};
-            auto backing = medium->reserve(id, region);
+            auto backing = medium->reserve(id, region, guarantee_write);
             if (!backing) return std::nullopt;
             auto lease = std::make_shared<detail::StoreAllocation>(
                 detail::StoreAllocation{id, region, std::move(*backing)});
@@ -291,7 +291,13 @@ struct ByteStore::Impl {
             b = slots.second;
             if (j == jobs.size() || b == buffers.size()) return std::nullopt;
         }
-        StoreJob id{session, next_generation(last_job), j};
+        if (source && !medium->valid(source, {offset, bytes}))
+            throw std::invalid_argument("byte-store read covers uninitialized bytes");
+        auto generation = last_job;
+        next_generation(generation);
+        if (destination && !medium->prepare_write(destination)) return std::nullopt;
+        last_job = generation;
+        StoreJob id{session, generation, j};
         auto& job = jobs[j];
         job.result = {id, StoreStatus::Ok, bytes, 0, 0};
         job.source = std::move(source);
@@ -306,7 +312,10 @@ struct ByteStore::Impl {
         job.cancelled = false;
         job.abandoned = false;
         buffers[b].in_use = true;
-        if (input) std::memcpy(buffers[b].page.get(), input, bytes);
+        if (input) {
+            std::memcpy(buffers[b].page.get(), input, bytes);
+            staging.captured_bytes += bytes;
+        }
         record_peak();
         changed.notify_all();
         return id;
@@ -333,14 +342,17 @@ struct ByteStore::Impl {
         if (block) changed.wait(lock, [&] { return checked(id).phase == Phase::Done; });
         if (job.phase != Phase::Done) return std::nullopt;
         const auto result = job.result;
-        if (target && result.status == StoreStatus::Ok)
+        if (target && result.status == StoreStatus::Ok) {
             std::memcpy(target, buffers[job.buffer].page.get(), result.actual_bytes);
+            staging.returned_bytes += result.actual_bytes;
+        }
         reap(job);
         return result;
     }
 
     void reap(Job& job) {
         buffers[job.buffer].in_use = false;
+        if (stopping) buffers[job.buffer].page.reset();
         job.buffer = no_slot;
         job.phase = Phase::Free;
         job.step_permitted = false;
@@ -453,6 +465,27 @@ struct ByteStore::Impl {
         return result;
     }
 
+    StoreCompletion direct_copy(const Job& job) {
+        auto result = job.result;
+        const auto audit = [&](const char* event, std::size_t bytes) {
+            const bool src = audit_action(job, event, false, job.source, bytes, result.status, result.system_error);
+            const bool dst = audit_action(job, event, true, job.destination, bytes, result.status, result.system_error);
+            return src && dst;
+        };
+        if (audit("submit", 0)) {
+            try {
+                complete_count(result, medium->copy(job.source, job.destination, job.fragment_mask));
+            } catch (const std::exception&) {
+                result.status = StoreStatus::Error;
+                result.system_error = io_error_code();
+            }
+            if (audit("complete", result.actual_bytes)) return result;
+        }
+        result.status = StoreStatus::Error;
+        result.system_error = io_error_code();
+        return result;
+    }
+
     void run() {
         std::unique_lock<std::mutex> lock(mutex);
         for (;;) {
@@ -465,7 +498,9 @@ struct ByteStore::Impl {
             changed.wait(lock, [&] { return !hold_issued || stopping; });
             lock.unlock();
             StoreCompletion result;
-            if (job->op == Operation::Write) {
+            if (job->op == Operation::Copy && medium->supports_direct_copy() && job->fault == StoreFault::None) {
+                result = direct_copy(*job);
+            } else if (job->op == Operation::Write) {
                 result = transfer(*job, true, job->destination);
             } else {
                 result = transfer(*job, false, job->source);
@@ -506,6 +541,10 @@ struct ByteStore::Impl {
             changed.notify_all();
         }
         if (worker.joinable()) worker.join();
+        std::lock_guard<std::mutex> lock(mutex);
+        // A completed read can still be reaped after close. Its staging page
+        // remains pinned until take/abandon; all idle pool backing returns now.
+        for (auto& buffer : buffers) if (!buffer.in_use) buffer.page.reset();
         medium->close();
     }
 
@@ -525,6 +564,7 @@ struct ByteStore::Impl {
     std::thread worker;
     std::uint64_t last_job = 0;
     StoreUsage high;
+    StagingCopies staging;
     std::optional<StoreCompletion> first_error;
     bool paused, hold_issued = false, stopping = false, backend_failed = false;
 };
@@ -536,7 +576,8 @@ ByteStore::ByteStore(const std::filesystem::path& path, const StoreConfig& confi
     impl_ = std::make_unique<Impl>(path, effective, std::move(medium));
 }
 ByteStore::~ByteStore() { impl_->close(); }
-std::optional<StoreExtent> ByteStore::allocate(StoreRegion region) { return impl_->allocate(region); }
+std::optional<StoreExtent> ByteStore::allocate(StoreRegion region) { return impl_->allocate(region, false); }
+std::optional<StoreExtent> ByteStore::allocate_writable(StoreRegion region) { return impl_->allocate(region, true); }
 bool ByteStore::try_renew_pair(StoreExtent& a, StoreExtent& b) { return impl_->renew(a,&b); }
 bool ByteStore::try_renew(StoreExtent& a) { return impl_->renew(a,nullptr); }
 std::optional<StoreLane> ByteStore::try_reserve_lane() { return impl_->reserve_lane(); }
@@ -606,6 +647,10 @@ const std::filesystem::path& ByteStore::audit_path() const noexcept { return imp
 StoreUsage ByteStore::usage() const {
     std::lock_guard<std::mutex> lock(impl_->mutex);
     return impl_->usage_locked();
+}
+StagingCopies ByteStore::staging_copies() const {
+    std::lock_guard<std::mutex> lock(impl_->mutex);
+    return impl_->staging;
 }
 StoreUsage ByteStore::peak() const {
     std::lock_guard<std::mutex> lock(impl_->mutex);

@@ -55,6 +55,7 @@ add_library(hbf_eventlab_data
     src/data/controlled_io.cpp
     src/data/direct_file.cpp
     src/data/byte_store.cpp
+    src/data/ram_store.cpp
     src/data/ssd_store.cpp
     src/data/pending_store.cpp
     src/data/write_lifecycle.cpp
@@ -89,6 +90,19 @@ include(CTest)
 set(HBF_EVENTLAB_SSD_ACCEPTANCE_ROOT "" CACHE PATH "Dedicated SSD directory for physical data acceptance")
 include(cmake/ExperimentPython.cmake)
 if(BUILD_TESTING)
+    if(WIN32)
+        add_executable(hbf_ram_r2_resources validation/ram/r2/resources.cpp)
+        target_link_libraries(hbf_ram_r2_resources PRIVATE HBFEventLab::data psapi)
+        find_package(Python3 3.10 QUIET COMPONENTS Interpreter)
+        if(Python3_Interpreter_FOUND)
+            foreach(scenario sparse bytes quotas cycles)
+                add_test(NAME ram_store_${scenario} COMMAND ${Python3_EXECUTABLE}
+                    ${CMAKE_CURRENT_SOURCE_DIR}/validation/ram/resource_case.py
+                    $<TARGET_FILE:hbf_ram_r2_resources> ${scenario} ${CMAKE_CURRENT_BINARY_DIR}/ram-tests)
+                set_tests_properties(ram_store_${scenario} PROPERTIES TIMEOUT 120 LABELS "host_ram")
+            endforeach()
+        endif()
+    endif()
     if(HBF_EVENTLAB_SSD_ACCEPTANCE_ROOT)
         find_package(Python3 3.10 REQUIRED COMPONENTS Interpreter)
         add_executable(hbf_eventlab_write_tests tests/write_lifecycle.cpp)

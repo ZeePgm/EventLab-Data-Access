@@ -66,6 +66,8 @@ public:
     void publish(const ReadResultClaim&);
     bool consume(ReadResultClaim&);
     ReadStats stats() const;
+    std::size_t outstanding_results() const;
+    std::size_t result_bytes() const; // allocated capacity held by parent result vectors
     ReadLimits limits() const noexcept;
     WriteLifecycle& write_port() const;
     const std::filesystem::path& trace_path() const;

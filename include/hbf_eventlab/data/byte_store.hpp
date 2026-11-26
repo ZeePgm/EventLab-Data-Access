@@ -33,6 +33,10 @@ struct StoreUsage {
 };
 using StoreWorkingPage = std::array<std::uint8_t, dlu_bytes>;
 
+struct StagingCopies {
+    std::uint64_t captured_bytes = 0, returned_bytes = 0;
+};
+
 struct StoreJob {
     std::uint64_t session = 0, generation = 0;
     std::size_t slot = 0;
@@ -109,8 +113,16 @@ public:
     virtual std::size_t write(const StoreExtent&, StoreRange, const std::uint8_t*) = 0;
 
     // nullopt refuses admission. A present empty pointer needs no per-allocation backing.
-    virtual std::optional<std::shared_ptr<StoreBacking>> reserve(ExtentId, StoreRegion) {
+    virtual std::optional<std::shared_ptr<StoreBacking>> reserve(ExtentId, StoreRegion, bool /* guaranteed write capacity */) {
         return std::shared_ptr<StoreBacking>{};
+    }
+    virtual bool valid(const StoreExtent&, StoreRange) const { return true; }
+    virtual bool prepare_write(const StoreExtent&) { return true; }
+    // A direct copy completes the same full page and applies the received mask.
+    // SSD uses its native read/write pair through the reserved transfer buffer.
+    virtual bool supports_direct_copy() const noexcept { return false; }
+    virtual std::size_t copy(const StoreExtent&, const StoreExtent&, std::uint64_t) {
+        throw std::logic_error("direct store copy unavailable");
     }
     virtual bool can_renew(const StoreExtent&) const noexcept { return true; }
     virtual void renewed(const StoreExtent&) noexcept {}
@@ -126,6 +138,9 @@ public:
     ByteStore& operator=(const ByteStore&) = delete;
 
     std::optional<StoreExtent> allocate(StoreRegion region);
+    // The lifecycle preflights capacity before it accepts model work. A raw
+    // registration may instead defer this credit to its first write submission.
+    std::optional<StoreExtent> allocate_writable(StoreRegion region);
     // Transfer two exclusively held allocations to new generations without
     // exposing their reserved slots to another allocator. Busy references
     // include issued physical I/O and consumers of a published result.
@@ -168,6 +183,7 @@ public:
     const std::filesystem::path& audit_path() const noexcept;
     StoreUsage usage() const;
     StoreUsage peak() const;
+    StagingCopies staging_copies() const;
 
     // Controls act before physical data access. step admits one whole queued
     // operation; pause_after_issue holds an already issued job until released.

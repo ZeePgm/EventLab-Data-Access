@@ -92,6 +92,7 @@ public:
     WriteLimits limits() const noexcept;
     std::uint64_t store_session() const noexcept;
     std::size_t tickets() const;
+    std::size_t captured_bytes() const;
     std::optional<WriteTicketState> stop_reason() const;
     bool admission_stopped() const override { return stop_reason().has_value(); }
     void inject_next_program(StoreFault);
