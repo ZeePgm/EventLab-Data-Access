@@ -1,4 +1,5 @@
 #include "hbf_eventlab/data/ram_store.hpp"
+#include "hbf_eventlab/data/ssd_store.hpp"
 #include "hbf_eventlab/data/read_lifecycle.hpp"
 #include <algorithm>
 #include <chrono>
@@ -65,8 +66,8 @@ public:
                   pinned->slot==job->slot && store.usage().outstanding_jobs==1 &&
                   reads.outstanding_results()==1 && !reads.consume(id),"cancel prematurely reclaimed issued read");
             log("issued-still-owned",id);
+            log("release-worker",id);
             store.pause_after_issue(false);
-            log("worker-released",id);
         }
         reads.drain_io();
         if (hidden) {
@@ -99,12 +100,14 @@ public:
         } else {
             const auto* result=reads.peek(id);
             check(result && result->state==ReadTicketState::Cancelled && result->bytes.empty(),"invalid cancellation result");
+            save("cancelled",result->bytes);
             check(reads.stats().external_ready==0 && reads.consume(id),"cancelled result delivered success");
         }
         check(!reads.consume(id) && reads.cancel(id)==RequestCancel::Unknown,"retired result still live");
         log("last-use",id);
         const auto next=request(3,Op::Read);
         check(sim.try_submit(next).disposition==InputDisposition::Registered,"single slot not reusable");
+        check(reads.cancel(id)==RequestCancel::Unknown,"old cancellation addressed the reused slot");
         model_done(next.id);
         reads.drain_io();
         const auto* result=reads.peek(next.id);
@@ -112,6 +115,7 @@ public:
               "cancel broke required Cache fill");
         save("next-cache",result->bytes);
         check(reads.consume(next.id),"next result consumption");
+        log("drain-start",next.id);
         sim.close_input();
         const auto report=sim.run_to_completion();
         reads.drain_io();
@@ -185,12 +189,20 @@ int main(int argc,char** argv) try {
     cfg.region_pages={8,8,16,2,2};
     cfg.jobs=cfg.buffers=cfg.working_pages=8;
     auto store=open_byte_store(argv[1],"Host",out/"backing",cfg,147456);
+    if (const auto* ssd=dynamic_cast<const SsdStore*>(store.get())) {
+        const auto& i=ssd->info();
+        std::ofstream info(out/"direct.tsv");
+        info<<"path\tvolume\tserial\tbytes\tlogical_sector\tphysical_sector\talignment\n"
+            <<i.final_path.string()<<'\t'<<i.volume_guid_path.string()<<'\t'<<i.volume_serial<<'\t'
+            <<i.file_bytes<<'\t'<<i.logical_sector_bytes<<'\t'<<i.physical_sector_bytes<<'\t'<<i.alignment_bytes<<'\n';
+    }
     { Case session(*store,argv[3],out); session.run(argv[2]); }
+    const auto start=wall();
     store->close();
     const auto u=store->usage();
     std::ofstream close(out/"close.tsv");
-    close<<"extents\tjobs\tbuffers\tworking\toutstanding\n"
-         <<u.extents<<'\t'<<u.jobs<<'\t'<<u.buffers<<'\t'<<u.working_pages<<'\t'<<u.outstanding_jobs<<'\n';
+    close<<"extents\tjobs\tbuffers\tworking\toutstanding\tclose_ns\n"
+         <<u.extents<<'\t'<<u.jobs<<'\t'<<u.buffers<<'\t'<<u.working_pages<<'\t'<<u.outstanding_jobs<<'\t'<<wall()-start<<'\n';
     check(!u.extents && !u.jobs && !u.buffers && !u.working_pages && !u.outstanding_jobs,"close retained credits");
     return 0;
 } catch (const std::exception& ex) {
