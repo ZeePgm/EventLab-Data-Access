@@ -49,6 +49,10 @@ def verify(args):
     doc = json.loads(manifest.read_bytes())
     if not doc["files"] or len({r["path"] for r in doc["files"]}) != len(doc["files"]):
         raise ValueError("empty or duplicate file inventory")
+    actual_paths = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    recorded_paths = {item["path"] for item in doc["files"]}
+    if actual_paths != recorded_paths:
+        raise ValueError(f"inventory mismatch: missing={sorted(recorded_paths-actual_paths)[:4]} extra={sorted(actual_paths-recorded_paths)[:4]}")
     if git("rev-parse", doc["source"]+"^{tree}").decode().strip() != doc["tree"]:
         raise ValueError("source/tree mismatch")
     if args.report:

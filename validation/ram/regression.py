@@ -127,10 +127,10 @@ class Run:
                     if p.is_file() and (p.suffix.lower() in (".exe", ".lib", ".dll") or p.name in ("build.ninja","CMakeCache.txt"))}
         write(self.directory/"products.json", products)
 
-    def ctest(self):
+    def ctest(self, extra):
         base = [TOOLCHAIN/"CMake/bin/ctest.exe", "--test-dir", self.build, "-C", "Release"]
         discovery = json.loads(self.call("discover", base+["--show-only=json-v1"], 120).read_bytes())["tests"]
-        expected = self.config["expected"]
+        expected = self.config["expected"] + extra
         known = [t["name"] for t in discovery]
         missing = set(expected) - set(known)
         if not expected or missing or len(set(known)) != len(known) or len(set(expected)) != len(expected):
@@ -178,7 +178,7 @@ def main():
     if args.action == "build":
         run.build_all()
     else:
-        run.ctest()
+        run.ctest(args.extra)
 
 
 if __name__ == "__main__":
