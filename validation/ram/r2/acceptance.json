@@ -1,0 +1,225 @@
+{
+  "stage": "R2",
+  "gate": "GR2",
+  "stage_status": "ACCEPTED",
+  "source": "e7c44c7166327e0179cbcf188c1e557d4b6b67ef",
+  "reviewer_commit": "6ef8231",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r2.json",
+  "manifest_sha256": "3fa91282164252e0040f32680dafd17acbf26b99325a7bae70cfc36f0c6620b2",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r2",
+  "items": [
+    {
+      "acceptance_id": "RAM13",
+      "owner_task": "T-R2-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/sparse",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "logical_bytes": 16384,
+        "backing_limit": 8192,
+        "pre_copy_valid_bytes": 0,
+        "first_written_range": [
+          128,
+          192
+        ],
+        "cap_actual_bytes": 8192,
+        "retry_actual_bytes": 8192
+      }
+    },
+    {
+      "acceptance_id": "RAM14",
+      "owner_task": "T-R2-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/bytes",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "raw_byte_scene_bytes": 36961,
+        "out_of_order_sectors": 512,
+        "cross_page_bytes": [
+          17,
+          80
+        ],
+        "captured_pages": 8,
+        "parent_reads": 36,
+        "parent_bytes": 67072,
+        "program_pages": 8,
+        "cache_pages": 8
+      }
+    },
+    {
+      "acceptance_id": "RAM15",
+      "owner_task": "T-R2-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/borrowed",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "resource_snapshot_writes": 8,
+        "borrowed_input_0xea_bytes": 4096,
+        "normal_result_matches_frozen_A": true,
+        "wrong_caller_result_rejected": true,
+        "cpu_model_capture_free_actual_write_pages": 8
+      }
+    },
+    {
+      "acceptance_id": "RAM16",
+      "owner_task": "T-R2-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/sparse",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "allocation_replays": {
+          "sparse": {
+            "allocations": 3,
+            "releases": 3,
+            "peak_backing": 8192,
+            "peak_staging": 8192,
+            "working_set_range": [
+              4681728,
+              5111808
+            ],
+            "private_commit_range": [
+              790528,
+              901120
+            ]
+          },
+          "bytes": {
+            "allocations": 9,
+            "releases": 9,
+            "peak_backing": 36864,
+            "peak_staging": 8192,
+            "working_set_range": [
+              5062656,
+              5095424
+            ],
+            "private_commit_range": [
+              929792,
+              966656
+            ]
+          },
+          "quotas": {
+            "allocations": 1,
+            "releases": 1,
+            "peak_backing": 4096,
+            "peak_staging": 4096,
+            "working_set_range": [
+              4673536,
+              5140480
+            ],
+            "private_commit_range": [
+              790528,
+              892928
+            ]
+          },
+          "cycles": {
+            "allocations": 128,
+            "releases": 128,
+            "peak_backing": 16384,
+            "peak_staging": 32768,
+            "working_set_range": [
+              4653056,
+              5754880
+            ],
+            "private_commit_range": [
+              798720,
+              1257472
+            ]
+          }
+        },
+        "unit_bytes": 4096,
+        "sparse_read_back": 64
+      }
+    },
+    {
+      "acceptance_id": "RAM17",
+      "owner_task": "T-R2-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/quotas",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "resources": [
+          "region",
+          "backing",
+          "job",
+          "working page",
+          "capture",
+          "read result"
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM18",
+      "owner_task": "T-R2-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "evidence": [
+        "resources/runs/formal-001/cycles",
+        "model_data/ram-001",
+        "model_data/review-004"
+      ],
+      "independent_review": "independent/review-001.json",
+      "measurement": {
+        "status": "ACCEPTED",
+        "cycles": 32,
+        "request_drain_retained_backing": 8192,
+        "request_drain_staging": 32768,
+        "allocations": 128,
+        "releases": 128,
+        "close_backing": 0,
+        "intentionally_held_reference": {
+          "backing_at_close": 4096,
+          "after_release": 0
+        }
+      }
+    }
+  ],
+  "commands": [
+    "runs/build-003/build.json",
+    "resources/runs/formal-001/binding.json",
+    "resources/runs/formal-001/case-borrowed.json",
+    "model_data/ram-001/build.command.json",
+    "model_data/review-004",
+    "independent/review-001.json",
+    "runs/ctest-002/ctest.json"
+  ],
+  "regression": {
+    "executed": 637,
+    "failed": 0,
+    "skipped": 0,
+    "junit_sha256": "5caa095ff2668633ff3d3d2a0e9a28182242b21355a0547e3fa622af3ad0b107",
+    "discovery_count": 637
+  },
+  "failure_history": [
+    "model_data/review-001 and review-002 retained. Independent checker corrected separate generation namespaces and independent model/byte prerequisite order. review-004 reused the same immutable inputs."
+  ],
+  "handoff": "T-R3-01 through T-R3-04; both real backends; preserve model semantics, five cancellation positions and residual-page recovery distinction. GPU consumption remains due at R5."
+}
