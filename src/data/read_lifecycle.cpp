@@ -520,6 +520,13 @@ std::size_t ReadLifecycle::result_bytes() const {
     return bytes;
 }
 ReadStats ReadLifecycle::stats() const { return impl_->counters; }
+std::optional<StoreJob> ReadLifecycle::try_read_cache_page(CacheFill fill) const {
+    const auto bank = impl_->banks.find(fill.bank);
+    if (bank == impl_->banks.end() || fill.slot >= bank->second.size()) return std::nullopt;
+    const auto& version = bank->second[fill.slot].visible;
+    if (!version || !version->ready || version->fill.generation != fill.generation) return std::nullopt;
+    return impl_->store.try_read(version->extent);
+}
 ReadLimits ReadLifecycle::limits() const noexcept { return impl_->limits; }
 WriteLifecycle& ReadLifecycle::write_port() const { return impl_->writes; }
 const std::filesystem::path& ReadLifecycle::trace_path() const { return impl_->trace_file; }
