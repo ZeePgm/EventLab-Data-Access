@@ -315,8 +315,10 @@ struct ByteStore::Impl {
         if (input) {
             std::memcpy(buffers[b].page.get(), input, bytes);
             staging.captured_bytes += bytes;
+            ++staging.captured_calls;
         }
         record_peak();
+        observe(job, StoreProfileEvent::Queued, bytes);
         changed.notify_all();
         return id;
     }
@@ -345,7 +347,9 @@ struct ByteStore::Impl {
         if (target && result.status == StoreStatus::Ok) {
             std::memcpy(target, buffers[job.buffer].page.get(), result.actual_bytes);
             staging.returned_bytes += result.actual_bytes;
+            ++staging.returned_calls;
         }
+        observe(job, StoreProfileEvent::Consumed, result.actual_bytes);
         reap(job);
         return result;
     }
@@ -369,6 +373,7 @@ struct ByteStore::Impl {
         job.destination = {};
         job.phase = Phase::Done;
         job.step_permitted = false;
+        observe(job, StoreProfileEvent::Published, result.actual_bytes);
         if (job.abandoned) reap(job);
         changed.notify_all();
     }
@@ -425,6 +430,12 @@ struct ByteStore::Impl {
         return bool(audit);
     }
 
+    void observe(const Job& job, StoreProfileEvent event, std::size_t bytes) noexcept {
+        if (!config_at_open.profile_sink) return;
+        const auto now = std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();
+        config_at_open.profile_sink->record({static_cast<std::uint64_t>(now),job.result.job,event,bytes});
+    }
+
     StoreCompletion transfer(const Job& job, bool write, const StoreExtent& extent) {
         auto result = job.result;
         auto* page = buffers[job.buffer].page.get();
@@ -440,8 +451,10 @@ struct ByteStore::Impl {
             return result;
         }
         try {
+            observe(job, write ? StoreProfileEvent::WriteBegin : StoreProfileEvent::ReadBegin, job.range.bytes);
             const auto count = write ? medium->write(extent, job.range, page)
                                      : medium->read(extent, job.range, page);
+            observe(job, write ? StoreProfileEvent::WriteEnd : StoreProfileEvent::ReadEnd, count);
             complete_count(result, count);
         } catch (const std::system_error& error) {
             result.status = StoreStatus::Error;
@@ -474,7 +487,10 @@ struct ByteStore::Impl {
         };
         if (audit("submit", 0)) {
             try {
-                complete_count(result, medium->copy(job.source, job.destination, job.fragment_mask));
+                observe(job, StoreProfileEvent::CopyBegin, job.range.bytes);
+                const auto bytes = medium->copy(job.source, job.destination, job.fragment_mask);
+                observe(job, StoreProfileEvent::CopyEnd, bytes);
+                complete_count(result, bytes);
             } catch (const std::exception&) {
                 result.status = StoreStatus::Error;
                 result.system_error = io_error_code();
@@ -493,6 +509,7 @@ struct ByteStore::Impl {
             auto* job = next_dispatchable();
             if (!job) return;  // signalled by close, after draining
             job->phase = Phase::Issued;
+            observe(*job, StoreProfileEvent::Dispatched, job->range.bytes);
             job->step_permitted = false;
             changed.notify_all();
             changed.wait(lock, [&] { return !hold_issued || stopping; });

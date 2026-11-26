@@ -10,6 +10,7 @@
 
 namespace hbf_eventlab::data {
 class ReadTransferProbe;
+class StoreProfileSink;
 
 enum class StoreRegion { InputRetention, Pending, Nand, Cache, Temporary };
 enum class StoreFault { None, ShortRead, ShortWrite, Error };
@@ -27,6 +28,8 @@ struct StoreConfig {
     // Zero selects the same bound as buffers.
     std::size_t working_pages = 0;
     std::shared_ptr<ReadTransferProbe> nand_read_probe{};
+    // Optional observer shared by the submitting thread and the worker. It must outlive the store.
+    StoreProfileSink* profile_sink = nullptr;
 };
 
 struct StoreUsage {
@@ -37,6 +40,7 @@ using StoreWorkingPage = std::array<std::uint8_t, dlu_bytes>;
 
 struct StagingCopies {
     std::uint64_t captured_bytes = 0, returned_bytes = 0;
+    std::uint64_t captured_calls = 0, returned_calls = 0;
 };
 
 struct StoreJob {
@@ -49,6 +53,20 @@ struct StoreCompletion {
     StoreStatus status = StoreStatus::Ok;
     std::size_t expected_bytes = 0, actual_bytes = 0;
     int system_error = 0;
+};
+
+enum class StoreProfileEvent { Queued, Dispatched, ReadBegin, ReadEnd, WriteBegin, WriteEnd,
+                               CopyBegin, CopyEnd, Published, Consumed };
+struct StoreProfileRecord {
+    std::uint64_t wall_ns;
+    StoreJob job;
+    StoreProfileEvent event;
+    std::size_t bytes;
+};
+class StoreProfileSink {
+public:
+    virtual ~StoreProfileSink() = default;
+    virtual void record(const StoreProfileRecord&) noexcept = 0;
 };
 
 namespace detail {
