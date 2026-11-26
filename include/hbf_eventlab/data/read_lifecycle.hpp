@@ -59,6 +59,10 @@ public:
     ReadLifecycle(const ReadLifecycle&) = delete;
     ReadLifecycle& operator=(const ReadLifecycle&) = delete;
     ReadTicketState status(GlobalRequestId) const;
+    // CPU delivery becomes irrevocable when Ready first becomes visible to peek.
+    // On Accepted, status changes immediately and the cancelled result becomes
+    // consumable after model and source work settle.
+    RequestCancel cancel(GlobalRequestId);
     const ReadResult* peek(GlobalRequestId) const; // unclaimed terminal result, stable until consumed
     bool consume(GlobalRequestId);
     std::optional<ReadResultClaim> try_claim(GlobalRequestId);
@@ -75,6 +79,8 @@ public:
     // Pause one parent's next physical source action before it takes the lane.
     // The model and other bound parents can still progress. nullopt releases it.
     void hold_read(std::optional<GlobalRequestId>);
+    void hold_publication(std::optional<GlobalRequestId>);
+    bool delivery_ready(GlobalRequestId) const;
     std::optional<StoreJob> read_io(GlobalRequestId, std::uint64_t request_offset = 0) const;
     void inject_next_read(StoreFault);
     void poll();

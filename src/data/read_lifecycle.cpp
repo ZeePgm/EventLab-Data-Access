@@ -43,6 +43,7 @@ struct Parent {
     bool consumed = false;
     std::weak_ptr<const GlobalRequestId> claimant;
     bool published = false;
+    bool cancelled = false, delivery_ready = false;
 };
 using Parents = std::map<GlobalRequestId,Parent>;
 struct Issued {
@@ -78,7 +79,7 @@ struct ReadLifecycle::Impl {
         trace.open(trace_file);
         trace << "wall_ns\ttick\tevent\tparent\trequest_offset\tcommand\tsource\tgeneration\tepoch\toperation"
                  "\tcache_slot\tcache_generation\tregion\textent\tallocation_generation\tfile_offset\tjob"
-                 "\tnand_program\tchannel\tdie\tbank\tblock\tpage\tpage_offset\n";
+                 "\tnand_program\tchannel\tdie\tbank\tblock\tpage\tpage_offset\towner_sequence\n";
         if (!trace) throw std::runtime_error("cannot open read audit");
         auto erased = store.allocate_writable(StoreRegion::Nand);
         if (!erased) throw std::invalid_argument("read port requires a reserved erased NAND template");
@@ -112,7 +113,7 @@ struct ReadLifecycle::Impl {
             const auto& p = *f.physical;
             trace << p.channel << '\t' << p.die << '\t' << p.bank << '\t' << p.block << '\t' << p.page << '\t' << p.byte_offset;
         } else trace << "\t\t\t\t\t";
-        trace << '\n';
+        trace << '\t' << ++sequence << '\n';
         if (!trace) throw std::runtime_error("read audit failed");
     }
     void halt(ReadTicketState reason) {
@@ -125,7 +126,7 @@ struct ReadLifecycle::Impl {
         for (auto& item : parents) {
             auto& p = item.second;
             if (terminal(p.result.state)) continue;
-            p.result.state = reason;
+            p.result.state = p.cancelled ? ReadTicketState::Cancelled : reason;
             p.result.bytes.clear();
             for (auto& c : p.children) { c.version.reset(); c.cache.reset(); }
             log(reason == ReadTicketState::Cancelled ? "cancelled" : "backend-error",item.first);
@@ -253,13 +254,22 @@ struct ReadLifecycle::Impl {
                 throw std::logic_error("successful Host read lacks delivered bytes");
             if (!c.host_success && !first_error) first_error = f.request_offset;
         }
-        if (first_error) {
+        if (p.cancelled) {
+            p.result.state = ReadTicketState::Cancelled;
+            p.result.bytes.clear();
+            log("cancel-settled",id);
+        } else if (first_error) {
             p.result.error_offset = first_error;
             p.result.reason = p.children[*first_error / host_unit_bytes].reason;
             p.result.state = ReadTicketState::ModelError;
             p.result.bytes.clear();
             log("external-model-error",id);
         } else {
+            if (!p.delivery_ready) {
+                p.delivery_ready = true;
+                log("delivery-ready",id);
+            }
+            if (held_publication == id) return;
             p.result.state = ReadTicketState::Ready;
             ++counters.external_ready;
             log("external-ready",id);
@@ -421,12 +431,14 @@ struct ReadLifecycle::Impl {
     std::shared_ptr<StoreWorkingPage> scratch;
     std::filesystem::path trace_file;
     std::ofstream trace;
+    std::uint64_t sequence = 0;
     Tick now{};
     ReadStats counters;
     HostConfiguration pending_host;
     bool attached = false;
     bool held = false;
     std::optional<GlobalRequestId> held_parent;
+    std::optional<GlobalRequestId> held_publication;
     std::optional<ReadTicketState> stopped;
     StoreFault next_fault = StoreFault::None;
 };
@@ -434,7 +446,27 @@ struct ReadLifecycle::Impl {
 ReadLifecycle::ReadLifecycle(ByteStore& store,WriteLifecycle& writes,ReadLimits limits)
     : impl_(std::make_unique<Impl>(store,writes,limits)) {}
 ReadLifecycle::~ReadLifecycle() = default;
-ReadTicketState ReadLifecycle::status(GlobalRequestId id) const { return impl_->parents.at(id).result.state; }
+ReadTicketState ReadLifecycle::status(GlobalRequestId id) const {
+    const auto& p = impl_->parents.at(id);
+    return p.cancelled ? ReadTicketState::Cancelled : p.result.state;
+}
+RequestCancel ReadLifecycle::cancel(GlobalRequestId id) {
+    auto it = impl_->parents.find(id);
+    if (it == impl_->parents.end() || it->second.consumed) return RequestCancel::Unknown;
+    auto& p = it->second;
+    if (p.cancelled || p.result.state == ReadTicketState::Cancelled) {
+        impl_->log("cancel-already",id);
+        return RequestCancel::AlreadyCancelled;
+    }
+    if (terminal(p.result.state)) {
+        impl_->log("cancel-too-late",id);
+        return RequestCancel::TooLate;
+    }
+    p.cancelled = true;
+    impl_->log("cancel-accepted",id);
+    impl_->settle(id,p);
+    return RequestCancel::Accepted;
+}
 const ReadResult* ReadLifecycle::find_result(GlobalRequestId id,
                                              const std::shared_ptr<const GlobalRequestId>& claimant) const {
     auto it = impl_->parents.find(id);
@@ -447,6 +479,7 @@ std::optional<ReadResultClaim> ReadLifecycle::try_claim(GlobalRequestId id) {
     if (!peek(id)) return {};
     ReadResultClaim claim(id);
     impl_->parents.at(id).claimant = claim.key_;
+    impl_->log("claimed",id);
     return claim;
 }
 const ReadResult* ReadLifecycle::peek(const ReadResultClaim& claim) const {
@@ -457,6 +490,7 @@ void ReadLifecycle::publish(const ReadResultClaim& claim) {
     auto& parent = impl_->parents.at(*claim.key_);
     if (parent.published) throw std::logic_error("read claim already published");
     parent.published = true;
+    impl_->log("claim-published",*claim.key_);
 }
 void ReadLifecycle::consume_result(GlobalRequestId id) {
     auto entry = impl_->parents.find(id);
@@ -491,6 +525,8 @@ WriteLifecycle& ReadLifecycle::write_port() const { return impl_->writes; }
 const std::filesystem::path& ReadLifecycle::trace_path() const { return impl_->trace_file; }
 void ReadLifecycle::hold_reads(bool held) { impl_->held = held; }
 void ReadLifecycle::hold_read(std::optional<GlobalRequestId> id) { impl_->held_parent = id; }
+void ReadLifecycle::hold_publication(std::optional<GlobalRequestId> id) { impl_->held_publication = id; }
+bool ReadLifecycle::delivery_ready(GlobalRequestId id) const { return impl_->parents.at(id).delivery_ready; }
 std::optional<StoreJob> ReadLifecycle::read_io(GlobalRequestId id,std::uint64_t offset) const {
     const auto& active = impl_->active;
     if (!active || active->id != id || offset != active->index * host_unit_bytes) return {};

@@ -72,7 +72,7 @@ struct Ticket {
     WriteCompletion result{WriteTicketState::InFlight, {}};
     std::vector<std::shared_ptr<InputPage>> pages;
     std::vector<std::shared_ptr<const bool>> dependencies;
-    bool taken = false;
+    bool taken = false, cancelled = false;
 };
 
 bool terminal(WriteTicketState state) {
@@ -88,7 +88,7 @@ struct WriteLifecycle::Impl {
             throw std::invalid_argument("positive write lifecycle limits required");
         if (std::filesystem::exists(trace_file)) throw std::invalid_argument("model data trace already exists");
         trace.open(trace_file);
-        trace << "wall_ns\ttick\tevent\tparent\tcommand\tchannel\tdlu\tgeneration\tmask\tepoch\toperation\textent_offset\tjob\n";
+        trace << "wall_ns\ttick\tevent\tparent\tcommand\tchannel\tdlu\tgeneration\tmask\tepoch\toperation\textent_offset\tjob\towner_sequence\n";
         if (!trace) throw std::runtime_error("cannot open model data trace");
     }
     void log(const char* event, GlobalRequestId parent = {}, CommandId cmd = {}, DluKey key = {},
@@ -102,14 +102,15 @@ struct WriteLifecycle::Impl {
         if (extent) trace << extent.offset();
         trace << '\t';
         if (job) trace << job->generation;
-        trace << '\n';
+        trace << '\t' << ++sequence << '\n';
         if (!trace) throw std::runtime_error("model data audit failed");
     }
     void fail(WriteTicketState reason) {
         if (stop) return;
         stop = reason;
         for (auto& entry : tickets) {
-            if (!terminal(entry.second.result.state)) entry.second.result.state = reason;
+            if (!terminal(entry.second.result.state))
+                entry.second.result.state = entry.second.cancelled ? WriteTicketState::Cancelled : reason;
         }
         for (auto& entry : pages) if (auto page = entry.second.lock()) {
             // abandon() keeps an issued request and its extent until the actual
@@ -362,6 +363,11 @@ struct WriteLifecycle::Impl {
         if (ticket.result.state != WriteTicketState::AwaitPayload) return;
         for (const auto& dependency : ticket.dependencies)
             if (!dependency || !*dependency) return;
+        if (ticket.cancelled) {
+            ticket.result.state = WriteTicketState::Cancelled;
+            log("cancel-settled", id);
+            return;
+        }
         ticket.result.state = WriteTicketState::Committed;
         ++counters.external_commits;
         log("global-commit", id);
@@ -504,6 +510,7 @@ struct WriteLifecycle::Impl {
     PayloadRegistry registry;
     std::filesystem::path trace_file;
     std::ofstream trace;
+    std::uint64_t sequence = 0;
     Tick now{};
     std::map<PageKey,std::weak_ptr<InputPage>> pages;
     std::map<AttemptKey,Attempt> attempts;
@@ -723,7 +730,7 @@ void WriteLifecycle::global_finished(const WorkResult& result, Tick at) {
     }
     if (!terminal(ticket.result.state)) {
         ticket.result.state = result.state == LogicalResult::Success ?
-            WriteTicketState::AwaitPayload : WriteTicketState::ModelError;
+            WriteTicketState::AwaitPayload : (ticket.cancelled ? WriteTicketState::Cancelled : WriteTicketState::ModelError);
         s.settle(ticket, result.id);
     }
     if (ticket.taken) s.tickets.erase(found);
@@ -741,7 +748,26 @@ void WriteLifecycle::abort() {
     s.fail(WriteTicketState::Cancelled);
     s.progress(false);
 }
-WriteTicketState WriteLifecycle::status(GlobalRequestId id) const { return impl_->tickets.at(id).result.state; }
+WriteTicketState WriteLifecycle::status(GlobalRequestId id) const {
+    const auto& t = impl_->tickets.at(id);
+    return t.cancelled ? WriteTicketState::Cancelled : t.result.state;
+}
+RequestCancel WriteLifecycle::cancel(GlobalRequestId id) {
+    auto it = impl_->tickets.find(id);
+    if (it == impl_->tickets.end() || it->second.taken) return RequestCancel::Unknown;
+    auto& t = it->second;
+    if (t.cancelled || t.result.state == WriteTicketState::Cancelled) {
+        impl_->log("cancel-already",id);
+        return RequestCancel::AlreadyCancelled;
+    }
+    if (terminal(t.result.state)) {
+        impl_->log("cancel-too-late",id);
+        return RequestCancel::TooLate;
+    }
+    t.cancelled = true;
+    impl_->log("cancel-accepted",id);
+    return RequestCancel::Accepted;
+}
 std::optional<WriteCompletion> WriteLifecycle::take(GlobalRequestId id) {
     auto it = impl_->tickets.find(id);
     if (it == impl_->tickets.end() || it->second.taken || !terminal(it->second.result.state)) return {};

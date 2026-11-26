@@ -18,6 +18,7 @@ struct WriteLimits {
 };
 
 enum class WriteTicketState { InFlight, AwaitPayload, Committed, ModelError, BackendError, Cancelled };
+enum class RequestCancel { Accepted, AlreadyCancelled, TooLate, Unknown };
 
 struct WriteCompletion {
     WriteTicketState state;
@@ -81,6 +82,8 @@ public:
     void drain_io();
     void abort();
     WriteTicketState status(GlobalRequestId) const;
+    // Owner-serialized delivery cancellation. Accepted programs still finish.
+    RequestCancel cancel(GlobalRequestId);
     std::optional<WriteCompletion> take(GlobalRequestId);
     std::optional<PendingState> pending(DluKey) const;
     std::optional<StoreJob> pending_io(DluKey) const;
