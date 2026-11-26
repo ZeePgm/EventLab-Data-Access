@@ -1,0 +1,672 @@
+{
+  "stage": "R4",
+  "gate": "GR4",
+  "source": "2647670334fb56de1f0f9174eafef5edef8ef23e",
+  "stage_status": "ACCEPTED",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r4",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r4.json",
+  "manifest_sha256": "4c088b3657867a7baca6e5a8e75f6396b73050a95c14b1f3c7731825e59c0b70",
+  "items": [
+    {
+      "acceptance_id": "RAM25",
+      "owner_task": "T-R4-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "capture-nand-M-1",
+        "capture-nand-M-2",
+        "cold-then-cache-M-1",
+        "cold-then-cache-M-2",
+        "late-retire-M-1",
+        "late-retire-M-2",
+        "pending-M-1",
+        "pending-M-2",
+        "recovery-full-M-1",
+        "recovery-full-M-2",
+        "recovery-missing-M-1",
+        "recovery-missing-M-2"
+      ],
+      "actual_commands": [
+        "matrix-001/capture-nand-M-1/observe.json",
+        "matrix-001/capture-nand-M-2/observe.json",
+        "matrix-001/cold-then-cache-M-1/observe.json",
+        "matrix-001/cold-then-cache-M-2/observe.json",
+        "matrix-001/late-retire-M-1/observe.json",
+        "matrix-001/late-retire-M-2/observe.json",
+        "matrix-001/pending-M-1/observe.json",
+        "matrix-001/pending-M-2/observe.json",
+        "matrix-001/recovery-full-M-1/observe.json",
+        "matrix-001/recovery-full-M-2/observe.json",
+        "matrix-001/recovery-missing-M-1/observe.json",
+        "matrix-001/recovery-missing-M-2/observe.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2
+      ],
+      "counts_unit": "process receipts; expected exit 2 is a completed modeled failure",
+      "discovered": 12,
+      "executed": 12,
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "inputs": "R0 fixture manifest",
+        "actual_linker_inputs": {
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\2022\\BuildTools\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin\\cmake.exe": "6fe2e6431b45cf32b9b2f3e50a8efae046a2366eb34d0fb36da027cf56102aec",
+          "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram\\r4\\data_observer.cpp": "ce338edb5155003fb4db12796ecba4b8fa52733c9a9575f0240351ae4e908f34",
+          "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram\\r4\\online.cpp": "1141ddac4388e6bbb63ca36f1c9cdac91191fa11fd5863de87b2ffea9c8db94f",
+          "E:\\SSD_Access\\EventLab-SSD-Access\\validation\\ram\\r4\\CMakeLists.txt": "1c6d718fcccb451c67561c36a1e383c057cf64dd41bae894e6ced1dc2bde0121",
+          "E:\\SSD_Access\\EventLab-SSD-Access\\acceptance\\p0\\fixtures\\observer.cpp": "6932532ca9d6f98d2f441ef91f0f6cb56a7b60f51ccf13eb06e54b878b47b935",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r4\\build\\eventlab\\hbf_eventlab.lib": "bb92f59ee941f7df3fb0e7f7f2ca4509915a8339c28737e1ef2127571689f811",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r4\\build\\eventlab\\hbf_eventlab_workload_io.lib": "85b41e1ba8d3631a0f0768d456859f069e0b0fa18b33ae878881cb752eac8ebd",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r4\\build\\eventlab\\hbf_eventlab_data.lib": "2425e630527d976b069cc27a982ab5b6ad926eee6bcc595e8ee98a8abd54ddd4"
+        },
+        "rejected_link_controls": [
+          "linked data observer advertised as M",
+          "different-stage core path"
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM26",
+      "owner_task": "T-R4-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "capture-nand-M-1",
+        "capture-nand-M-2",
+        "capture-nand-R-1",
+        "capture-nand-R-2",
+        "capture-nand-S-1",
+        "capture-nand-S-2",
+        "cold-then-cache-M-1",
+        "cold-then-cache-M-2",
+        "cold-then-cache-R-1",
+        "cold-then-cache-R-2",
+        "cold-then-cache-S-1",
+        "cold-then-cache-S-2",
+        "late-retire-M-1",
+        "late-retire-M-2",
+        "late-retire-R-1",
+        "late-retire-R-2",
+        "late-retire-S-1",
+        "late-retire-S-2",
+        "pending-M-1",
+        "pending-M-2",
+        "pending-R-1",
+        "pending-R-2",
+        "pending-S-1",
+        "pending-S-2",
+        "recovery-full-M-1",
+        "recovery-full-M-2",
+        "recovery-full-R-1",
+        "recovery-full-R-2",
+        "recovery-full-S-1",
+        "recovery-full-S-2",
+        "recovery-missing-M-1",
+        "recovery-missing-M-2",
+        "recovery-missing-R-1",
+        "recovery-missing-R-2",
+        "recovery-missing-S-1",
+        "recovery-missing-S-2"
+      ],
+      "actual_commands": [
+        "matrix-001/capture-nand-M-1/observe.json",
+        "matrix-001/capture-nand-M-2/observe.json",
+        "matrix-001/capture-nand-R-1/observe.json",
+        "matrix-001/capture-nand-R-2/observe.json",
+        "matrix-001/capture-nand-S-1/observe.json",
+        "matrix-001/capture-nand-S-2/observe.json",
+        "matrix-001/cold-then-cache-M-1/observe.json",
+        "matrix-001/cold-then-cache-M-2/observe.json",
+        "matrix-001/cold-then-cache-R-1/observe.json",
+        "matrix-001/cold-then-cache-R-2/observe.json",
+        "matrix-001/cold-then-cache-S-1/observe.json",
+        "matrix-001/cold-then-cache-S-2/observe.json",
+        "matrix-001/late-retire-M-1/observe.json",
+        "matrix-001/late-retire-M-2/observe.json",
+        "matrix-001/late-retire-R-1/observe.json",
+        "matrix-001/late-retire-R-2/observe.json",
+        "matrix-001/late-retire-S-1/observe.json",
+        "matrix-001/late-retire-S-2/observe.json",
+        "matrix-001/pending-M-1/observe.json",
+        "matrix-001/pending-M-2/observe.json",
+        "matrix-001/pending-R-1/observe.json",
+        "matrix-001/pending-R-2/observe.json",
+        "matrix-001/pending-S-1/observe.json",
+        "matrix-001/pending-S-2/observe.json",
+        "matrix-001/recovery-full-M-1/observe.json",
+        "matrix-001/recovery-full-M-2/observe.json",
+        "matrix-001/recovery-full-R-1/observe.json",
+        "matrix-001/recovery-full-R-2/observe.json",
+        "matrix-001/recovery-full-S-1/observe.json",
+        "matrix-001/recovery-full-S-2/observe.json",
+        "matrix-001/recovery-missing-M-1/observe.json",
+        "matrix-001/recovery-missing-M-2/observe.json",
+        "matrix-001/recovery-missing-R-1/observe.json",
+        "matrix-001/recovery-missing-R-2/observe.json",
+        "matrix-001/recovery-missing-S-1/observe.json",
+        "matrix-001/recovery-missing-S-2/observe.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "counts_unit": "process receipts; expected exit 2 is a completed modeled failure",
+      "discovered": 36,
+      "executed": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "matrix": 36,
+        "event_rows": 18390,
+        "modes": [
+          "independent M",
+          "physical RAM",
+          "physical SSD"
+        ],
+        "identity": "exact per-run semantic ID, ordered full records"
+      }
+    },
+    {
+      "acceptance_id": "RAM27",
+      "owner_task": "T-R4-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "capture-nand-R-1",
+        "capture-nand-R-2",
+        "capture-nand-S-1",
+        "capture-nand-S-2",
+        "cold-then-cache-R-1",
+        "cold-then-cache-R-2",
+        "cold-then-cache-S-1",
+        "cold-then-cache-S-2",
+        "late-retire-R-1",
+        "late-retire-R-2",
+        "late-retire-S-1",
+        "late-retire-S-2",
+        "pending-R-1",
+        "pending-R-2",
+        "pending-S-1",
+        "pending-S-2",
+        "recovery-full-R-1",
+        "recovery-full-R-2",
+        "recovery-full-S-1",
+        "recovery-full-S-2",
+        "recovery-missing-R-1",
+        "recovery-missing-R-2",
+        "recovery-missing-S-1",
+        "recovery-missing-S-2"
+      ],
+      "actual_commands": [
+        "matrix-001/capture-nand-R-1/observe.json",
+        "matrix-001/capture-nand-R-2/observe.json",
+        "matrix-001/capture-nand-S-1/observe.json",
+        "matrix-001/capture-nand-S-2/observe.json",
+        "matrix-001/cold-then-cache-R-1/observe.json",
+        "matrix-001/cold-then-cache-R-2/observe.json",
+        "matrix-001/cold-then-cache-S-1/observe.json",
+        "matrix-001/cold-then-cache-S-2/observe.json",
+        "matrix-001/late-retire-R-1/observe.json",
+        "matrix-001/late-retire-R-2/observe.json",
+        "matrix-001/late-retire-S-1/observe.json",
+        "matrix-001/late-retire-S-2/observe.json",
+        "matrix-001/pending-R-1/observe.json",
+        "matrix-001/pending-R-2/observe.json",
+        "matrix-001/pending-S-1/observe.json",
+        "matrix-001/pending-S-2/observe.json",
+        "matrix-001/recovery-full-R-1/observe.json",
+        "matrix-001/recovery-full-R-2/observe.json",
+        "matrix-001/recovery-full-S-1/observe.json",
+        "matrix-001/recovery-full-S-2/observe.json",
+        "matrix-001/recovery-missing-R-1/observe.json",
+        "matrix-001/recovery-missing-R-2/observe.json",
+        "matrix-001/recovery-missing-S-1/observe.json",
+        "matrix-001/recovery-missing-S-2/observe.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "counts_unit": "process receipts; expected exit 2 is a completed modeled failure",
+      "discovered": 24,
+      "executed": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "nand_pages": 28,
+        "content_oracle": "recomputed 64 B sectors, explicit valid ranges, fresh native RAM/SSD readbacks and reopened SSD bytes"
+      }
+    },
+    {
+      "acceptance_id": "RAM28",
+      "owner_task": "T-R4-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "capture-nand-R-1",
+        "capture-nand-R-2",
+        "capture-nand-S-1",
+        "capture-nand-S-2",
+        "cold-then-cache-R-1",
+        "cold-then-cache-R-2",
+        "cold-then-cache-S-1",
+        "cold-then-cache-S-2",
+        "late-retire-R-1",
+        "late-retire-R-2",
+        "late-retire-S-1",
+        "late-retire-S-2",
+        "pending-R-1",
+        "pending-R-2",
+        "pending-S-1",
+        "pending-S-2",
+        "recovery-full-R-1",
+        "recovery-full-R-2",
+        "recovery-full-S-1",
+        "recovery-full-S-2",
+        "recovery-missing-R-1",
+        "recovery-missing-R-2",
+        "recovery-missing-S-1",
+        "recovery-missing-S-2"
+      ],
+      "actual_commands": [
+        "matrix-001/capture-nand-R-1/observe.json",
+        "matrix-001/capture-nand-R-2/observe.json",
+        "matrix-001/capture-nand-S-1/observe.json",
+        "matrix-001/capture-nand-S-2/observe.json",
+        "matrix-001/cold-then-cache-R-1/observe.json",
+        "matrix-001/cold-then-cache-R-2/observe.json",
+        "matrix-001/cold-then-cache-S-1/observe.json",
+        "matrix-001/cold-then-cache-S-2/observe.json",
+        "matrix-001/late-retire-R-1/observe.json",
+        "matrix-001/late-retire-R-2/observe.json",
+        "matrix-001/late-retire-S-1/observe.json",
+        "matrix-001/late-retire-S-2/observe.json",
+        "matrix-001/pending-R-1/observe.json",
+        "matrix-001/pending-R-2/observe.json",
+        "matrix-001/pending-S-1/observe.json",
+        "matrix-001/pending-S-2/observe.json",
+        "matrix-001/recovery-full-R-1/observe.json",
+        "matrix-001/recovery-full-R-2/observe.json",
+        "matrix-001/recovery-full-S-1/observe.json",
+        "matrix-001/recovery-full-S-2/observe.json",
+        "matrix-001/recovery-missing-R-1/observe.json",
+        "matrix-001/recovery-missing-R-2/observe.json",
+        "matrix-001/recovery-missing-S-1/observe.json",
+        "matrix-001/recovery-missing-S-2/observe.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2
+      ],
+      "counts_unit": "process receipts; expected exit 2 is a completed modeled failure",
+      "discovered": 24,
+      "executed": 24,
+      "passed": 24,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "physical_legs": 612,
+        "terminals": "both prerequisites before published; public consume decrements live slot/bytes; post-close zero"
+      }
+    },
+    {
+      "acceptance_id": "RAM29",
+      "owner_task": "T-R4-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "online-001"
+      ],
+      "actual_commands": [
+        "online-001/host-ram/live-command.json",
+        "online-001/host-ram/replay-command.json",
+        "online-001/host-ram/bad-replay-command.json",
+        "online-001/physical-ssd/live-command.json",
+        "online-001/physical-ssd/replay-command.json",
+        "online-001/physical-ssd/bad-replay-command.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "process receipts; expected exit 2 is a completed modeled failure",
+      "discovered": 6,
+      "executed": 6,
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "online_inputs": {
+          "host-ram": {
+            "events": 254,
+            "advances": [
+              2000000,
+              2500000,
+              3000000
+            ],
+            "retries": [
+              [
+                3,
+                2000000,
+                2000000
+              ],
+              [
+                3,
+                2000000,
+                2500000
+              ],
+              [
+                4,
+                2500000,
+                2500000
+              ]
+            ],
+            "accepted": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                2000000,
+                2000000,
+                0
+              ],
+              [
+                3,
+                2000000,
+                2500000,
+                64
+              ],
+              [
+                4,
+                2500000,
+                3000000,
+                256
+              ]
+            ],
+            "acks": [
+              2,
+              3,
+              4
+            ]
+          },
+          "physical-ssd": {
+            "events": 254,
+            "advances": [
+              2000000,
+              2500000,
+              3000000
+            ],
+            "retries": [
+              [
+                3,
+                2000000,
+                2000000
+              ],
+              [
+                3,
+                2000000,
+                2500000
+              ],
+              [
+                4,
+                2500000,
+                2500000
+              ]
+            ],
+            "accepted": [
+              [
+                1,
+                0,
+                0,
+                0
+              ],
+              [
+                2,
+                2000000,
+                2000000,
+                0
+              ],
+              [
+                3,
+                2000000,
+                2500000,
+                64
+              ],
+              [
+                4,
+                2500000,
+                3000000,
+                256
+              ]
+            ],
+            "acks": [
+              2,
+              3,
+              4
+            ]
+          }
+        },
+        "controls": [
+          "lost ACK",
+          "crossed arrival",
+          "omitted admitted feedback-derived request"
+        ]
+      }
+    },
+    {
+      "acceptance_id": "RAM30",
+      "owner_task": "T-R4-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "source_manifest": [
+        "observers-001/source.json",
+        "runs/build-001/source.json"
+      ],
+      "run_ids": [
+        "ctest-001",
+        "analysis-001",
+        "controls-001"
+      ],
+      "actual_commands": [
+        "runs/ctest-001/ctest.json",
+        "runs/check-matrix-001/command.json",
+        "runs/check-controls-001/command.json"
+      ],
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "counts_unit": "CTest registered cases; matrix counts deduplicated in independent review",
+      "discovered": 34,
+      "executed": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "raw_artifacts": [
+        "matrix-001",
+        "analysis-001/matrix.json",
+        "online-001",
+        "controls-001/controls.json",
+        "runs/ctest-001/results.xml"
+      ],
+      "independent_review": "independent/review-001.json",
+      "result": {
+        "status": "PASS",
+        "named_regressions": 34,
+        "reference": "prior full R3 and repaired R3 by test name",
+        "charging": "planned parent/sector -> attempts and replay -> actual medium legs, no unaccounted leg"
+      }
+    }
+  ],
+  "sample_count": 36,
+  "model_rows": 18390,
+  "hardware": "R/S true Host RAM and unbuffered physical SSD, M model-only. Online host release/feedback reproduced separately.",
+  "handoff": "T-R5-01: freeze and run the two real GPU backends, R0 A/B and dependent chain; device last use, cancellation, live service and self replay required."
+}
