@@ -1,0 +1,40 @@
+"""Replay each fresh process against its accepted stream and run the R5 raw verifier."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+from run import exclusive_json, fingerprint
+
+
+parser=argparse.ArgumentParser()
+for arg in ("raw","build","fixtures","profile","output"):
+    parser.add_argument("--"+arg,type=Path,required=True)
+args=parser.parse_args()
+out=args.output.resolve()
+out.mkdir(parents=False,exist_ok=False)
+raw=args.raw.resolve(strict=True)
+entries=[json.loads(line) for line in (raw/"commands.jsonl").read_text().splitlines()]
+if len(entries)!=18 or len({r["id"] for r in entries})!=18 or any(r["exit_code"]!=0 or r["timeout"] for r in entries):
+    raise ValueError("original run terminals missing")
+exe=args.build.resolve(strict=True)/"hbflab_dependent_replay.exe"
+source=Path(__file__).resolve().parent
+frozen=json.loads((raw/"freeze.json").read_bytes())
+if fingerprint(exe) not in frozen["binary"]:
+    raise ValueError("replay executable changed since matrix freeze")
+def invoke(label,argv):
+    cmd=[str(a) for a in argv]
+    start=time.monotonic_ns()
+    with (out/(label+".log")).open("xb") as log:
+        p=subprocess.run(cmd,cwd=source,timeout=120,stdout=log,stderr=subprocess.STDOUT)
+    with (out/"commands.jsonl").open("a",encoding="utf8") as log:
+        log.write(json.dumps(dict(label=label,argv=cmd,cwd=str(source),exit_code=p.returncode,
+                                  duration_ns=time.monotonic_ns()-start,log=fingerprint(out/(label+".log"))))+"\n")
+    p.check_returncode()
+for record in entries:
+    name=record["id"]
+    invoke(name,[exe,"--registered",raw/name,out/name])
+invoke("verify",[sys.executable,"-B",source/"verify.py","--raw",raw,"--replay",out,
+                 "--fixtures",args.fixtures.resolve(),"--profile",args.profile.resolve()])

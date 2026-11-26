@@ -11,6 +11,9 @@
 
 namespace hbf_eventlab::data { class WriteLifecycle; class ReadLifecycle; }
 namespace hbflab {
+struct ModelReadBinding {
+    std::uint64_t stream_id, admitted_ps, global_id, logical, bytes;
+};
 struct BackendOptions {
     hbf_eventlab::Geometry geometry{1, 1, 2, 16, 64, 1};
     hbf_eventlab::ExecutionConfiguration timing{};
@@ -20,6 +23,8 @@ struct BackendOptions {
     hbf_eventlab::WriteCommandMode write_mode = hbf_eventlab::WriteCommandMode::Burst4096;
     bool fail_program = false; // deterministic fault input for contract tests
     std::uint64_t fail_program_after = (std::numeric_limits<std::uint64_t>::max)();
+    std::function<void(const ModelReadBinding&)> on_read_registered;
+    std::function<void(std::uint64_t,std::uint64_t,bool)> on_model_read_finished;
 };
 struct ReadResult {
     Status status = Status::BackendError;

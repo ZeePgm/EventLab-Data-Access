@@ -93,6 +93,8 @@ struct TimingBackend::Impl {
       const auto found = globals.find(e.result.id);
       require(found != globals.end(), "unknown or duplicate Global completion");
       auto p = found->second;
+      if (!p->write && options.on_model_read_finished)
+        options.on_model_read_finished(e.result.id.value,e.at.value,e.result.state==LogicalResult::Success);
       globals.erase(found);
       --p->pending;
       ++stats.completed_globals;
@@ -316,6 +318,8 @@ struct TimingBackend::Impl {
             break;
           }
           next_global = id.value;
+          if (!p->write && options.on_read_registered)
+            options.on_read_registered({item.first,p->arrival,id.value,r.address,r.bytes});
           p->waiting_for_data_credit = false;
           globals.emplace(id, p);
           if ((physical && p->write) || (read_port && !p->write)) {

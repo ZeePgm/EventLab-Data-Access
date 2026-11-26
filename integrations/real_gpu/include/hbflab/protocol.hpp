@@ -10,7 +10,7 @@ constexpr std::uint32_t data_abi_version = 3;
 constexpr std::uint32_t max_ranges = 16, max_threads = 256, max_spans = 32, max_read_bytes = 4096;
 enum class Status : std::uint32_t {
     Ok = 0, InvalidRange = 1, Unsupported = 2, BackendError = 3,
-    Timeout = 4, ProtocolError = 5
+    Timeout = 4, ProtocolError = 5, Cancelled = 6
 };
 struct Range {
     std::uint64_t gpu_base = 0, bytes = 0, logical_base = 0;

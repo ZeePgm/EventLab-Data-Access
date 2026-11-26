@@ -88,6 +88,12 @@ class AsyncDeviceClient {
         t.access.completion_seen_ns=gpu_now_ns();const auto c=m.completion;
         if(c.version!=data_abi_version || c.ticket!=key.ticket || (physical() && !same_payload(m.returned,key)))
             return fail(m,Status::ProtocolError,&t);
+        if(c.status==Status::Cancelled && physical()) {
+            // Confirm visibility of the terminal notice without reading any
+            // payload; other producers and the kernel remain usable.
+            const auto ack=acknowledge(key,nullptr);
+            return ack==Status::Ok ? Status::Cancelled : ack;
+        }
         if(c.status!=Status::Ok)return fail(m,c.status,&t);
         t.access.modeled_ps=c.modeled_ps;t.access.delay_ns=c.delay_ns;
         while(gpu_now_ns()-t.access.arrival_ns<c.delay_ns) {
@@ -126,6 +132,24 @@ class AsyncDeviceClient {
     }
 public:
     __device__ explicit AsyncDeviceClient(AsyncDeviceView v):view_(v){}
+    // Split data-capable submission from claim when a producer has work to do
+    // between offering the request and claiming its mapped result.
+    __device__ Status offer_mapped_read(const void* source,unsigned bytes,AsyncPayloadKey& key,AsyncAccessTrace& trace) {
+        if(!physical())return Status::Unsupported;
+        return submit(source,bytes,1,AsyncOperation::Read,nullptr,key,trace);
+    }
+    __device__ Status claim_mapped_read(const AsyncPayloadKey& key,AsyncReadLease& lease,AsyncAccessTrace& trace) {
+        if(!physical() || !compatible())return Status::Unsupported;
+        if(key.session!=view_.session || key.launch!=view_.launch || key.producer!=view_.producer_base+local() ||
+           key.ticket!=trace.ticket || !key.generation || !key.bytes || key.slot>=mailbox().pool_count)
+            return fail(mailbox(),Status::ProtocolError,&trace);
+        auto status=ready(key,trace);
+        if(status==Status::Ok) {
+            if(!valid_result(key))return fail(mailbox(),Status::ProtocolError,&trace);
+            lease={key,mailbox().pool+static_cast<std::size_t>(key.slot)*max_read_bytes,&trace};
+        }
+        return status;
+    }
     __device__ Status begin_read(const void* source,unsigned bytes,AsyncReadLease& lease,AsyncAccessTrace* trace=nullptr) {
         return begin(source,bytes,1,lease,trace);
     }

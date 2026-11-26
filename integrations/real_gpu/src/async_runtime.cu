@@ -28,10 +28,10 @@ struct AsyncRuntime::Impl {
     TimingBackend backend;
     unsigned char* host_pool=nullptr;unsigned char* device_pool=nullptr;
     struct Delivery {
-        AsyncPayloadKey key{},last_ack{};
+        AsyncPayloadKey key{},last_ack{},last_cancel{},last_published{};
         std::uint64_t notification=0,admitted_ps=0,ready_ns=0;
         std::uint64_t admitted_wall_ns=0;
-        bool claimed=false,published=false,write=false;
+        bool claimed=false,published=false,write=false,admitted=false,cancelled=false,cancel_notified=false;
         std::optional<ReadResult> result;
     };
     std::vector<Delivery> deliveries;
@@ -140,8 +140,12 @@ struct AsyncRuntime::Impl {
     void reclaim(std::uint32_t i,bool fence) {
         auto& d=deliveries[i];free_slots.push_back(d.key.slot);
         if(fence){release(host[i].fenced_sequence,d.key.ticket);++stats.fence_reclaims;}
-        else {d.last_ack=d.key;++stats.result_acks;}
-        d.claimed=d.published=false;d.result.reset();--stats.active_results;
+        else {
+            d.last_ack=d.key;
+            if(d.cancel_notified) ++stats.cancelled_acks; else ++stats.result_acks;
+        }
+        d.claimed=d.published=d.admitted=d.cancelled=d.cancel_notified=false;
+        d.result.reset();--stats.active_results;
     }
     Status poll_ack(std::uint32_t i) {
         if(!reads)return Status::Ok;
@@ -151,13 +155,13 @@ struct AsyncRuntime::Impl {
         if(d.notification==UINT64_MAX || serial!=d.notification+1)return Status::ProtocolError;
         const auto ack=m.consumed;d.notification=serial;
         if(d.last_ack.ticket && same_payload(ack,d.last_ack)){++stats.duplicate_acks;return Status::Ok;}
-        if(!d.claimed || !d.published || !same_payload(ack,d.key))return Status::ProtocolError;
+        if(!d.claimed || (!d.published && !d.cancel_notified) || !same_payload(ack,d.key))return Status::ProtocolError;
         reclaim(i,false);return Status::Ok;
     }
     Status finish_producer(std::uint32_t i) {
         const auto ack=poll_ack(i);if(ack!=Status::Ok)return ack;
         if(reads && deliveries[i].claimed) {
-            if(!deliveries[i].published)return Status::ProtocolError;
+            if(!deliveries[i].published && !deliveries[i].cancel_notified)return Status::ProtocolError;
             reclaim(i,true);
         }
         return Status::Ok;
@@ -201,6 +205,15 @@ struct AsyncRuntime::Impl {
         auto& d=deliveries[i];const auto state=order->slot(i);
         const auto& r=*d.result;if(r.status!=Status::Ok)return r.status;
         auto c=data_record<Completion>();c.ticket=state.ticket;c.status=Status::Ok;c.modeled_ps=r.end_ps-r.begin_ps;
+        if(d.cancelled) {
+            // The model and physical action have both drained. The consumer
+            // sees a terminal notice only; no bytes enter the mapped slot.
+            auto& m=host[i];c.status=Status::Cancelled;
+            d.cancel_notified=true;m.returned=d.key;m.completion=c;
+            order->complete(i,state.ticket);release(m.done_sequence,state.ticket);
+            d.result.reset();++stats.cancelled_reads;--inflight;--launch_inflight[owners[i]];
+            return Status::Ok;
+        }
         c.delay_ns=scale_ticks(c.modeled_ps,options.time_scale,1000,true);
         if(c.delay_ns>=options.timeout_ns)return Status::Timeout;
         auto& m=host[i];
@@ -209,7 +222,7 @@ struct AsyncRuntime::Impl {
                 if(r.bytes.size()!=d.key.bytes)return Status::ProtocolError;
                 std::memcpy(host_pool+static_cast<std::size_t>(d.key.slot)*max_read_bytes,r.bytes.data(),r.bytes.size());
             } else ++stats.committed_writes;
-            m.returned=d.key;d.published=true;
+            m.returned=d.key;d.published=true;d.last_published=d.key;
         }
         const auto published=wall_ns();
         const auto target=hbf_eventlab::checked_add(hbf_eventlab::checked_add(wall_epoch,state.arrival_ns-stats.gpu_epoch_ns),c.delay_ns);
@@ -320,13 +333,15 @@ struct AsyncRuntime::Impl {
                 if(result!=hbf_eventlab::InputDisposition::Registered)return Status::BackendError;
                 release(host[i].captured_sequence,ready.ticket);++stats.captured_writes;
             } else backend.submit_read(std::uint64_t{i}+1,work);
-            d.admitted_ps=admission;last_submission=admission;admission_queue.pop_front();
+            d.admitted=true;d.admitted_ps=admission;last_submission=admission;admission_queue.pop_front();
             if(reads) {
                 if(options.audit_limit)d.admitted_wall_ns=wall_ns();
                 publication_order.push_back(i);
             }
             ++stats.submitted;++inflight;stats.peak_inflight=std::max(stats.peak_inflight,inflight);
             dispatches[ready.producer]=++dispatch_serial;++launch_inflight[owners[ready.producer]];
+            if(reads && !d.write && options.on_read_admitted)
+                options.on_read_admitted(d.key,dispatch_serial,ready.arrival_ps,work);
         }
         if(admission_queue.empty())waiting_for_credit=false;
         std::size_t active_launches=0;
@@ -603,6 +618,27 @@ std::uint64_t AsyncRuntime::launch_live_impl(AsyncLaunchShape shape,const void* 
         l.launched=true;ck(cudaEventRecord(l.event,stream));++s.stats.launches_submitted;
     }catch(...){s.fail(Status::BackendError);if(l.launched)cudaStreamSynchronize(stream);throw;}
     return l.view.launch;
+}
+std::optional<AsyncPayloadKey> AsyncRuntime::live_read_key(std::uint64_t launch,std::uint32_t producer,
+                                                          std::uint64_t ticket) const {
+    auto& s=*impl_;s.current();
+    if(!s.live || !s.reads || producer>=s.deliveries.size())return {};
+    const auto& d=s.deliveries[producer];
+    if(!d.claimed || !d.admitted || d.write || d.key.launch!=launch || d.key.ticket!=ticket)return {};
+    return d.key;
+}
+AsyncRuntime::CancelRead AsyncRuntime::cancel_live_read(const AsyncPayloadKey& key) {
+    auto& s=*impl_;s.current();
+    if(!key.ticket || !s.live || !s.reads || key.producer>=s.deliveries.size())return CancelRead::Unknown;
+    auto& d=s.deliveries[key.producer];
+    if(same_payload(d.last_cancel,key))return CancelRead::AlreadyCancelled;
+    if(same_payload(d.last_published,key))return CancelRead::TooLate;
+    if(!d.admitted || !d.claimed || d.write || !same_payload(d.key,key))return CancelRead::Unknown;
+    // Owner operations serialize with publish(), which releases done_sequence
+    // before another public owner call can observe this delivery.
+    if(d.published)return CancelRead::TooLate;
+    d.cancelled=true;d.last_cancel=key;
+    return CancelRead::Accepted;
 }
 Status AsyncRuntime::poll_live() {
     auto& s=*impl_;s.current();

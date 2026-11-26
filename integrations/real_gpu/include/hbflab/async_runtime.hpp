@@ -3,6 +3,7 @@
 #include "hbflab/async_protocol.hpp"
 #include <cuda_runtime_api.h>
 #include <memory>
+#include <optional>
 namespace hbflab {
 struct AsyncLaunchShape {std::uint32_t blocks=1,threads=1;};
 struct AsyncRuntimeOptions {
@@ -14,6 +15,9 @@ struct AsyncRuntimeOptions {
     std::uint32_t result_slots=0; // Zero selects one physical page per producer.
     // Minimum host wall time from a successful physical read becoming ready to GPU publication.
     std::uint64_t read_delivery_delay_ns=0;
+    // Called on the owner after a real input enters the single model. Kept
+    // separate from successful publication so failed/cancelled offers can replay.
+    std::function<void(const AsyncPayloadKey&,std::uint64_t,std::uint64_t,const TimedRead&)> on_read_admitted;
 };
 struct AsyncServiceTrace {
     std::uint64_t launch=0,ticket=0,arrival_ns=0,arrival_ps=0,end_ps=0;
@@ -39,6 +43,7 @@ struct AsyncRuntimeStats {
     std::uint64_t result_leases=0,result_acks=0,fence_reclaims=0,duplicate_acks=0;
     std::size_t active_results=0,peak_results=0;
     std::uint64_t captured_writes=0,committed_writes=0;
+    std::uint64_t cancelled_reads=0,cancelled_acks=0;
 };
 struct AsyncMediaTrace {
     std::uint64_t ticket=0,dispatch=0,arrival_ns=0,arrival_ps=0,end_ps=0,floor_ns=0,logical=0;
@@ -81,6 +86,12 @@ public:
                               cudaStream_t stream,std::size_t shared_bytes=0);
     std::uint64_t launch_driver_live(AsyncLaunchShape,std::uintptr_t function,const std::vector<void*>& args,cudaStream_t);
     Status poll_live();
+    // Owner-thread operations. The key identifies one admitted read and bounds
+    // cancellation to its original session, launch, ticket and slot generation.
+    enum class CancelRead { Accepted, AlreadyCancelled, TooLate, Unknown };
+    std::optional<AsyncPayloadKey> live_read_key(std::uint64_t launch, std::uint32_t producer,
+                                                 std::uint64_t ticket) const;
+    CancelRead cancel_live_read(const AsyncPayloadKey&);
     bool live_idle() const;
     void finish_live();
     AsyncRuntimeStats statistics() const;

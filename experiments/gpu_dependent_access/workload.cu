@@ -1,5 +1,7 @@
 #include "hbflab/async_device.cuh"
 #include "gpu_ssd_live_fixture.hpp"
+#include "gpu_byte_store.hpp"
+#include "gpu_run_trace.hpp"
 
 #include <cstdint>
 #include <fstream>
@@ -131,7 +133,8 @@ void write_accesses(const fs::path& path, unsigned chains, unsigned steps, std::
     out.close();
 }
 
-void run(const fs::path& input, const fs::path& directory, unsigned chains, unsigned steps, unsigned delay_us) {
+void run(const fs::path& input, const fs::path& directory, unsigned chains, unsigned steps, unsigned delay_us,
+         const std::string& backend, bool observe) {
     require((chains == 1 || chains == 4 || chains == max_chains) && steps, "expected 1, 4 or 16 chains and positive steps");
     const auto bytes = input_bytes(input);
     fs::create_directories(directory);
@@ -141,8 +144,8 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
     // Eight initialization pages may be reserved together. One additional
     // native lane and working page can serve reads after registration.
     disk.jobs = disk.buffers = disk.working_pages = page_count + 1;
-    data::SsdStore store(file,disk);
-    ssd_test::record(store.info(),file);
+    auto storage = gpu_store_test::open(backend,file,disk);
+    auto& store = *storage;
     data::WriteLifecycle writes(store);
     data::ReadLifecycle reads(store,writes);
     DeviceBytes decoy(bytes.size());
@@ -154,6 +157,8 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
     auto config = options(false,max_chains);
     config.audit_limit = max_chains * record_count;
     config.read_delivery_delay_ns = std::uint64_t(delay_us) * 1000;
+    gpu_store_test::RunTrace correlations;
+    if (observe) correlations.attach(config);
     AsyncRuntime runtime(config,reads);
     cuda_check(cudaMemset(decoy.pointer,0xff,bytes.size()));
     cuda_check(cudaDeviceSynchronize());
@@ -221,6 +226,7 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
     for (const auto& field : fields) metrics << '\t' << field.second;
     metrics << '\n';
     metrics.close();
+    if (config.on_read_admitted) correlations.write(directory);
     std::cout << "chains=" << chains << " steps=" << steps << " delay_us=" << delay_us
               << " delivered=" << stats.completed << " explicit_acks=" << stats.result_acks
               << " kernel_wall_ns=" << end_ns-start_ns << '\n';
@@ -228,8 +234,10 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
 }
 
 int main(int argc,char** argv) try {
-    if (argc != 6) throw std::invalid_argument("usage: gpu_dependent_access RECORDS.bin OUT_DIR CHAINS STEPS DELAY_US");
-    run(argv[1],argv[2],argument(argv[3],max_chains),argument(argv[4],record_count),argument(argv[5],100000));
+    if (argc != 6 && argc != 7)
+        throw std::invalid_argument("usage: gpu_dependent_access RECORDS.bin OUT_DIR CHAINS STEPS DELAY_US [host-ram|physical-ssd]");
+    run(argv[1],argv[2],argument(argv[3],max_chains),argument(argv[4],record_count),argument(argv[5],100000),
+        argc == 7 ? argv[6] : "physical-ssd", argc == 7);
     return 0;
 } catch (const std::exception& error) {
     std::cerr << error.what() << '\n';

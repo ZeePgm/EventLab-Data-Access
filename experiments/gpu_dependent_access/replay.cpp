@@ -95,6 +95,45 @@ std::vector<hbflab::ReadResult> replay_stream(hbflab::TimingBackend& backend,
     return results;
 }
 
+int replay_registered(const fs::path& sample,const fs::path& output) {
+    const bool chain=fs::exists(sample/"metrics.tsv");
+    const auto meta=read_table(sample/(chain?"metrics.tsv":"identity.tsv")).at(0);
+    const auto requests=read_table(sample/"admitted.tsv");
+    hbflab::BackendOptions options;
+    options.geometry={1,1,2,4,4,1};
+    std::vector<hbflab::ModelReadBinding> bindings;
+    struct Terminal {std::uint64_t id,tick;bool ok;};
+    std::vector<Terminal> terminal;
+    options.on_read_registered=[&](const auto& r){bindings.push_back(r);};
+    options.on_model_read_finished=[&](auto id,auto tick,bool ok){terminal.push_back({id,tick,ok});};
+    hbflab::TimingBackend model(options);
+    const auto bytes=chain?32768:number(meta,"registration_bytes");
+    const auto base=model.reserve(bytes);
+    if(base || model.now_ps()!=number(meta,"model_epoch_ps"))throw std::runtime_error("initial model mismatch");
+    std::vector<hbflab::TimedRead> inputs;
+    for(const auto& r:requests) {
+        const auto at=number(r,"logical"),size=number(r,"bytes");
+        if(at>=bytes || !size || size>bytes-at || number(r,"dispatch")!=inputs.size()+1)
+            throw std::runtime_error("invalid recorded admitted request");
+        inputs.push_back({number(r,"admitted_ps"),{{at,static_cast<std::uint32_t>(size)}}});
+    }
+    const auto results=replay_stream(model,requests,inputs,number(meta,"producer_slots"));model.finish();
+    if(fs::exists(output) || !fs::create_directory(output))throw std::runtime_error("fresh replay directory required");
+    std::ofstream parents(output/"parents.tsv"),globals(output/"model-bindings.tsv"),done(output/"model-finished.tsv");
+    parents.exceptions(std::ios::failbit|std::ios::badbit);globals.exceptions(std::ios::failbit|std::ios::badbit);
+    done.exceptions(std::ios::failbit|std::ios::badbit);
+    parents<<"dispatch\tproducer\tticket\tbegin_ps\tend_ps\tsectors\tstatus\n";
+    for(std::size_t i=0;i<results.size();++i) {
+        const auto& r=results[i];const auto& q=requests[i];
+        parents<<q.at("dispatch")<<'\t'<<q.at("producer")<<'\t'<<q.at("ticket")<<'\t'<<r.begin_ps<<'\t'<<r.end_ps<<'\t'<<r.sectors<<'\t'<<unsigned(r.status)<<'\n';
+    }
+    globals<<"stream_id\tadmitted_ps\tglobal_id\tlogical\tbytes\n";
+    for(const auto& r:bindings) globals<<r.stream_id<<'\t'<<r.admitted_ps<<'\t'<<r.global_id<<'\t'<<r.logical<<'\t'<<r.bytes<<'\n';
+    done<<"global_id\tend_ps\tsuccess\n";
+    for(const auto& t:terminal)done<<t.id<<'\t'<<t.tick<<'\t'<<t.ok<<'\n';
+    return 0;
+}
+
 int replay(const fs::path& sample,const fs::path& output) {
     const auto metrics = read_table(sample / "metrics.tsv");
     auto accesses = read_table(sample / "accesses.tsv");
@@ -165,6 +204,7 @@ int replay(const fs::path& sample,const fs::path& output) {
 }
 
 int main(int argc,char** argv) try {
+    if(argc==4 && std::string(argv[1])=="--registered")return replay_registered(argv[2],argv[3]);
     if (argc != 3) throw std::invalid_argument("usage: hbflab_dependent_replay SAMPLE_DIR OUTPUT.tsv");
     return replay(argv[1],argv[2]);
 } catch (const std::exception& error) {
