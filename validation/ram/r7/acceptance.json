@@ -1,0 +1,154 @@
+{
+  "stage": "R7",
+  "gate": "GR7",
+  "stage_status": "READY_FOR_REVIEW",
+  "source": "c7bcceab54c454053ce7fc883f70bf370e38e2fd",
+  "manifest": "E:\\SSD_Access\\experiments\\ram-plan\\manifests\\r7.json",
+  "manifest_sha256": "499a696a5bd457d7d126cd3288538cb53496651525070a1425d7c146d4ffa3fc",
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-plan\\r7",
+  "items": [
+    {
+      "acceptance_id": "RAM43",
+      "owner_task": "T-R7-01",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "runs/bind-graph-001/command.json",
+        "runs/bind-clients-001/command.json",
+        "runs/build-001/build.json",
+        "runs/build-gpu-suite-001/build.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "hardware-input.json",
+        "inheritance.json",
+        "recovery-001/identity.json",
+        "fixtures/manifest.json",
+        "runs/build-gpu-suite-001/products.json",
+        "r7-ninja-actual-headers.log"
+      ],
+      "independent_review": "independent/hardware-002.json",
+      "result": "逐文件绑定干净构建与最终修订。源码差异只涉及测量回执和验收工具。"
+    },
+    {
+      "acceptance_id": "RAM44",
+      "owner_task": "T-R7-02",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "runs/build-001/build.json",
+        "runs/build-gpu-suite-001/build.json",
+        "runs/ctest-001/ctest.json",
+        "ssd/matrix-001/commands.jsonl",
+        "replay-001/commands.jsonl",
+        "ssd/partial-001/commands.jsonl",
+        "partial-replay-001/commands.jsonl",
+        "cancel-medium/runs/final-001",
+        "runs/replay-timing-001/command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "runs/ctest-001/results.xml",
+        "cancel-medium/runs/final-001/outcomes.json",
+        "ssd/matrix-001",
+        "ssd/partial-001",
+        "replay-timing-001"
+      ],
+      "independent_review": "independent/hardware-002.json",
+      "result": "干净构建后的真实硬件回归、独立模型重放及四个计时无效项的高精度复验。"
+    },
+    {
+      "acceptance_id": "RAM45",
+      "owner_task": "T-R7-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "science-pre-B/science-r4.command.json",
+        "science-pre-B/science-r5.command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "science-pre-B",
+        "replay-001",
+        "partial-replay-001"
+      ],
+      "independent_review": "science-pre-B/result.json",
+      "result": "从真实载荷复算各阶段来源、语义、GPU 消费和反事实。"
+    },
+    {
+      "acceptance_id": "RAM46",
+      "owner_task": "T-R7-03",
+      "scope_status": "REQUIRED",
+      "execution_status": "PASS",
+      "actual_commands": [
+        "science-pre-B/science-r2.command.json",
+        "science-pre-B/science-r3.command.json",
+        "science-pre-B/science-r6.command.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "science-pre-B",
+        "cancel-medium/runs/final-001"
+      ],
+      "independent_review": "science-pre-B/result.json",
+      "result": "独立复算两级排空、时间域、逐动作成本和条件分支。"
+    },
+    {
+      "acceptance_id": "RAM47",
+      "owner_task": "T-R7-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "IN_PROGRESS",
+      "actual_commands": [
+        "command-index.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "command-index.json",
+        "inheritance.json"
+      ],
+      "independent_review": "science-pre-B/result.json",
+      "result": "报告 B 提交后由 publish 全量重读八阶段封存并核对报告变更。"
+    },
+    {
+      "acceptance_id": "RAM48",
+      "owner_task": "T-R7-04",
+      "scope_status": "REQUIRED",
+      "execution_status": "IN_PROGRESS",
+      "actual_commands": [
+        "command-index.json"
+      ],
+      "source_manifest": [
+        "runs/build-001/source.json"
+      ],
+      "raw_artifacts": [
+        "command-index.json",
+        "cancel-medium/runs/final-001",
+        "hardware-input.json"
+      ],
+      "independent_review": "independent/hardware-002.json",
+      "result": "报告 B 提交后独立验证，生成发布结论与本地独立构建包。"
+    }
+  ],
+  "previous_stages": [
+    "GR0 ACCEPTED",
+    "GR1 ACCEPTED",
+    "GR2 ACCEPTED",
+    "GR3 ACCEPTED",
+    "GR4 ACCEPTED",
+    "GR5 ACCEPTED",
+    "GR6 ACCEPTED"
+  ],
+  "conditional": "NONE",
+  "release_registry": "validation/ram/r7/replay.json",
+  "handoff": "在 A/B 提交之后生成 bundle、独立克隆构建及运行，随后以 publish 重读全部适用原始载荷。"
+}
