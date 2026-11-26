@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.20)
+project(hbf_r3_contract LANGUAGES CXX)
+add_executable(hbf_r3_contract witness.cpp)
+target_compile_features(hbf_r3_contract PRIVATE cxx_std_17)
+target_include_directories(hbf_r3_contract PRIVATE "${HEADER_SOURCE}/include")
+target_link_libraries(hbf_r3_contract PRIVATE "${LIB_DIR}/hbf_eventlab_data.lib" "${LIB_DIR}/hbf_eventlab.lib")
