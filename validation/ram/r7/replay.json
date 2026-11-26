@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "report_paths": [
+    "validation/ram/r7/acceptance.json",
+    "validation/ram/r7/release.md"
+  ],
+  "timeout_s": 600,
+  "science": {
+    "R4": {
+      "entry": "validation/ram/r4/review_gate.py",
+      "args": [
+        "--repo",
+        "{repo}",
+        "--matrix",
+        "{stage}/matrix-001",
+        "--online",
+        "{stage}/online-001",
+        "--controls",
+        "{stage}/controls-001",
+        "--observers",
+        "{stage}/observers-001",
+        "--out",
+        "{output}"
+      ],
+      "status_pointer": "/verdict",
+      "accepted": "PASS"
+    },
+    "R7": {
+      "entry": "validation/ram/r7/hardware_review.py",
+      "args": [
+        "{repo}",
+        "{stage}",
+        "{source}",
+        "{output}"
+      ],
+      "status_pointer": "/status",
+      "accepted": "ACCEPTED",
+      "source_pointer": "/source"
+    },
+    "R5": {
+      "entry": "validation/ram/r5/review_gate.py",
+      "args": [
+        "{stage}",
+        "{output}"
+      ],
+      "status_pointer": "/verdict",
+      "accepted": "PASS"
+    },
+    "R6": {
+      "entry": "validation/ram/r6/review_gate.py",
+      "args": [
+        "--stage",
+        "{stage}",
+        "--out",
+        "{output}"
+      ],
+      "status_pointer": "/status",
+      "accepted": "ACCEPTED",
+      "branch_pointer": "/branch"
+    }
+  }
+}
