@@ -59,7 +59,7 @@ def checked_receipt(receipt,log):
     need(receipt["exit_code"]==0 and Path(record["path"])==log and digest(log)==record["sha256"] and
          log.stat().st_size==record["bytes"],"command exit or log provenance "+str(log))
 
-def verify_gpu_group(science,repo,source,build_run,raw,replay,fixture,profile_path,volume_path,partial,*,require_replay_pids=True):
+def verify_gpu_group(science,repo,source,build_run,raw,replay,fixture,profile_path,volume_path,partial,*,require_replay_pids=True,repeated=None):
     frozen=load(raw/"freeze.json")
     bsrc=load(build_run/"source.json")
     tree=git(repo,"rev-parse",source+"^{tree}").decode().strip()
@@ -101,7 +101,12 @@ def verify_gpu_group(science,repo,source,build_run,raw,replay,fixture,profile_pa
     if require_replay_pids:
         previous=0
         for child in models:
-            need(child["pid"]>0 and not child["timeout"] and child["duration_ns"]>0 and
+            elapsed=child["duration_ns"]
+            if elapsed==0 and repeated is not None:
+                # A zero-resolution original is never scored. Its replacement is
+                # a new process on the same executable and same registered input.
+                elapsed=repeated[replay.name+"/"+child["label"]]["duration_ns"]
+            need(child["pid"]>0 and not child["timeout"] and elapsed>0 and
                  previous<=child["started_unix_ns"]<child["ended_unix_ns"],"unfinished or overlapping replay subprocess")
             previous=child["ended_unix_ns"]
     hardware={r["id"]:r for r in live}
@@ -154,9 +159,34 @@ def verify_gpu_group(science,repo,source,build_run,raw,replay,fixture,profile_pa
     return {"processes":len(live),"self_replays":len(pairs),"cases":cases,"negative":controls}
 
 
-def verify(repo,stage,source):
+def verify(repo,stage,release_source):
     config=load(stage/"hardware-input.json")
-    need(config["source"]==source and git(repo,"rev-parse",source+"^{commit}").decode().strip()==source,"source binding")
+    source=config["source"]
+    need(all(git(repo,"rev-parse",rev+"^{commit}").decode().strip()==rev for rev in (source,release_source)),"source binding")
+    changes=[]
+    repeated=None
+    if source!=release_source:
+        # The product, clients, input generation, thresholds and every earlier
+        # stage verifier must be identical. Only the receipt clock and its
+        # targeted collection and review are permitted to differ.
+        need(git(repo,"rev-parse",release_source+"^").decode().strip()==source,"unbound original candidate")
+        changes=git(repo,"diff","--name-only","--no-renames",source,release_source).decode().splitlines()
+        permitted={"experiments/ram_gpu/review.py","validation/ram/r7/hardware_review.py","validation/ram/r7/replay_timing.py"}
+        need(set(changes)==permitted,"unexpected implementation, inputs, guard or verifier change")
+        for path in changes:
+            need(hashlib.sha256(git(repo,"show",release_source+":"+path)).hexdigest()==digest(repo/path),"uncommitted repair "+path)
+        runner=":experiments/ram_gpu/review.py"
+        previous=git(repo,"show",source+runner)
+        clock_only=previous.replace(b"time.monotonic_ns()",b"time.perf_counter_ns()").replace(
+            b"duration_ns=time.perf_counter_ns()-start,log=",b'duration_ns=time.perf_counter_ns()-start,clock="perf_counter_ns",log=')
+        need(git(repo,"show",release_source+runner)==clock_only,"model command or exit guard changed")
+        from replay_timing import verify as validate_replay_timing
+        supplement=validate_replay_timing(stage,stage/"replay-timing-001")
+        need(supplement["observer_source"]==release_source,"timing supplement did not use release source")
+        repeated=supplement["cases"]
+        expected={folder+"/"+row["label"] for folder in (config["gpu_replay"],config["gpu_fault_replay"])
+                  for row in map(json.loads,(stage/folder/"commands.jsonl").read_bytes().splitlines()) if row["duration_ns"]==0}
+        need(set(repeated)==expected and len(expected)==4,"missing or extra targeted high-resolution rerun")
     profile=load(stage/"profile.json")
     device=load(repo/"validation/ram-r0/run-profile.json")
     cpu=load(stage/"runs/admit-001/processor.log")
@@ -216,7 +246,7 @@ def verify(repo,stage,source):
     groups={}
     for key,replay_key,partial in (("gpu_matrix","gpu_replay",False),("gpu_medium_fault","gpu_fault_replay",True)):
         groups[key]=verify_gpu_group(science,repo,source,built,stage/config[key],stage/config[replay_key],fixture,
-                                     stage/"device-profile.json",built/"volume.log",partial)
+                                     stage/"device-profile.json",built/"volume.log",partial,repeated=repeated)
     # Read the actual execution pair rather than relying on its aggregate.
     cancel=stage/"cancel-medium/runs/final-001"
     attempts=load(cancel/"outcomes.json")["attempts"]
@@ -238,7 +268,8 @@ def verify(repo,stage,source):
     client_graph=(stage/"runs/bind-clients-001/command.log").read_text(encoding="utf-8",errors="replace").lower()
     need(all(name in client_graph for name in ("client.cu","workload.cu","replay.cpp","hbflab_gpu_ram_client.exe",
              "hbflab_gpu_dependent_access.exe","hbflab_dependent_replay.exe")),"missing supplemental target compile/link commands")
-    return dict(status="ACCEPTED",source=source,commands=proof,actual_registered=len(discovered),
+    return dict(status="ACCEPTED",source=release_source,hardware_candidate=source,verified_reviewer_only_diff=changes,
+                receipt_timing_reruns=repeated or {},commands=proof,actual_registered=len(discovered),
                 named_pass=len(cases),suites=dict(Counter(r["suite"] for r in frozen))|{"host_ram":4},
                 controlled_inflight=list(qualifying),gpu_matrix=groups["gpu_matrix"]["processes"],gpu_inside_medium_faults=1,
                 model_replays=sum(group["self_replays"] for group in groups.values()),gpu_raw_reconstruction=groups,

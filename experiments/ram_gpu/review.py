@@ -28,7 +28,7 @@ if fingerprint(exe) not in frozen["binary"]:
     raise ValueError("replay executable changed since matrix freeze")
 def invoke(label,argv):
     cmd=[str(a) for a in argv]
-    start=time.monotonic_ns()
+    start=time.perf_counter_ns()
     started_unix_ns=time.time_ns()
     timed_out=False
     with (out/(label+".log")).open("xb") as log:
@@ -42,7 +42,7 @@ def invoke(label,argv):
     with (out/"commands.jsonl").open("a",encoding="utf8") as log:
         log.write(json.dumps(dict(label=label,argv=cmd,cwd=str(source),pid=process.pid,exit_code=exit_code,timeout=timed_out,
                                   started_unix_ns=started_unix_ns,ended_unix_ns=ended_unix_ns,
-                                  duration_ns=time.monotonic_ns()-start,log=fingerprint(out/(label+".log"))))+"\n")
+                                  duration_ns=time.perf_counter_ns()-start,clock="perf_counter_ns",log=fingerprint(out/(label+".log"))))+"\n")
     if timed_out:raise subprocess.TimeoutExpired(cmd,120)
     if exit_code:raise subprocess.CalledProcessError(exit_code,cmd)
 for record in entries:
