@@ -51,17 +51,24 @@ def run(stage, matrix, output):
         require(bound[key]==frozen[key],"changed "+key)
     require(not bound["harness_status"],"replay harness has local changes")
     outputs=json.loads((matrix/"result.json").read_bytes())
-    require(outputs["status"]=="complete" and outputs["commands"]==fingerprint(matrix/"commands.jsonl"),"matrix incomplete")
+    require(outputs["status"]=="complete" and outputs["commands"]==fingerprint(matrix/"commands.jsonl")
+            and outputs["cohort"]==fingerprint(matrix/"cohort.json"),"matrix incomplete")
+    cohort=json.loads((matrix/"cohort.json").read_bytes())["cases"]
     spec=json.loads((stage/"protocol.json").read_bytes())
     env,delta=environment(spec["normal"])
     output.mkdir(parents=True,exist_ok=False)
     save(output/"freeze.json",dict(candidate=bound["candidate"],harness_head=bound["harness_head"],
          executable=bound["products"][REPLAY],matrix_freeze=fingerprint(matrix/"freeze.json"),
-         matrix_result=fingerprint(matrix/"result.json"),environment=delta,protocol=bound["protocol"]))
+        matrix_result=fingerprint(matrix/"result.json"),cohort=outputs["cohort"],environment=delta,protocol=bound["protocol"]))
     results={}
     for case in spec["schedule"]:
         name=case["id"]
-        raw=matrix/name
+        evidence=cohort[name]
+        raw=Path(evidence["raw"]).resolve(strict=True)
+        require(raw.name==name and all(fingerprint(Path(evidence[k]["path"]))==evidence[k]
+                for k in ("commands","freeze","guard")),"changed original process evidence")
+        require(evidence["process"] in [json.loads(s) for s in Path(evidence["commands"]["path"]).read_bytes().splitlines()],
+                "source receipt absent")
         original=outputs["cases"][name]
         inputs={f:fingerprint(raw/f) for f in ("metrics.tsv","admitted.tsv","model-bindings.tsv","model-finished.tsv","backing.bin.read.tsv")}
         require(all(original["raw"][n]==d for n,d in inputs.items()),"changed original inputs")

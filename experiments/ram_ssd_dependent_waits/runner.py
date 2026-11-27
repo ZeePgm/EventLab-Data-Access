@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import struct
 import subprocess
+import time
 
 from guard import HERE, REPO, hardware_window, run_process, save, sha
 
@@ -107,7 +108,8 @@ def inspect_case(folder, case, normal):
                     ==[index,nxt,val,acc] and (int(transfer["logical"]),int(transfer["bytes"]))==(index*64,8),
                     f"{folder.name} chain {chain} step {step} value/address")
             index=nxt
-    life=rows(folder/"lifetime.tsv")
+    # MSVC's append-only stream can emit the identical column header at each snapshot.
+    life=[r for r in rows(folder/"lifetime.tsv") if not all(k==v for k,v in r.items())]
     require([r["phase"] for r in life]==["before-kernel","after-drain","after-unregister","after-close"]
             and all(int(life[-1][k])==0 for k in ("extents","jobs","buffers","working","outstanding")),
             "post-close ownership")
@@ -115,7 +117,46 @@ def inspect_case(folder, case, normal):
                 closing=life[-1],raw={p.name:fingerprint(p) for p in folder.iterdir() if p.is_file()})
 
 
-def run(stage,output,build_run):
+def source_entry(folder, receipt):
+    parent=folder.parent
+    return dict(raw=str(folder),process=receipt,commands=fingerprint(parent/"commands.jsonl"),
+                guard=fingerprint(parent/(folder.name+".guard.jsonl")),freeze=fingerprint(parent/"freeze.json"))
+
+
+def carry_first(stage, previous, output, case, freeze, normal):
+    previous=previous.resolve(strict=True)
+    require(previous.parent.samefile(stage/"ssd") and not (previous/"result.json").exists(),"wrong interrupted run")
+    old=json.loads((previous/"freeze.json").read_bytes())
+    for key in ("candidate","candidate_tree","products","fixture","protocol","environment","schedule"):
+        require(freeze[key]==old[key],"interrupted case differs in "+key)
+    name=case["id"]
+    folder=previous/name
+    rec,=[json.loads(s) for s in (previous/"commands.jsonl").read_bytes().splitlines()]
+    expected=[freeze["products"][CLIENT]["path"],normal["fixture"],str(folder),str(case["chains"]),
+              str(case["steps"]),"0",case["backend"],normal["profile"]]
+    require(rec["id"]==name and rec["argv"]==expected and rec["exit_code"]==0 and rec["pid"]>0 and
+            not rec["reason"] and not rec["timeout"] and rec["elapsed_ns"]==rec["end_qpc_ns"]-rec["start_qpc_ns"]>0
+            and sha(rec["log"])==rec["log_sha256"],"invalid inherited native process")
+    guards=[json.loads(s) for s in (previous/(name+".guard.jsonl")).read_bytes().splitlines()]
+    require([g["phase"] for g in guards]==["before","active","after"] and all(not g["leases"]["conflicts"]
+            and not g["process"]["relevant"] and not g["driver"]["conflicts"] for g in (guards[0],guards[2]))
+            and not any(s["conflicts"] for s in guards[1]["samples"]),"inherited guard conflict")
+    start,utc=time.perf_counter_ns(),time.time_ns()
+    data=inspect_case(folder,case,normal)|dict(pid=rec["pid"])
+    end=time.perf_counter_ns()
+    phase=stage/"runs"/previous.name
+    failure=json.loads((phase/"command.json").read_bytes())
+    require(failure["exit_code"]==1 and failure["reason"]=="" and
+            "ValueError: post-close ownership" in (phase/"command.log").read_text(),"unbound failed wrapper")
+    receipt=source_entry(folder,rec)
+    save(output/"resumed-first.json",dict(id=name,revalidated_by_pid=os.getpid(),
+         utc_begin_ns=utc,utc_end_ns=time.time_ns(),clock="time.perf_counter_ns/Windows QPC",
+         start_qpc_ns=start,end_qpc_ns=end,old_outer=fingerprint(phase/"command.json"),
+         old_log=fingerprint(phase/"command.log"),inherited=receipt,case=data))
+    return data,receipt
+
+
+def run(stage,output,build_run,previous=None):
     stage=stage.resolve(strict=True)
     output=output.resolve()
     freeze=identity(stage,build_run)
@@ -125,10 +166,15 @@ def run(stage,output,build_run):
     normal=spec["normal"]
     env,delta=environment(normal)
     output.mkdir(exist_ok=False)
-    save(output/"freeze.json",freeze|dict(schedule=spec["schedule"],environment=delta))
+    freeze=freeze|dict(schedule=spec["schedule"],environment=delta,previous=str(previous.resolve()) if previous else None)
+    save(output/"freeze.json",freeze)
     records={}
+    cohort={}
+    if previous:
+        first=spec["schedule"][0]
+        records[first["id"]],cohort[first["id"]]=carry_first(stage,previous,output,first,freeze,normal)
     with hardware_window(stage):
-        for case in spec["schedule"]:
+        for case in spec["schedule"][len(records):]:
             name=case["id"]
             folder=output/name
             argv=[freeze["products"][CLIENT]["path"],normal["fixture"],str(folder),str(case["chains"]),
@@ -136,7 +182,13 @@ def run(stage,output,build_run):
             rec=run_process(output,name,argv,normal["per_case_timeout_s"],env,stage)
             records[name]=inspect_case(folder,case,normal)|dict(pid=rec["pid"])
             print(f"{name} pid={rec['pid']} completed={records[name]['completed']}",flush=True)
-    save(output/"result.json",dict(status="complete",cases=records,commands=fingerprint(output/"commands.jsonl")))
+    for line in (output/"commands.jsonl").read_bytes().splitlines():
+        rec=json.loads(line)
+        cohort[rec["id"]]=source_entry(output/rec["id"],rec)
+    require(list(cohort)==[c["id"] for c in spec["schedule"]],"aggregate process coverage")
+    save(output/"cohort.json",dict(cases=cohort))
+    save(output/"result.json",dict(status="complete",cases=records,commands=fingerprint(output/"commands.jsonl"),
+                                    cohort=fingerprint(output/"cohort.json")))
 
 
 if __name__=="__main__":
@@ -144,5 +196,6 @@ if __name__=="__main__":
     p.add_argument("stage",type=Path)
     p.add_argument("output",type=Path)
     p.add_argument("--build-run",default="build-suite-001")
+    p.add_argument("--carry-first",type=Path,help="Revalidate the first native process from the interrupted collector.")
     args=p.parse_args()
-    run(args.stage,args.output,args.build_run)
+    run(args.stage,args.output,args.build_run,args.carry_first)
