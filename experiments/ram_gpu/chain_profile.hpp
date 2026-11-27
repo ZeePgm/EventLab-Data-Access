@@ -88,5 +88,19 @@ struct ChainProfile final : data::StoreProfileSink {
         return work.capacity()*sizeof(work[0])+scalars.capacity()*sizeof(scalars[0])+(leased.capacity()+reclaimed.capacity())*sizeof(reclaimed[0])+
                snapshots.capacity()*sizeof(snapshots[0]);
     }
+    static void lifetime(const fs::path& dir,const char* phase,data::ByteStore& store) {
+        std::ofstream out(dir/"lifetime.tsv",std::ios::app);
+        out.exceptions(std::ios::badbit|std::ios::failbit);
+        if (!out.tellp())out<<"phase\twall_ns\textents\tjobs\tbuffers\tworking\toutstanding\tworking_requests\tworking_allocations"
+            "\tram_registered_bytes\tram_backing_bytes\tram_valid_bytes\tram_staging_bytes\n";
+        const auto u=store.usage();const auto copies=store.staging_copies();
+        out<<phase<<'\t'<<wall_ns()<<'\t'<<u.extents<<'\t'<<u.jobs<<'\t'<<u.buffers<<'\t'<<u.working_pages<<'\t'
+           <<u.outstanding_jobs<<'\t'<<copies.working_page_requests<<'\t'<<copies.working_page_allocations;
+        if(auto* ram=dynamic_cast<data::RamStore*>(&store)){
+            const auto m=ram->memory();
+            out<<'\t'<<m.registered_bytes<<'\t'<<m.backing_bytes<<'\t'<<m.valid_bytes<<'\t'<<m.staging_bytes;
+        }else out<<"\t\t\t\t";
+        out<<'\n';
+    }
 };
 }

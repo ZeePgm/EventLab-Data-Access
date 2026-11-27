@@ -42,6 +42,7 @@ struct StagingCopies {
     std::uint64_t captured_bytes = 0, returned_bytes = 0;
     std::uint64_t captured_calls = 0, returned_calls = 0;
     std::uint64_t working_page_allocations = 0;
+    std::uint64_t working_page_requests = 0;
 };
 
 struct StoreJob {

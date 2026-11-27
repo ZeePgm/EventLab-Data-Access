@@ -244,6 +244,7 @@ struct ByteStore::Impl {
     std::shared_ptr<StoreWorkingPage> acquire_working() {
         std::lock_guard<std::mutex> lock(mutex);
         require_accepting();
+        ++staging.working_page_requests;
         for (auto& slot : working) {
             if (!slot.expired()) continue;
             auto page = std::make_shared<StoreWorkingPage>();
