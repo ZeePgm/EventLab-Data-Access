@@ -106,7 +106,20 @@ def memory_rows(raw,medium,formal):
     if medium=="ram":
         result["physical_memory"]=allocation(table(raw/"backing.bin.memory.tsv"),post)
     if (raw/"lifetime.tsv").exists():
-        lifetime=keyed(table(raw/"lifetime.tsv"),"phase")
+        # MSVC append mode can re-emit this exact header for each snapshot.
+        # Keep every other record subject to the count, phase and value checks.
+        with (raw/"lifetime.tsv").open(encoding="utf-8-sig",newline="") as f:
+            tsv=csv.reader(f,delimiter="\t")
+            header=next(tsv)
+            need(header=="phase wall_ns extents jobs buffers working outstanding working_requests working_allocations ram_registered_bytes ram_backing_bytes ram_valid_bytes ram_staging_bytes".split(),"lifetime schema")
+            records=[]
+            for rr in tsv:
+                if rr==header:
+                    continue
+                need(len(rr)==len(header) and rr[0]!="phase","malformed lifetime row or repeated header")
+                records.append({k:int(v) if v.isdecimal() else v for k,v in zip(header,rr)})
+        lifetime=keyed(records,"phase")
+        need(set(lifetime)=={"before-kernel","after-drain","after-unregister","after-close"},"lifetime measurement phases")
         covered=[lifetime[n] for n in ("before-kernel","after-drain","after-unregister","after-close")]
         ordered(*(x["wall_ns"] for x in covered))
         requests=covered[1]["working_requests"]-covered[0]["working_requests"]

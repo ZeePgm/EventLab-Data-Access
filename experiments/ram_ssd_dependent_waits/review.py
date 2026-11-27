@@ -43,7 +43,13 @@ def tsv(path):
     def number(v):
         return int(v) if v.lstrip("-").isdigit() else v
     with path.open(encoding="utf-8-sig", newline="") as stream:
-        return [{k:number(v) for k,v in row.items()} for row in csv.DictReader(stream, delimiter="\t")]
+        reader=csv.DictReader(stream,delimiter="\t")
+        result=[]
+        for row in reader:
+            if path.name=="lifetime.tsv" and all(k==v for k,v in row.items()):
+                continue
+            result.append({k:number(v) for k,v in row.items()})
+        return result
 
 
 def unique(rows, *fields):
@@ -239,6 +245,8 @@ def inspect_sample(observed, cohort, fixture):
             resident-=row["bytes"]
             require(resident>=0,"scratch release before acquire")
     require(resident==0 and leased>0,"scratch lifetime")
+    require([r["phase"] for r in observed["lifetime"]]==["before-kernel","after-drain","after-unregister","after-close"],
+            "unique lifetime data rows in order")
     resources = {r["phase"]:r for r in observed["lifetime"]}
     before, drain, unregister, closed = [resources[s] for s in ("before-kernel","after-drain","after-unregister","after-close")]
     between(before["wall_ns"],start,stop,drain["wall_ns"],unregister["wall_ns"],closed["wall_ns"])
@@ -282,6 +290,12 @@ def inspect_sample(observed, cohort, fixture):
             fixed=trace["fixed"]
             source=fixed["source"]
             require(source in ("nand","cache") and binding["logical"]==64*idx and binding["bytes"]==64,"source/model range")
+            physical_read=trace["source-read"]
+            for component in ("generation","epoch","operation","cache_slot","cache_generation","region","extent",
+                              "allocation_generation","file_offset","nand_program","channel","die","bank","block","page","page_offset"):
+                if fixed[component]!="":
+                    require(fixed[component]==physical_read[component],"source version or physical binding "+component)
+            require(fixed["page_offset"]==64*idx%4096,"returned fragment page offset")
             is_nand=source=="nand"
             require(("cache-write" in trace)==is_nand,"Cache fill ownership")
             sources[source]+=1
@@ -327,6 +341,10 @@ def inspect_sample(observed, cohort, fixture):
             requests[name,c,step]={
                 "global_id":gid,"logical_byte":idx*64,"gpu_index":idx,"gpu_next":next_idx,"gpu_value":val,"gpu_acc":acc,
                 "source":source,"source_job":trace["source-read"]["job"],"source_extent":trace["source-read"]["extent"],
+                "source_allocation_generation":physical_read["allocation_generation"],"source_generation":fixed["generation"],
+                "epoch":fixed["epoch"],"cache_slot":fixed["cache_slot"],"cache_generation":fixed["cache_generation"],
+                "nand_program":fixed["nand_program"],"physical_channel":fixed["channel"],"die":fixed["die"],"bank":fixed["bank"],
+                "physical_block":fixed["block"],"physical_page":fixed["page"],"page_offset":fixed["page_offset"],
                 "host_admit_to_ack_ns":acktime-a0,"admit_to_first_action_ns":first[2]-a0,"actual_service_sum_ns":native_sum,
                 "grant_to_admit_ns":a0-g["wall_ns"],"admit_to_selection_ns":selection-a0,
                 "selection_to_observed_eligibility_ns":elig-selection,"eligible_to_queue_ns":first[0]-elig,
@@ -476,6 +494,61 @@ def controls(cohort,fixture,raw,schedule,index):
     return rejected
 
 
+def preaction(folder, matrices):
+    means=load(folder/"means.json")
+    require(set(means)=={n for n,_ in matrices},"pre-action cohorts")
+    total=0
+    for name,raw in matrices:
+        work=group_by(tsv(raw/"worker.tsv"),"job")
+        lifecycle=group_by(tsv(raw/"backing.bin.read.tsv"),"parent")
+        admissions=unique(tsv(raw/"admitted.tsv"),"dispatch")
+        mapped=unique(tsv(raw/"model-bindings.tsv"),"stream_id","admitted_ps")
+        labels=unique(tsv(raw/"publication.tsv"),"dispatch")
+        elig=unique([r for r in tsv(raw/"copy-and-eligibility.tsv") if r["event"]=="source-eligible"],"identity")
+        check=unique(tsv(folder/(name+".tsv")),"dispatch")
+        require(set(check)==set(admissions),"pre-action cases")
+        spans={}
+        for gid,evs in lifecycle.items():
+            for row in evs:
+                ev=row["event"]
+                if ev in ("source-read","cache-write"):
+                    job=row["job"]
+                    events=unique(work[job],"event")
+                    verb="read" if ev=="source-read" else "write"
+                    spans[job]=(gid,events[verb+"-begin",]["wall_ns"],events[verb+"-end",]["wall_ns"],
+                                events["queued",]["wall_ns"],events["dispatched",]["wall_ns"])
+        refreshed=defaultdict(list)
+        for dispatch,row in admissions.items():
+            gid=mapped[row["producer"]+1,row["admitted_ps"]]["global_id"]
+            events=unique(lifecycle[gid],"event")
+            own=[(a,b) for g,a,b,_,_ in spans.values() if g==gid]
+            other=[(a,b) for g,a,b,_,_ in spans.values() if g!=gid]
+            _,first,_,queued,dispatched=spans[events["source-read",]["job"]]
+            admit=labels[dispatch]["admitted_wall_ns"]
+            fixed=events["fixed",]["wall_ns"]
+            eligible=elig[gid,]["wall_ns"]
+            model=events["model-finished",]["wall_ns"]
+            last=events["bytes-complete",]["wall_ns"]
+            paid=max(0,last-model)
+            prefix=max(0,first-model)
+            active=covered(own,max(model,first),last)
+            components=dict(before_first_ns=first-admit,admit_to_fixed_ns=fixed-admit,fixed_to_eligible_ns=eligible-fixed,
+                            eligible_to_queue_ns=queued-eligible,queue_to_dispatch_ns=dispatched-queued,dispatch_to_first_ns=first-dispatched,
+                            other_native_overlap_before_first_ns=covered(other,admit,first),
+                            other_native_overlap_after_permission_before_first_ns=covered(other,model,first),
+                            extra_payload_ns=paid,extra_permission_ns=max(0,model-last),after_permission_before_first_ns=prefix,
+                            own_native_after_permission_ns=active,remaining_payload_wait_ns=paid-prefix-active,
+                            own_native_union_ns=covered(own,first,last))
+            require(all(v>=0 for v in components.values()) and all(check[dispatch][k]==v for k,v in components.items()),
+                    "pre-action overlap/residual "+name+str(dispatch))
+            for k,v in components.items():
+                refreshed[k].append(v)
+            total+=1
+        require(set(means[name])==set(refreshed) and all(close_number(means[name][k],statistics.mean(v)) for k,v in refreshed.items()),
+                "pre-action aggregation "+name)
+    return {"parents":total,"means_sha256":sha(folder/"means.json"),"per_process_tables":{name:sha(folder/(name+".tsv")) for name,_ in matrices}}
+
+
 def git(*args):
     return subprocess.check_output(["git","-C",str(REPO),*args])
 
@@ -617,18 +690,54 @@ def backend_bind(raw, backend):
     return {"memory_events":len(mem),"memory_log_sha256":sha(raw/"backing.bin.memory.tsv")}
 
 
-def release(root,analysis):
+def check_freeze(folder,source,schedule):
+    freeze=load(folder/"freeze.json")
+    require(freeze["candidate"]==source["source"] and freeze["candidate_tree"]==source["tree"] and
+            not freeze["harness_status"] and freeze["schedule"]==schedule,"build and process freeze")
+    for name,h in freeze["native_sources"].items():
+        require(sha(REPO/name)==h,"actual build input changed "+name)
+    for name,x in freeze["harness"].items():
+        p=SOURCE.parent/name
+        original=git("show",freeze["harness_head"]+":"+p.relative_to(REPO).as_posix())
+        normalized=original.replace(b"\r\n",b"\n")
+        variants=(original,normalized,normalized.replace(b"\n",b"\r\n"))
+        require(any(hashlib.sha256(b).hexdigest()==x["sha256"] and len(b)==x["bytes"] for b in variants),
+                "executed harness not bound to its own historical Git revision")
+    return freeze
+
+
+def release(root,analysis,index_path):
     protocol=load(root/"protocol.json")
     source=provenance(root,protocol)
     inherited=historical(root)
     regress=regression(root,protocol["regression"])
     schedule=protocol["schedule"]
-    index=load(root/"sample-index.json")["samples"]
+    index=load(index_path)["samples"]
     check_schedule(index,schedule)
-    matrix=root/"ssd/matrix-001"
+    first=root/"ssd/matrix-001"
+    resumed=root/"ssd/matrix-002"
     replay=root/"replay-001"
-    gpu_receipts=lines(matrix/"commands.jsonl")
+    first_run=lines(first/"commands.jsonl")
+    remaining=lines(resumed/"commands.jsonl")
+    require(len(first_run)==1 and len(remaining)==11,"first process reuse or extra timed processes")
+    gpu_receipts=first_run+remaining
     cpu_receipts=lines(replay/"commands.jsonl")
+    freezes=[check_freeze(f,source,schedule) for f in (first,resumed)]
+    for field in ("candidate","candidate_tree","native_sources","products","environment","fixture","volume","build_receipts"):
+        require(freezes[0][field]==freezes[1][field],"resumed measurement binding "+field)
+    failed=load(root/"runs/matrix-001/command.json")
+    failing_log=root/"runs/matrix-001"/failed["log"]
+    require(failed["exit_code"]!=0 and failed["pid"]>0 and sha(failing_log)==failed["sha256"] and
+            "post-close ownership" in failing_log.read_text(encoding="utf-8",errors="replace"),"first runner failure retained")
+    corrected=load(resumed/"resumed-first.json")
+    resolved=load(root/"runs/matrix-002/command.json")
+    require(resolved["exit_code"]==0 and resolved["pid"]==corrected["revalidated_by_pid"] and
+            corrected["old_outer"]["sha256"]==sha(root/"runs/matrix-001/command.json") and
+            corrected["old_log"]["sha256"]==failed["sha256"] and corrected["inherited"]["process"]==first_run[0] and
+            corrected["case"]["pid"]==first_run[0]["pid"] and corrected["end_qpc_ns"]>corrected["start_qpc_ns"],
+            "raw first measurement / repaired process receipt")
+    routed=load(resumed/"cohort.json")["cases"]
+    require(set(routed)=={s["id"] for s in schedule},"continuation row coverage")
     require(len(gpu_receipts)==len(cpu_receipts)==12 and len({r["pid"] for r in gpu_receipts})==12,"twelve real launch processes")
     all_requests={}
     processes={}
@@ -637,6 +746,7 @@ def release(root,analysis):
     image=Path(protocol["normal"]["fixture"])
     for s,i,g,c in zip(schedule,index,gpu_receipts,cpu_receipts,strict=True):
         name=s["id"]
+        matrix=first if s["order"]==1 else resumed
         raw=matrix/name
         dest=replay/name
         require(Path(i["raw"])==raw and Path(i["replay"])==dest and Path(i["fixture"])==image,"wrong sample path")
@@ -646,6 +756,11 @@ def release(root,analysis):
                 "fresh process chronology")
         closed=g["end_qpc_ns"]
         occupancy=guard(root,matrix,g)
+        route=routed[name]
+        require(Path(route["raw"])==raw and route["process"]==g,"historical/fresh cohort receipt mismatch")
+        for field,p in (("commands",matrix/"commands.jsonl"),("guard",matrix/(name+".guard.jsonl")),("freeze",matrix/"freeze.json")):
+            require(Path(route[field]["path"])==p and route[field]["sha256"]==sha(p) and route[field]["bytes"]==p.stat().st_size,
+                    "detached per-case source, receipt, or guard")
         medium=backend_bind(raw,s["backend"])
         observed=read_observations(raw)
         if name==schedule[0]["id"]:
@@ -661,8 +776,14 @@ def release(root,analysis):
     require(len(all_requests)==816,"all 12 sampled request sets")
     negatives=controls(schedule[0],image.read_bytes(),first_observed,schedule,index)
     metrics=check_summary(analysis,processes,all_requests,schedule)
+    attribution=preaction(root/"preaction-001",[(i["id"],Path(i["raw"])) for i in index])
+    inherited_prefix=preaction(root/"r6-preaction-001",[(name,root.parent/"ram-plan/r6/ssd/chain-001"/name) for name in inherited["samples"]])
     return {"source_binding":source,"regression":regress,"historical_replay":inherited,"samples":samples,
-            "statistics_recomputed":metrics,"negative_controls":negatives}
+            "recovered_first_process":{"outer_failure_pid":failed["pid"],"exit_code":failed["exit_code"],
+                                       "log_sha256":failed["sha256"],"original_gpu_pid":first_run[0]["pid"],
+                                       "revalidation_pid":corrected["revalidated_by_pid"],"revalidation_sha256":sha(resumed/"resumed-first.json"),
+                                       "harness_heads":[f["harness_head"] for f in freezes],"cohort_index_sha256":sha(index_path)},
+            "statistics_recomputed":metrics,"preaction":attribution,"inherited_preaction":inherited_prefix,"negative_controls":negatives}
 
 
 def emit(path, doc):
@@ -678,10 +799,12 @@ if __name__ == "__main__":
     parser.add_argument("root",type=Path)
     parser.add_argument("output",type=Path)
     parser.add_argument("--analysis",type=Path)
+    parser.add_argument("--index",type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
     if args.mode=="release" and args.analysis is None:
         parser.error("--analysis is required for release")
-    result = historical(root) if args.mode == "historical" else release(root, args.analysis.resolve())
+    result = historical(root) if args.mode == "historical" else release(root, args.analysis.resolve(),
+            args.index.resolve() if args.index else root/"sample-index-002.json")
     emit(args.output,{"status":"ACCEPTED","mode":args.mode,"reviewer_sha256":sha(SOURCE),
                       "command":[sys.executable,*sys.argv],**result})

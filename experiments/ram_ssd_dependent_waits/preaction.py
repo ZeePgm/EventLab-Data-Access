@@ -82,7 +82,14 @@ def main():
     args=parser.parse_args()
     args.output.mkdir(parents=True,exist_ok=False)
     summary={}
-    for folder in sorted(p for p in args.matrix.iterdir() if (p/"metrics.tsv").exists()):
+    if args.matrix.is_file():
+        samples=json.loads(args.matrix.read_bytes())["samples"]
+        folders=[Path(s["raw"]).resolve(strict=True) for s in samples]
+        if any(f.name!=s["id"] for f,s in zip(folders,samples)) or len(set(folders))!=len(samples):
+            raise ValueError("input index contains duplicate or inconsistent identities")
+    else:
+        folders=sorted(p for p in args.matrix.iterdir() if (p/"metrics.tsv").exists())
+    for folder in folders:
         data=analyze(folder)
         with (args.output/(folder.name+".tsv")).open("x",newline="",encoding="utf-8") as stream:
             writer=csv.DictWriter(stream,fieldnames=data[0],delimiter="\t");writer.writeheader();writer.writerows(data)

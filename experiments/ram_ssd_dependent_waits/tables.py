@@ -22,7 +22,24 @@ def tables(stage):
         return "\n".join(["| "+" | ".join(headers)+" |","|"+"|".join(["---"]*len(headers))+"|"]+
                          ["| "+" | ".join(map(str,row))+" |" for row in rows])
     def means(g,field):return mean(x["distributions"][field]["mean"] for x in g)/1000
-    group_rows=[]; pre_rows=[]; latency=[]; overlap=[]; memory=[]; distribution=[]
+    requests=tsv("analysis-001/requests.tsv")
+    actions=tsv("analysis-001/actions.tsv")
+    def peak(records,start,end):
+        from collections import Counter
+        changes=Counter()
+        for r in records:
+            a,z=int(r[start]),int(r[end])
+            if z<a: raise ValueError("reversed interval")
+            changes[a]+=1
+            changes[z]-=1
+        current=0
+        maximum=0
+        for t in sorted(changes):
+            current+=changes[t]
+            maximum=max(maximum,current)
+        if current!=0: raise ValueError("open interval")
+        return maximum
+    group_rows=[]; pre_rows=[]; latency=[]; overlap=[]; memory=[]; distribution=[]; concurrency=[]
     for n in (1,16):
         for medium,title in (("host-ram","RAM"),("physical-ssd","SSD")):
             g=group(n,medium)
@@ -45,6 +62,16 @@ def tables(stage):
             def seq(k):return " / ".join(str(x[k]) for x in g)
             memory.append([title,n,seq("physical_action_count"),seq("physical_action_bytes"),seq("working_request_attempts"),
                            seq("underlying_working_allocations"),seq("scratch_peak_bytes"),seq("request_peak")])
+            peaks=[]
+            traffic=[]
+            for s in g:
+                name=s["identity"]["id"]
+                rr=[r for r in requests if r["id"]==name]
+                jj=[j for j in actions if j["id"]==name]
+                peaks.append((peak(rr,"gpu_wanted_ns","gpu_consumed_ns"),peak(rr,"grant_host_ns","ack_host_ns"),
+                              peak(jj,"queued_host_ns","consumed_host_ns"),peak(jj,"medium_begin_host_ns","medium_end_host_ns")))
+                traffic.append(f"{s['sources'].get('nand',0)}+{s['sources'].get('cache',0)}")
+            concurrency.append([title,n]+[" / ".join(str(v[k]) for v in peaks) for k in range(4)]+[" / ".join(traffic)])
     processes=[]
     for spec in order:
         s=cases[spec["id"]]
@@ -57,7 +84,8 @@ def tables(stage):
         pre=table(["后端","链","受理→首动作","受理→来源绑定","绑定→owner 观察到资格","资格→入队","队列→派发","派发→介质开始"],pre_rows),
         tail=table(["后端","链","本请求实际动作之和","动作之间","末动作→字节齐","载荷额外等待","许可额外等待","汇合→发布观测","发布观测→ACK","GPU 看见完成→消费"],latency),
         overlap=table(["后端","链","首动作前与其他 parent 原生服务相交","许可后至首动作","许可后自身原生服务","其余载荷等待","整次 launch→首个实际动作 µs，中位（范围）"],overlap),
-        resources=table(["后端","链","原生动作数","原生读写字节","工作页申请次数","真实工作页分配次数","活跃读工作页峰值 B","请求在途峰值"],memory),
+        resources=table(["后端","链","原生动作数","原生读写字节","工作页申请次数","真实工作页分配次数","活跃读工作页峰值 B","Host 受理至发布在途峰值"],memory),
+        concurrency=table(["后端","链","GPU 请求在途峰值","Host 槽租约峰值","排队至回收的介质作业峰值","原生动作执行峰值","模型来源 NAND+Cache 次数"],concurrency),
         distribution=table(["后端","链","时段","请求数","正值数","p50 µs","p95 µs","最大 µs"],distribution),
         processes=table(["顺序","进程 ID","请求","GPU ms","Host ms","GPU 请求/s","GPU 每请求 µs","首动作前 µs","载荷额外 µs"],processes))
 
