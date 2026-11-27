@@ -1,10 +1,17 @@
-# EventLab SSD Access
+# EventLab-Data-Access
 
-EventLab SSD Access 用同一份高带宽闪存（HBF）离散事件模型驱动两种真实字节后端。模型决定请求的 Tick、来源和版本，Host 将对应字节存入 RAM 或通过 Windows 文件 I/O 写入物理 SSD。读请求在模型完成且载荷就绪后才可交付。CUDA 客户端可以在运行中的 kernel 里消费返回值，并用它决定下一步访问地址。
+EventLab-Data-Access 将高带宽闪存（HBF）离散事件模型与 Host RAM、物理 SSD 两种数据后端连接起来。模型决定请求的 Tick、数据来源和版本，后端负责读写实际字节。两个后端共享数据生命周期层，由它在模型完成且所需字节就绪后交付读结果。运行中的 CUDA kernel 可以消费返回值，并用它决定下一次访问的地址。
 
-[实验与证据索引](docs/experiments.md) · [科学附件与两条离线核验命令](docs/experiments.md#科学附件与离线复算) · [仓库、发布附件与保留记录](docs/release-closeout.md)
+[实验与证据索引](docs/experiments.md) · [下载科学附件](https://github.com/ZeePgm/EventLab-Data-Access/releases/tag/eventlab-stage-20261127) · [离线核验命令](docs/experiments.md#科学附件与离线复算) · [归档记录](docs/release-closeout.md)
 
 ## 从模型输入到 RAM 字节
+
+首次使用时，克隆仓库并进入项目目录。
+
+```powershell
+git clone https://github.com/ZeePgm/EventLab-Data-Access.git
+cd EventLab-Data-Access
+```
 
 在 Windows x64 上安装 Visual Studio 2022 的 C++ 桌面开发工具及 CMake 组件。本例使用 PowerShell、CMake/CTest 和 Python 3.12。从仓库根目录执行，确保 `cmake`、`ctest`、`python` 都在命令搜索路径中。
 
