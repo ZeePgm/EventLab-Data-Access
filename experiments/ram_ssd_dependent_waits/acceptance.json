@@ -1,0 +1,40 @@
+{
+  "experiment": "ram-ssd-dependent-waits-001",
+  "status": "ACCEPTED",
+  "source": "9a154626fa6f6330f619af86ca762f3d86cf0d3e",
+  "measured_source": "cfee59e8a7a6a36f88cf03003bde8a4c75ad6b3f",
+  "harness": [
+    "36ada23f40c11883e8384a914aadfa9a33421f63",
+    "10a8306d104e65fd01604752c0fb328d867e02f2"
+  ],
+  "manifest_sha256": "abdd690d54681587bff2561403a56c29c4702af303676518948f7e7e73a7695a",
+  "files": 1668,
+  "raw_bytes": 250258406,
+  "raw_root": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001",
+  "raw_report": "REPORT.md",
+  "raw_command_ledger": "commands.tsv",
+  "replications": 3,
+  "independent_gpu": 12,
+  "own_model_replays": 12,
+  "parents": 816,
+  "native_actions": 912,
+  "named_regressions": 40,
+  "decision": "No optimization selected. Analysis complete. No further experiments scheduled.",
+  "raw_evidence_sha256": {
+    "REPORT.md": "fcc2a53ac9de02eef4f02cb53b4da7659034e169b11aab2f447c02a95d1721f5",
+    "commands.tsv": "106cc0889e5f8b55c4b1ff6b0573b80c52a7932ddaf96a71a93119575755b0d4",
+    "protocol.json": "bf5a1329538d7a44a2ad46dce3257fa8f30dea6347f1e921987ecc2383e3fa82",
+    "relative-index.json": "41a9b183ec73d9a2e0b6d8e3dd1a37e1e57c8582a72350258a2cca09a970a78a",
+    "sample-index-002.json": "4def73124495d3b9b5f8c64ff4dee366d056f64ea2be6d877a4ff0e5b25b1dfd",
+    "analysis-001/analysis.json": "29b3478d04ca231bca80b11d8554983f165fa41683db0b4cba637ee0fd77ff10",
+    "preaction-001/means.json": "6bd6f85553db136beaa67e43669b7aeb1806f775c34d40371b257cfc0ddea7c9",
+    "independent/review-001.json": "d70431ef74de6e8d1a8dbe11baa4695a944dc6ab69526dafdb84527572707875",
+    "independent/detail-tables-001.json": "0d3c904f12a4e8957a300419bed53f2d79b62510e4d226b59db701a4699cd575",
+    "recomputed-001/verification.json": "8c86f5988cdff0c9fa303836af7eb130a8a3375ee48cf7e263ea0a7f712e8b32",
+    "observer.patch": "c5dcbbc2dcfbabae3402da40701e6d7534d3d43ed9b9e229b1b0017de38b2635",
+    "reuse.json": "4619868ba5f2dfc848c33411bc1f1bc9d5ac1cdaf8f1928d016ad2b9a9028edb",
+    "event-map.json": "17dbb30301f8f2e549632377bea5c2373189352a965fc5357adde9ea4ec086fe",
+    "ssd/matrix-002/cohort.json": "50b4395256ae6346c191799b16ccffab2bd4907b3fe09c76c4d07ade4093c6d5",
+    "replay-001/result.json": "ea83320dd6f9512c03165ef6b1c732437b56c21df08183cb296f0fd1c1a84a66"
+  }
+}
