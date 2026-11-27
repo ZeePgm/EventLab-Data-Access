@@ -16,6 +16,12 @@
 /ram-ssd-dependent-waits-*.zip
 /ram-science.zip
 /waits-science.zip
+backing.bin
+backing.bin.*.tsv
+!/evidence/**/backing.bin
+!/evidence/**/backing.bin.*.tsv
+!**/fixtures/**/backing.bin
+!**/fixtures/**/backing.bin.*.tsv
 .venv/
 .vs/
 __pycache__/

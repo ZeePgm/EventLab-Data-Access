@@ -1,0 +1,14 @@
+{
+  "queried": "2026-11-23T14:06:05.5673185+08:00",
+  "root": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed",
+  "drive": "E",
+  "volume_guid_path": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\",
+  "filesystem": "NTFS",
+  "partition": 5,
+  "disk_number": 0,
+  "model": "Predator SSD GM7 1TB",
+  "bus": "NVMe",
+  "media": "SSD",
+  "logical_sector_bytes": 512,
+  "physical_sector_bytes": 4096
+}
