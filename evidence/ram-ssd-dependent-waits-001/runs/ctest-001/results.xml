@@ -1,0 +1,425 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Win32-ninja"
+	tests="40"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="Hustler"
+	time="3"
+	timestamp="2026-11-27T11:37:28"
+	>
+	<testcase name="data_lifecycle_block_snapshot_epoch" classname="data_lifecycle_block_snapshot_epoch" time="0.0639506" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\block_snapshot_epoch-17957506482139531-1209431941\backing.bin
+old epoch=1 offsets=32768,36864 new epoch=2 offsets=40960,45056 model tick=4344805 native delayed job=7
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_frontend_read_spans" classname="data_lifecycle_frontend_read_spans" time="0.0710969" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\frontend_read_spans-17957506482777912-891458942\backing.bin
+original spans=5 unique model sectors=4 Globals=3 result_bytes=39 read model end=2384604 short read -&gt; BackendError
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\frontend_read_credit-17957506482852951-2397883142\backing.bin
+physical read parent limit=1 first Tick=2284604 second end=2396806 accepted model Globals=2 TooLarge preflight checked=0
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\frontend_read_too_large-17957506482943105-631495829\backing.bin
+physical read parent limit=1 first Tick=2284604 second end=2396806 accepted model Globals=2 TooLarge preflight checked=1
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_input_capture" classname="data_lifecycle_gpu_input_capture" time="0.174396" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>gpu_uuid=1db35d10e07d84ba36469c7be020f183
+gpu_name=NVIDIA GeForce RTX 5070
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\gpu_input_capture-17957506483768193-3602777746\backing.bin
+parent=1 write_model_tick=1523244 d2h_bytes=4096 source_overwritten_and_freed=1 model_programs=1
+two_pool_conflict=rejected cpu_consume=rejected independent_parent_bytes=64
+parent=2 origin=Nand-first-fragment first_extent=41 extent_generation=1 model_tick=1740468 gpu_checked_bytes=4096 slot=0 generation=2
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_returned_payload" classname="data_lifecycle_gpu_returned_payload" time="0.279599" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>cuda_entry=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/build/hbflab_gpu_ssd_boundary.exe
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+gpu_name=NVIDIA GeForce RTX 5070
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\gpu_returned_payload-17957506485299864-2063970424\backing.bin
+parent=2 origin=Pending first_extent=20 extent_generation=1 model_tick=3971 gpu_checked_bytes=64 slot=0 generation=1
+parent=4 origin=Nand first_extent=41 extent_generation=1 model_tick=1635447 gpu_checked_bytes=64 slot=0 generation=2
+parent=5 origin=Cache first_extent=60 extent_generation=3 model_tick=1637750 gpu_checked_bytes=64 slot=0 generation=3
+cuda_entry=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/build/hbflab_gpu_ssd_live.exe
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_live_return-17957506487267031-2870682647\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=1 active_results=0
+PASS gp...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_live_progress" classname="data_lifecycle_gpu_live_progress" time="0.15874" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_live_progress-17957506488265731-2422156791\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=1 active_results=0
+owner_polls_during_actual_hold=21778 hold_ns=20000000
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_service_worker-17957506488599604-2666537682\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_short_read-17957506488738258-3196232752\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_abort_issued-17957506488807441-626808682\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+abort=issued GPU lease reclaimed after kernel fence, SSD lease reclaimed after late native action
+PASS gpu_live_progress
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_final_ack" classname="data_lifecycle_gpu_final_ack" time="0.107549" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_final_ack-17957506489855580-4147810975\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=1 active_results=0
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_reuse_after_fence-17957506489972644-2314113741\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=3 completed=3 result_leases=3 explicit_acks=2 fence_reclaims=1 peak_results=1 active_results=0
+PASS gpu_final_ack
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_producer_ticket" classname="data_lifecycle_gpu_producer_ticket" time="0.248369" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_reverse-17957506490929620-2430862128\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=2 active_results=0
+actual SSD order=G4,G3 GPU publication=0,1
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_write_ticket-17957506491071952-3369637896\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=1 active_results=0
+GPU writes=1 bytes=4096 distinct commands per model write=64 model pages=1
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_registration_payload-17957506491338436-787396603\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+payload static=TooLarge borrowed=Backpressured released=accepted retained=TooLarge program=1 globals=2 GPU_read_bytes=4096
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_registrat...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_gpu_recorded_arrivals" classname="data_lifecycle_gpu_recorded_arrivals" time="0.120603" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;gpu;p6;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p6_recorded-17957506493452910-877528901\backing.bin
+gpu_uuid=1db35d10e07d84ba36469c7be020f183
+requests=2 completed=2 result_leases=2 explicit_acks=2 fence_reclaims=0 peak_results=1 active_results=0
+owner_polls_during_actual_hold=21804 hold_ns=20000000
+PASS gpu_recorded_arrivals
+</system-out>
+	</testcase>
+	<testcase name="ram_store_sparse" classname="ram_store_sparse" time="0.246776" status="run">
+		<properties>
+			<property name="cmake_labels" value="host_ram"/>
+		</properties>
+		<system-out>Generated 34 payloads in E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\sparse-dw_4v0kt\fixtures
+evidence=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\sparse-dw_4v0kt
+</system-out>
+	</testcase>
+	<testcase name="ram_store_bytes" classname="ram_store_bytes" time="0.149029" status="run">
+		<properties>
+			<property name="cmake_labels" value="host_ram"/>
+		</properties>
+		<system-out>Generated 34 payloads in E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\bytes-nf0osnqd\fixtures
+evidence=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\bytes-nf0osnqd
+</system-out>
+	</testcase>
+	<testcase name="ram_store_quotas" classname="ram_store_quotas" time="0.143837" status="run">
+		<properties>
+			<property name="cmake_labels" value="host_ram"/>
+		</properties>
+		<system-out>Generated 34 payloads in E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\quotas-44f4wf_e\fixtures
+evidence=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\quotas-44f4wf_e
+</system-out>
+	</testcase>
+	<testcase name="ram_store_cycles" classname="ram_store_cycles" time="0.159482" status="run">
+		<properties>
+			<property name="cmake_labels" value="host_ram"/>
+		</properties>
+		<system-out>Generated 34 payloads in E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\cycles-10hd43wu\fixtures
+evidence=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\build\eventlab\ram-tests\cycles-10hd43wu
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_pending_missing_read" classname="data_lifecycle_pending_missing_read" time="0.0598309" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\pending_missing_read-17957506501450529-1742778464\backing.bin
+128 probes, old NAND A, Pending B and missing status 0xA verified
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_pending_forward_after_timeout" classname="data_lifecycle_pending_forward_after_timeout" time="0.0253428" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\pending_forward_after_timeout-17957506501634125-2943950790\backing.bin
+old Pending generation 1 slot 20 survived timeout and the replacement write until its actual read
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_sense_cache_origin" classname="data_lifecycle_sense_cache_origin" time="0.039554" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\sense_cache_origin-17957506501889374-3187167208\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p4-cache-turnover-17957506502087184-1942843626\backing.bin
+two physical Cache pages preserved six held model results through replacement, error and abort
+native NAND sense, Cache fill, Cache hit and unwritten sense verified
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_read_version_invalidation" classname="data_lifecycle_read_version_invalidation" time="0.0441553" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\read_version_invalidation-17957506502290700-3808240011\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p4-retired-cache-17957506502484882-4193227791\backing.bin
+both old sense and old cache hit returned the original 64 bytes after legal rewrite
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_egress_handoff" classname="data_lifecycle_egress_handoff" time="0.0398024" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\egress_handoff-17957506502734002-2831518055\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p4-cancel-issued-read-17957506502846686-3512708584\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p4-short-issued-read-17957506502953081-4113884182\backing.bin
+one external result survived Parent and Egress release, then its acknowledgement admitted the next read
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_parent_read_aggregate" classname="data_lifecycle_parent_read_aggregate" time="0.40909" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p4;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\ssd\parent_read_aggregate-17957506503541396-2569170481\backing.bin
+six-fragment cross-page two-channel parent and lowest-error offset 128 verified
+PASS: 4 fixtures, 8 independent observer processes, 4 stock CLI controls, 3 independent byte vectors
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_bounded_pressure" classname="data_lifecycle_bounded_pressure" time="0.103576" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\bounded_pressure-17957506507652157-3216188673\backing.bin
+concurrent programs=2 backpressure=3 working_peak=2 job_peak=2 outstanding_job_peak=2 buffer_peak=2 result_peak=2 extent_peak=8
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-quota-snapshot-17957506507800786-3501926138\backing.bin
+snapshot-1 received=0x1, snapshot-2 received=0xffffffffffffffff; independently reopened offsets 49152, 8192; working/jobs/buffers peak 2/2/2
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-owner-retention-write-17957506507921027-1980580191\backing.bin
+idle owner retention composite=0 retained=64 physical publication verified
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-owner-nand-write-17957506507951466-368849568\backing.bin
+idle owner nand composite=0 retained=0 physical publication verified
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-owner-untaken-write-179575065080013...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_close_stress_sanitizers" classname="data_lifecycle_close_stress_sanitizers" time="0.247625" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-17-graceful-17957506508278521-114394923\backing.bin
+seed=17 mode=graceful choices=256 stop_admission=128 model_steps=525 physical_steps=262 drain_choices=540 rollbacks=1 working_peak=2 job_peak=2 outstanding_job_peak=2 buffer_peak=2 result_peak=2 extent_peak=7 persistent_extents=5 model_drained=1 external_drained=1
+seed=17 mode=graceful destroyed_extents=0 destroyed_jobs=0 destroyed_working_pages=0 reopened_bytes=8192
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-17-abort-17957506508815165-1938241569\backing.bin
+seed=17 mode=abort choices=256 stop_admission=128 model_steps=525 physical_steps=10 drain_choices=288 rollbacks=1 working_peak=2 job_peak=2 outstanding_job_peak=2 buffer_peak=2 result_peak=2 extent_peak=7 persistent_extents=3 model_drained=1 external_drained=1
+seed=17 mode=abort destroyed_extents=0 destroyed_jobs=0 destroyed_working_pages=0 reopened_bytes=8192
+backing=E:/SSD_Access/experiments/ram-ssd-dependent...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_retention_prefix_replay" classname="data_lifecycle_retention_prefix_replay" time="0.0855598" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\retention_prefix_replay-17957506511161937-4105241672\backing.bin
+retaining 128 fragments; prefix input slot=0 generation=1 slot0_retained=1 original native reads 1 -&gt; 2 replay_passes=1 final_reason=
+independent reopening offset=0 bytes=4096 matched
+independent reopening offset=172032 bytes=4096 matched
+independent reopening offset=167936 bytes=4096 matched
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-pinned-replay-17957506511401863-4271669806\backing.bin
+competing second-bank write preserved 128 pinned fragments; the next save after recovery evicted the completed prefix, and both banks committed
+independent reopening offset=172032 bytes=4096 matched
+independent reopening offset=167936 bytes=4096 matched
+independent reopening offset=176128 bytes=4096 matched
+independent reopening offset=163840 bytes=4096 matched
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_retention_eviction" classname="data_lifecycle_retention_eviction" time="0.0237116" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\retention_eviction-17957506511613097-541224250\backing.bin
+retaining 127 fragments; prefix input slot=0 generation=1 slot0_retained=0 original native reads 1 -&gt; 1 replay_passes=0 final_reason=MissingRecoveryData
+independent reopening offset=0 bytes=4096 matched
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_model_failure_io_success" classname="data_lifecycle_model_failure_io_success" time="0.0420191" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\model_failure_io_success-17957506511850827-1359408641\backing.bin
+completed NAND write before model failure at offset 167936 generation=1 model issue tick=1671971 recovery_passes=0
+independent reopening offset=167936 bytes=4096 matched
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-recover-after-materialized-failure-17957506512007492-776946564\backing.bin
+completed NAND write before model failure at offset 167936 generation=1 model issue tick=1671971 recovery_passes=1
+independent reopening offset=172032 bytes=4096 matched
+independent reopening offset=167936 bytes=4096 matched
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_backend_error_completion" classname="data_lifecycle_backend_error_completion" time="0.0137827" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\backend_error_completion-17957506512283751-1772250834\backing.bin
+two readers and one writer received BackendError once after native short completion of 2048; an already-ready consumer retained the original bytes
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_late_io_generation" classname="data_lifecycle_late_io_generation" time="0.0821626" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p5;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\late_io_generation-17957506512431804-3045828253\backing.bin
+old Pending generation 1 slot 20 survived timeout and the replacement write until its actual read
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-late-epochs-17957506512652866-2490977411\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p4-retired-cache-17957506512830270-700400914\backing.bin
+both old sense and old cache hit returned the original 64 bytes after legal rewrite
+cancelled issued physical program before model finish; one external cancellation, two model successes; old SSD action pinned its target through completion, zero outstanding physical resources
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p5-retired-notifications-17957506513132082-1238562812\backing.bin
+independent reopening offset=0 bytes=4096 matched
+independent reopening offset=4096 bytes=4096 matched
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_capture_before_program" classname="data_lifecycle_capture_before_program" time="0.0525778" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\capture_before_program-17957506513657841-275753396\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p3-full-page-17957506513702148-1395768237\backing.bin
+64-byte admission before supplement; full-page ticket captures and commits once
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_interleave_assembly" classname="data_lifecycle_interleave_assembly" time="0.0241104" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\interleave_assembly-17957506513780311-533007331\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p3-burst-channels-17957506513882744-825244046\backing.bin
+two-channel 128-fragment permutation verified in both fragment and burst mode
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_program_dual_completion" classname="data_lifecycle_program_dual_completion" time="0.0170616" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\program_dual_completion-17957506514024689-407273889\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p3-ssd-first-17957506514089682-497869063\backing.bin
+both completion orders committed at model tick 1586201
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_program_snapshot_error" classname="data_lifecycle_program_snapshot_error" time="0.027854" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\program_snapshot_error-17957506514196537-807466546\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p3-program-error-17957506514225630-3469466777\backing.bin
+backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\p3-delayed-replay-17957506514263738-136930289\backing.bin
+cancelled issued physical program before model finish; one external cancellation, two model successes; old SSD action pinned its target through completion, zero outstanding physical resources
+late program copied original page after Pending retirement; short write -&gt; BackendError
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_write_admission_trace" classname="data_lifecycle_write_admission_trace" time="0.34448" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p3;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:\SSD_Access\experiments\ram-ssd-dependent-waits-001\ssd\write_admission_trace-17957506514889161-4281999041\backing.bin
+two-page admission rejected atomically then committed; no model PendingDluLimit
+unreserved direct device rejected; finite Host retained 64 model records, zero transient byte owners, and one correct NAND page
+PASS: 4 fixtures, 8 independent observer processes, 4 stock CLI controls, 3 independent byte vectors
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_ssd_round_trip" classname="data_lifecycle_ssd_round_trip" time="0.0542947" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p2;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\ssd_round_trip-17957506518327093-2145453249\backing.bin
+five region reads and five independent reopen comparisons; NAND to temporary copy
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_ssd_region_sentinels" classname="data_lifecycle_ssd_region_sentinels" time="0.0115241" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p2;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\ssd_region_sentinels-17957506518474672-4194443044\backing.bin
+six invalid transfers rejected; verified five independent ranges including endpoints
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_ssd_alignment_short_io" classname="data_lifecycle_ssd_alignment_short_io" time="0.0092991" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p2;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\ssd_alignment_short_io-17957506518593661-2809054045\backing.bin
+alignment and exclusive-open checks; injected short read, short write, backend error
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_pending_snapshot_order" classname="data_lifecycle_pending_snapshot_order" time="0.0131594" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p2;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\pending_snapshot_order-17957506518691576-455060937\backing.bin
+Pending S1 ready=0x1 S2 ready=0x3 offset=4096 audit="E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\\pending_snapshot_order-17957506518691576-455060937\\backing.bin.io.tsv"
+Compared all 4096 bytes after S1 and all 4096 bytes after S2 reopen
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_ssd_quota_drain" classname="data_lifecycle_ssd_quota_drain" time="0.0199381" status="run">
+		<properties>
+			<property name="cmake_labels" value="data_lifecycle;p2;physical_ssd"/>
+		</properties>
+		<system-out>backing=E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd\ssd_quota_drain-17957506518823108-4122074714\backing.bin
+peak jobs=1 buffers=1 extents=2; outstanding jobs=0 buffers=0 retained NAND owners=1
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_payload_capture" classname="data_lifecycle_payload_capture" time="0.0445299" status="run">
+		<properties>
+			<property name="cmake_labels" value="controlled_io;data_lifecycle"/>
+		</properties>
+		<system-out>PASS payload_capture (controlled executor, frozen byte vectors)
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_identity_transfer" classname="data_lifecycle_identity_transfer" time="0.0058468" status="run">
+		<properties>
+			<property name="cmake_labels" value="controlled_io;data_lifecycle"/>
+		</properties>
+		<system-out>PASS identity_transfer (controlled executor, frozen byte vectors)
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_late_io_extent_reuse" classname="data_lifecycle_late_io_extent_reuse" time="0.0056498" status="run">
+		<properties>
+			<property name="cmake_labels" value="controlled_io;data_lifecycle"/>
+		</properties>
+		<system-out>PASS late_io_extent_reuse (controlled executor, frozen byte vectors)
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_lease_terminal_once" classname="data_lifecycle_lease_terminal_once" time="0.0054271" status="run">
+		<properties>
+			<property name="cmake_labels" value="controlled_io;data_lifecycle"/>
+		</properties>
+		<system-out>PASS lease_terminal_once (controlled executor, frozen byte vectors)
+</system-out>
+	</testcase>
+	<testcase name="data_lifecycle_batch_reservation" classname="data_lifecycle_batch_reservation" time="0.0053358" status="run">
+		<properties>
+			<property name="cmake_labels" value="controlled_io;data_lifecycle"/>
+		</properties>
+		<system-out>PASS batch_reservation (controlled executor, frozen byte vectors)
+</system-out>
+	</testcase>
+</testsuite>

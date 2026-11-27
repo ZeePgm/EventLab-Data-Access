@@ -1,0 +1,544 @@
+{
+  "cases": {
+    "ram-1c-1": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1",
+      "process": {
+        "id": "ram-1c-1",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1",
+          "1",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 35404,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334571597621300,
+        "end_qpc_ns": 1334571780392500,
+        "elapsed_ns": 182771200,
+        "started_unix_ns": 1795750963742756500,
+        "ended_unix_ns": 1795750963920435600,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1.log",
+        "log_sha256": "44301890a04961e365b6dc0b0b021c1b6b11fda5a844f091cccd5e4595e2da5d"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\commands.jsonl",
+        "bytes": 872,
+        "sha256": "f9ec428e663826797345bc9d4ed13120f114859f74f5422e27e5c19e737dc951"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "b7c33146b22032ca0216f79f70987af1fa7c4de351e975db2e5acd122f2c78d2"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\freeze.json",
+        "bytes": 37816,
+        "sha256": "a64adf5106829af33c729a78e5b794032e4144a7f580b4d63140864166067ec4"
+      }
+    },
+    "ssd-16c-1": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1",
+      "process": {
+        "id": "ssd-16c-1",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1",
+          "16",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 25396,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334736136190500,
+        "end_qpc_ns": 1334736302185500,
+        "elapsed_ns": 165995000,
+        "started_unix_ns": 1795751128281766900,
+        "ended_unix_ns": 1795751128448462400,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1.log",
+        "log_sha256": "d42eecaf5964f14f7935eddaa95a4baeabb7806e794207673f39e33ea79ea4f1"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "2f1b30213cc0aeb6dbfd74b66c7c01288757739322700c88e4689f212ed97c60"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ssd-1c-1": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1",
+      "process": {
+        "id": "ssd-1c-1",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1",
+          "1",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 22464,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334737269674400,
+        "end_qpc_ns": 1334737384930000,
+        "elapsed_ns": 115255600,
+        "started_unix_ns": 1795751129415727700,
+        "ended_unix_ns": 1795751129529745900,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1.log",
+        "log_sha256": "ed1cc267227c4fb5bc05239990c337e91a666f20dfd9a3ea7d4f5d692e640233"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "f27433a248824f986b37648119bb84932ec5119477aba56ffa775f6065e54610"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ram-16c-1": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1",
+      "process": {
+        "id": "ram-16c-1",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1",
+          "16",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 37768,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334738348138000,
+        "end_qpc_ns": 1334738461411800,
+        "elapsed_ns": 113273800,
+        "started_unix_ns": 1795751130491636500,
+        "ended_unix_ns": 1795751130607503500,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1.log",
+        "log_sha256": "1d1662073e5dd8953cc0e5e8edc23285b57acc29068c0b7bb2ec97ff0bdd6822"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "dbd2fcd1ff28169dd626e7eb618674093ac54a66fb7e1fad2f93f865fe244e13"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ssd-1c-2": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2",
+      "process": {
+        "id": "ssd-1c-2",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2",
+          "1",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 11320,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334739391848600,
+        "end_qpc_ns": 1334739501499300,
+        "elapsed_ns": 109650700,
+        "started_unix_ns": 1795751131535792400,
+        "ended_unix_ns": 1795751131647822800,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2.log",
+        "log_sha256": "38a04ccf3f18313de981cb14b8e6aafa4008d1d4fe80961d287b02b523dd0b1a"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "7af70bd9488ffc8fa759209c51ad91c7c7ceb08423ee16b581caae4906c11417"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ram-16c-2": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2",
+      "process": {
+        "id": "ram-16c-2",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2",
+          "16",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 44516,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334740409967000,
+        "end_qpc_ns": 1334740521414500,
+        "elapsed_ns": 111447500,
+        "started_unix_ns": 1795751132549154700,
+        "ended_unix_ns": 1795751132660474900,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2.log",
+        "log_sha256": "a07f4d7f4ee5928d85b189566c6a07258d54a0e9df9e0d25c24bd42db940a697"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "110f8bef382b527f4d1e2cac07cc0592b89746caa9f9b44ae7f72beb193b31b4"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ram-1c-2": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2",
+      "process": {
+        "id": "ram-1c-2",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2",
+          "1",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 27964,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334741439929600,
+        "end_qpc_ns": 1334741540878300,
+        "elapsed_ns": 100948700,
+        "started_unix_ns": 1795751133576183400,
+        "ended_unix_ns": 1795751133671210400,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2.log",
+        "log_sha256": "e05583e13f25e4d0d15eb5805d8fd01c1f7fcd60d4f96886e5d774fa330b7920"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "6d8ad89ae1ec46f70d41be0ae84421eacbbdff50f978fe25abc2d4a6caf26aa7"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ssd-16c-2": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2",
+      "process": {
+        "id": "ssd-16c-2",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2",
+          "16",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 14376,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334742489801000,
+        "end_qpc_ns": 1334742612175500,
+        "elapsed_ns": 122374500,
+        "started_unix_ns": 1795751134625679200,
+        "ended_unix_ns": 1795751134756918000,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2.log",
+        "log_sha256": "db28b9fd5455f231e8820e6094c0c7913c99cd960c427238eee70bd462c18516"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2.guard.jsonl",
+        "bytes": 19011,
+        "sha256": "055aa862f5226dd70d28fb87fe3b169fde79c1f4f5d95520de0f8339b81f168e"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ram-16c-3": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3",
+      "process": {
+        "id": "ram-16c-3",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3",
+          "16",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 34532,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334743518408000,
+        "end_qpc_ns": 1334743632412600,
+        "elapsed_ns": 114004600,
+        "started_unix_ns": 1795751135663140700,
+        "ended_unix_ns": 1795751135768586300,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3.log",
+        "log_sha256": "ef23b3b9db3317b0ffe47da67f549f007afb33b1fe9f25ce84757b562fff3bb5"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3.guard.jsonl",
+        "bytes": 19011,
+        "sha256": "d9801aea6c77e854cd7bff78153a6fa33df7d29d45016692077526b6af5eabda"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ssd-1c-3": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3",
+      "process": {
+        "id": "ssd-1c-3",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3",
+          "1",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 44708,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334744568725600,
+        "end_qpc_ns": 1334744684170100,
+        "elapsed_ns": 115444500,
+        "started_unix_ns": 1795751136712379800,
+        "ended_unix_ns": 1795751136814970100,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3.log",
+        "log_sha256": "d1ebbdf90355bfc38ee8fb1b8173c694110868be09d83c6ae305f77c652dbb72"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "7a4844b1983ad83559d840c97d0dee6f641407e0f3d9b421e6fdf7bb5c665168"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ssd-16c-3": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3",
+      "process": {
+        "id": "ssd-16c-3",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3",
+          "16",
+          "8",
+          "0",
+          "physical-ssd",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 8452,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334745668608900,
+        "end_qpc_ns": 1334745784621000,
+        "elapsed_ns": 116012100,
+        "started_unix_ns": 1795751137801233600,
+        "ended_unix_ns": 1795751137930752400,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3.log",
+        "log_sha256": "179b85d53223fa0b95201379e81912109a7ea9c1746b76abd59c3f3003bfd00d"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3.guard.jsonl",
+        "bytes": 19009,
+        "sha256": "caec62b9796bed9d664ab9f04d2d2e60a35d22a193f582d89ddd0bcddda1cf5d"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    },
+    "ram-1c-3": {
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3",
+      "process": {
+        "id": "ram-1c-3",
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+          "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3",
+          "1",
+          "8",
+          "0",
+          "host-ram",
+          "--wait-profile"
+        ],
+        "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+        "pid": 30068,
+        "exit_code": 0,
+        "timeout": false,
+        "reason": "",
+        "timeout_s": 120,
+        "clock": "time.perf_counter_ns/Windows QPC",
+        "start_qpc_ns": 1334746768113600,
+        "end_qpc_ns": 1334746863474600,
+        "elapsed_ns": 95361000,
+        "started_unix_ns": 1795751138914162900,
+        "ended_unix_ns": 1795751139002759700,
+        "log": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3.log",
+        "log_sha256": "8abd88e5223c953abe07eab0db8905e7b17dcf757b05880f6fffb3758c2aeec9"
+      },
+      "commands": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\commands.jsonl",
+        "bytes": 9638,
+        "sha256": "6af316843b0deab48a10f3c78b1a2d9baa78d21b8ad3e25d8a669dad618f598c"
+      },
+      "guard": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3.guard.jsonl",
+        "bytes": 19010,
+        "sha256": "16bd149d159a8986d597b8b81ddb10e249b6b06402a0f15d997a30103f0b8423"
+      },
+      "freeze": {
+        "path": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\freeze.json",
+        "bytes": 37909,
+        "sha256": "360f2b99a425913486c706fd9bdd4852c8fa531d45e9db4a3a0d7a48b504b028"
+      }
+    }
+  }
+}

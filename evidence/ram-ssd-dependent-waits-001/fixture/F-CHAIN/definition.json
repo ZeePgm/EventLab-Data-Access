@@ -1,0 +1,19 @@
+{
+  "records": 512,
+  "stride": 64,
+  "fields": "uint32 next, uint32 value; little-endian",
+  "next": "(record_index + 80) modulo 512",
+  "value": "17 + 257 * record_index",
+  "padding_byte": 165,
+  "alternate": "only set record 0 next to 160",
+  "counts": [
+    1,
+    16
+  ],
+  "steps": 8,
+  "start": "chain ID",
+  "acc_init": "2166136261 XOR chain",
+  "acc_step": "uint32((acc XOR value) * 16777619 + next)",
+  "address": "base + record_index * 64",
+  "read_bytes": 8
+}

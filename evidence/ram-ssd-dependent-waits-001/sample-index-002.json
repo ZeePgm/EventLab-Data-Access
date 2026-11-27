@@ -1,0 +1,139 @@
+{
+  "protocol": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\protocol.json",
+  "samples": [
+    {
+      "id": "ram-1c-1",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 1,
+      "steps": 8,
+      "order": 1,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-1",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-16c-1",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 1,
+      "steps": 8,
+      "order": 2,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-1",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-1c-1",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 1,
+      "steps": 8,
+      "order": 3,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-1",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ram-16c-1",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 1,
+      "steps": 8,
+      "order": 4,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-1",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-1c-2",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 2,
+      "steps": 8,
+      "order": 5,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-2",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ram-16c-2",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 2,
+      "steps": 8,
+      "order": 6,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-2",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ram-1c-2",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 2,
+      "steps": 8,
+      "order": 7,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-2",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-16c-2",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 2,
+      "steps": 8,
+      "order": 8,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-2",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ram-16c-3",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 3,
+      "steps": 8,
+      "order": 9,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-3",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-1c-3",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 3,
+      "steps": 8,
+      "order": 10,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-3",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ssd-16c-3",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 3,
+      "steps": 8,
+      "order": 11,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-3",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    },
+    {
+      "id": "ram-1c-3",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 3,
+      "steps": 8,
+      "order": 12,
+      "raw": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3",
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-3",
+      "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin"
+    }
+  ],
+  "supersedes": "sample-index.json",
+  "reason": "Original first native process retained; remaining eleven after exact repeated lifetime header parser correction. Frozen schedule unchanged."
+}

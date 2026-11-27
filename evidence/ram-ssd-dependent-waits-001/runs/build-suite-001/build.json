@@ -1,0 +1,50 @@
+{
+  "name": "build",
+  "argv": [
+    "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.EXE",
+    "-NoProfile",
+    "-File",
+    "E:\\SSD_Access\\EventLab-SSD-Access\\integrations\\real_gpu\\build.ps1",
+    "-Target",
+    "cuda",
+    "-Jobs",
+    "3",
+    "-Python",
+    "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "-BuildDir",
+    "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build",
+    "-BackendSource",
+    "E:\\SSD_Access\\EventLab-SSD-Access",
+    "-SsdAcceptanceRoot",
+    "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd",
+    "-CudaRoot",
+    "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0",
+    "-CudaArchitectures",
+    "120-real",
+    "-PtxArchitecture",
+    "compute_120",
+    "-BuildTarget",
+    "hbflab_ram_gpu_suite"
+  ],
+  "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+  "env_changes": {
+    "VSLANG": "1033",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "MSBUILDDISABLENODEREUSE": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+  },
+  "path_prefix": [
+    "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+    "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+  ],
+  "pid": 34376,
+  "started_unix": 1795750309.965016,
+  "elapsed_host_s": 10.828999999910593,
+  "deadline_s": 1200,
+  "exit_code": 0,
+  "reason": "",
+  "log": "build.log",
+  "sha256": "cb7c0a98acf86aae04918614dcfdf15fb4dffd3d7716c7a373b438d1a1451fd2"
+}

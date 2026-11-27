@@ -1,0 +1,244 @@
+diff --git a/experiments/gpu_dependent_access/workload.cu b/experiments/gpu_dependent_access/workload.cu
+index 356dd16..3a823ee 100644
+--- a/experiments/gpu_dependent_access/workload.cu
++++ b/experiments/gpu_dependent_access/workload.cu
+@@ -6,6 +6,7 @@
+ 
+ #include <cstdint>
+ #include <fstream>
++#include <string_view>
+ #include <vector>
+ 
+ namespace {
+@@ -36,10 +37,16 @@ struct ChainResult {
+ // Profile samples retain scalar timing only. Address/field validation uses
+ // online host requests and final device accumulators outside the interval.
+ struct ProfileStep {std::uint64_t wanted,arrival,seen,consumed;};
++struct WaitStep {
++    ProfileStep time;
++    std::uint64_t granted,resumed;
++    std::uint32_t index,next,value,acc;
++};
++static_assert(sizeof(WaitStep)==64);
+ 
+ // Each CTA contains a single producer. Its next address can be formed only
+ // after consume_read copies the previous SSD result into the local record.
+-template<bool profile>
++template<bool profile,bool waits=false>
+ __global__ void walk(AsyncDeviceView view, const unsigned char* addresses, unsigned steps,
+                      void* output, ChainResult* results) {
+     const unsigned chain = blockIdx.x;
+@@ -63,7 +70,10 @@ __global__ void walk(AsyncDeviceView view, const unsigned char* addresses, unsig
+         }
+         acc = (acc ^ record.value) * 16777619u + record.next;
+         const auto position=chain*steps+i;
+-        if constexpr(profile)
++        if constexpr(waits)
++            static_cast<WaitStep*>(output)[position]={{trace.wanted_ns,trace.access.arrival_ns,trace.access.completion_seen_ns,consumed},
++                trace.granted_ns,trace.access.resumed_ns,index,record.next,record.value,acc};
++        else if constexpr(profile)
+             static_cast<ProfileStep*>(output)[position]={trace.wanted_ns,trace.access.arrival_ns,trace.access.completion_seen_ns,consumed};
+         else
+             static_cast<Step*>(output)[position]={index, record.next, record.value, acc, trace, consumed};
+@@ -141,29 +151,15 @@ void write_accesses(const fs::path& path, unsigned chains, unsigned steps, std::
+     out.close();
+ }
+ 
+-void run(const fs::path& input, const fs::path& directory, unsigned chains, unsigned steps, unsigned delay_us,
+-         const std::string& backend, bool observe, bool profiling) {
+-    require((chains == 1 || chains == 4 || chains == max_chains) && steps, "expected 1, 4 or 16 chains and positive steps");
+-    const auto bytes = input_bytes(input);
+-    fs::create_directories(directory);
+-    require(fs::is_empty(directory), "run directory must be empty");
+-    const auto file = directory / "backing.bin";
+-    auto disk = disk_config();
+-    std::unique_ptr<gpu_store_test::ChainProfile> profile;
+-    if(profiling) {
+-        require(chains==16 && steps==8 && delay_us==0,"W-CHAIN profile requires 16 x 8, zero delay");
+-        profile=std::make_unique<gpu_store_test::ChainProfile>();disk.profile_sink=profile.get();
+-    }
+-    // Eight initialization pages may be reserved together. One additional
+-    // native lane and working page can serve reads after registration.
+-    disk.jobs = disk.buffers = disk.working_pages = page_count + 1;
+-    auto storage = gpu_store_test::open(backend,file,disk);
+-    auto& store = *storage;
++void run_session(const fs::path& directory,const std::vector<unsigned char>& bytes,unsigned chains,unsigned steps,
++                 unsigned delay_us,bool observe,bool waits,data::ByteStore& store,const data::StoreConfig& disk,
++                 gpu_store_test::ChainProfile* profile) {
++    const bool profiling=profile!=nullptr;
+     data::WriteLifecycle writes(store);
+     data::ReadLifecycle reads(store,writes);
+     DeviceBytes decoy(bytes.size());
+     const auto total = static_cast<std::size_t>(chains) * steps;
+-    const auto scalar_bytes=total*(profiling?sizeof(ProfileStep):sizeof(Step));
++    const auto scalar_bytes=total*(waits?sizeof(WaitStep):profiling?sizeof(ProfileStep):sizeof(Step));
+     DeviceBytes step_storage(scalar_bytes), result_storage(chains * sizeof(ChainResult));
+     void* gpu_steps = step_storage.pointer;
+     auto gpu_results = reinterpret_cast<ChainResult*>(result_storage.pointer);
+@@ -183,8 +179,10 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
+     const auto before = runtime.statistics();
+     require(before.backend.device.programs == page_count, "initialization did not program all fixture pages");
+     if(profile)profile->snap("before-kernel",store,writes,reads);
++    if(waits)profile->lifetime(directory,"before-kernel",store);
+     const auto start_ns = wall_ns();
+-    const auto kernel=profiling?reinterpret_cast<const void*>(walk<true>):reinterpret_cast<const void*>(walk<false>);
++    const auto kernel=waits?reinterpret_cast<const void*>(walk<true,true>):
++        profiling?reinterpret_cast<const void*>(walk<true>):reinterpret_cast<const void*>(walk<false>);
+     require(runtime.launch_live({chains,1},kernel,
+                                 {&decoy.pointer,&steps,&gpu_steps,&gpu_results},stream.handle) != 0,
+             "unexpected launch pressure");
+@@ -201,6 +199,7 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
+     runtime.finish_live();
+     require(runtime.drained(), "runtime did not drain");
+     if(profile)profile->snap("after-drain",store,writes,reads);
++    if(waits)profile->lifetime(directory,"after-drain",store);
+     const auto stats = runtime.statistics();
+     require(!stats.audit_dropped && stats.submitted == total && stats.completed == total &&
+             stats.result_acks == total && !stats.fence_reclaims && !stats.active_results, "request or lease accounting mismatch");
+@@ -215,16 +214,40 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
+     }
+     final.close();
+     if(profile) {
+-        std::vector<ProfileStep> samples(total);
+-        cuda_check(cudaMemcpy(samples.data(),gpu_steps,scalar_bytes,cudaMemcpyDeviceToHost));
++        std::vector<ProfileStep> samples(waits?0:total);
++        std::vector<WaitStep> details(waits?total:0);
++        void* download=waits?static_cast<void*>(details.data()):static_cast<void*>(samples.data());
++        cuda_check(cudaMemcpy(download,gpu_steps,scalar_bytes,cudaMemcpyDeviceToHost));
+         auto device=table(directory/"gpu-consume.tsv");
+-        device<<"clock_domain\tchain\tstep\twanted_ns\tarrival_ns\tseen_ns\tconsumed_ns\tbytes\n";
+-        for(unsigned i=0;i<total;++i){const auto& t=samples[i];device<<"gpu_ns\t"<<i/steps<<'\t'<<i%steps<<'\t'<<t.wanted<<'\t'
+-            <<t.arrival<<'\t'<<t.seen<<'\t'<<t.consumed<<'\t'<<sizeof(Record)<<'\n';}
++        device<<"clock_domain\tchain\tstep\twanted_ns\tarrival_ns\tseen_ns\tconsumed_ns\tbytes";
++        if(waits)device<<"\tgranted_ns\tresumed_ns";
++        device<<'\n';
++        std::ofstream gpu_values;
++        if(waits){gpu_values=table(directory/"gpu-steps.tsv");gpu_values<<"chain\tstep\tindex\tnext\tvalue\tacc\n";}
++        for(unsigned i=0;i<total;++i) {
++            const auto& t=waits?details[i].time:samples[i];
++            device<<"gpu_ns\t"<<i/steps<<'\t'<<i%steps<<'\t'<<t.wanted<<'\t'<<t.arrival<<'\t'<<t.seen<<'\t'<<t.consumed<<'\t'<<sizeof(Record);
++            if(waits){
++                const auto& step=details[i];device<<'\t'<<step.granted<<'\t'<<step.resumed;
++                gpu_values<<i/steps<<'\t'<<i%steps<<'\t'<<step.index<<'\t'<<step.next<<'\t'<<step.value<<'\t'<<step.acc<<'\n';
++            }
++            device<<'\n';
++        }
+         auto host=table(directory/"publication.tsv");
+-        host<<"clock_domain\tproducer\tticket\tdispatch\tslot\tgeneration\tadmitted_wall_ns\tready_wall_ns\tpublished_wall_ns\tbytes\n";
+-        for(const auto& h:runtime.audit())host<<"steady_ns\t"<<h.producer<<'\t'<<h.ticket<<'\t'<<h.dispatch<<'\t'<<h.result_slot<<'\t'
+-            <<h.result_generation<<'\t'<<h.admitted_wall_ns<<'\t'<<h.data_ready_wall_ns<<'\t'<<h.published_wall_ns<<'\t'<<h.first_bytes<<'\n';
++        host<<"clock_domain\tproducer\tticket\tdispatch\tslot\tgeneration\tadmitted_wall_ns\tready_wall_ns\tpublished_wall_ns\tbytes";
++        if(waits)host<<"\trelease_upper_ns";
++        host<<'\n';
++        auto mark=profile->scalars.begin();
++        for(const auto& h:runtime.audit()) {
++            host<<"steady_ns\t"<<h.producer<<'\t'<<h.ticket<<'\t'<<h.dispatch<<'\t'<<h.result_slot<<'\t'
++                <<h.result_generation<<'\t'<<h.admitted_wall_ns<<'\t'<<h.data_ready_wall_ns<<'\t'<<h.published_wall_ns<<'\t'<<h.first_bytes;
++            if(waits){
++                mark=std::find_if(mark,profile->scalars.end(),[](const auto& x){return std::string_view(x.event)=="release-parent";});
++                require(mark!=profile->scalars.end() && mark->wall>=h.published_wall_ns,"missing post-release host observation");
++                host<<'\t'<<mark->wall;++mark;
++            }
++            host<<'\n';
++        }
+         auto buffers=table(directory/"buffer-classes.tsv");
+         buffers<<"class\tbytes\tallocations\tresidence\n";
+         buffers<<"fixture\t"<<bytes.capacity()<<"\t1\thost\n";
+@@ -245,7 +268,7 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
+         buffers<<"host-model-joins\t"<<correlations.admissions.capacity()*sizeof(gpu_store_test::Admission)+
+             correlations.globals.capacity()*sizeof(ModelReadBinding)+correlations.finished.capacity()*sizeof(gpu_store_test::RunTrace::Finished)<<"\t3\thost\n";
+         buffers<<"runtime-service-trace-values\t"<<stats.completed*sizeof(AsyncServiceTrace)<<"\tunobserved\thost-deque-elements-only\n";
+-        buffers<<"host-gpu-scalar-download\t"<<samples.capacity()*sizeof(ProfileStep)<<"\t1\thost-after-end\n";
++        buffers<<"host-gpu-scalar-download\t"<<samples.capacity()*sizeof(ProfileStep)+details.capacity()*sizeof(WaitStep)<<"\t1\thost-after-end\n";
+         buffers<<"host-final-download\t"<<results.capacity()*sizeof(ChainResult)<<"\t1\thost-after-end\n";
+         profile->save(directory);
+     } else {
+@@ -286,13 +309,37 @@ void run(const fs::path& input, const fs::path& directory, unsigned chains, unsi
+               << " delivered=" << stats.completed << " explicit_acks=" << stats.result_acks
+               << " kernel_wall_ns=" << end_ns-start_ns << '\n';
+ }
++
++void run(const fs::path& input,const fs::path& directory,unsigned chains,unsigned steps,unsigned delay_us,
++         const std::string& backend,bool observe,bool profiling,bool waits) {
++    require((chains==1 || chains==4 || chains==max_chains) && steps,"expected 1, 4 or 16 chains and positive steps");
++    const auto bytes=input_bytes(input);
++    fs::create_directories(directory);
++    require(fs::is_empty(directory),"run directory must be empty");
++    auto disk=disk_config();
++    // Eight concurrent initialization pages plus one read service lane.
++    disk.jobs=disk.buffers=disk.working_pages=page_count+1;
++    std::unique_ptr<gpu_store_test::ChainProfile> profile;
++    if(profiling){
++        require((chains==16 || (waits && chains==1)) && steps==8 && delay_us==0,"invalid W-CHAIN profile geometry");
++        profile=std::make_unique<gpu_store_test::ChainProfile>();disk.profile_sink=profile.get();
++    }
++    auto store=gpu_store_test::open(backend,directory/"backing.bin",disk);
++    run_session(directory,bytes,chains,steps,delay_us,observe,waits,*store,disk,profile.get());
++    if(waits){
++        profile->lifetime(directory,"after-unregister",*store);
++        store->close();
++        profile->lifetime(directory,"after-close",*store);
++    }
++}
+ }
+ 
+ int main(int argc,char** argv) try {
+-    if (argc<6 || argc>8 || (argc==8 && std::string(argv[7])!="--profile"))
+-        throw std::invalid_argument("usage: gpu_dependent_access RECORDS.bin OUT_DIR CHAINS STEPS DELAY_US [host-ram|physical-ssd [--profile]]");
++    const bool waits=argc==8 && std::string(argv[7])=="--wait-profile";
++    if (argc<6 || argc>8 || (argc==8 && !waits && std::string(argv[7])!="--profile"))
++        throw std::invalid_argument("usage: gpu_dependent_access RECORDS.bin OUT_DIR CHAINS STEPS DELAY_US [host-ram|physical-ssd [--profile|--wait-profile]]");
+     run(argv[1],argv[2],argument(argv[3],max_chains),argument(argv[4],record_count),argument(argv[5],100000),
+-        argc>=7?argv[6]:"physical-ssd", argc>=7, argc==8);
++        argc>=7?argv[6]:"physical-ssd", argc>=7, argc==8,waits);
+     return 0;
+ } catch (const std::exception& error) {
+     std::cerr << error.what() << '\n';
+diff --git a/experiments/ram_gpu/chain_profile.hpp b/experiments/ram_gpu/chain_profile.hpp
+index f819e15..212fec7 100644
+--- a/experiments/ram_gpu/chain_profile.hpp
++++ b/experiments/ram_gpu/chain_profile.hpp
+@@ -88,5 +88,19 @@ struct ChainProfile final : data::StoreProfileSink {
+         return work.capacity()*sizeof(work[0])+scalars.capacity()*sizeof(scalars[0])+(leased.capacity()+reclaimed.capacity())*sizeof(reclaimed[0])+
+                snapshots.capacity()*sizeof(snapshots[0]);
+     }
++    static void lifetime(const fs::path& dir,const char* phase,data::ByteStore& store) {
++        std::ofstream out(dir/"lifetime.tsv",std::ios::app);
++        out.exceptions(std::ios::badbit|std::ios::failbit);
++        if (!out.tellp())out<<"phase\twall_ns\textents\tjobs\tbuffers\tworking\toutstanding\tworking_requests\tworking_allocations"
++            "\tram_registered_bytes\tram_backing_bytes\tram_valid_bytes\tram_staging_bytes\n";
++        const auto u=store.usage();const auto copies=store.staging_copies();
++        out<<phase<<'\t'<<wall_ns()<<'\t'<<u.extents<<'\t'<<u.jobs<<'\t'<<u.buffers<<'\t'<<u.working_pages<<'\t'
++           <<u.outstanding_jobs<<'\t'<<copies.working_page_requests<<'\t'<<copies.working_page_allocations;
++        if(auto* ram=dynamic_cast<data::RamStore*>(&store)){
++            const auto m=ram->memory();
++            out<<'\t'<<m.registered_bytes<<'\t'<<m.backing_bytes<<'\t'<<m.valid_bytes<<'\t'<<m.staging_bytes;
++        }else out<<"\t\t\t\t";
++        out<<'\n';
++    }
+ };
+ }
+diff --git a/include/hbf_eventlab/data/byte_store.hpp b/include/hbf_eventlab/data/byte_store.hpp
+index 425d724..6698571 100644
+--- a/include/hbf_eventlab/data/byte_store.hpp
++++ b/include/hbf_eventlab/data/byte_store.hpp
+@@ -42,6 +42,7 @@ struct StagingCopies {
+     std::uint64_t captured_bytes = 0, returned_bytes = 0;
+     std::uint64_t captured_calls = 0, returned_calls = 0;
+     std::uint64_t working_page_allocations = 0;
++    std::uint64_t working_page_requests = 0;
+ };
+ 
+ struct StoreJob {
+diff --git a/src/data/byte_store.cpp b/src/data/byte_store.cpp
+index cf0c0b6..8685341 100644
+--- a/src/data/byte_store.cpp
++++ b/src/data/byte_store.cpp
+@@ -244,6 +244,7 @@ struct ByteStore::Impl {
+     std::shared_ptr<StoreWorkingPage> acquire_working() {
+         std::lock_guard<std::mutex> lock(mutex);
+         require_accepting();
++        ++staging.working_page_requests;
+         for (auto& slot : working) {
+             if (!slot.expired()) continue;
+             auto page = std::make_shared<StoreWorkingPage>();

@@ -1,0 +1,14 @@
+{
+  "status": "ACCEPTED",
+  "checker": "54d997a6f31a5dc94a26f11796491a9cac48396af9f950c243f10aeed305005e",
+  "analysis_sha256": "29b3478d04ca231bca80b11d8554983f165fa41683db0b4cba637ee0fd77ff10",
+  "per_process_costs_and_distributions": 12,
+  "action_rows": 912,
+  "operation_metric_rows": 50,
+  "fixed_position_rows": 272,
+  "sources": {
+    "actions.tsv": "71a827d50b2568becbbe044c34d17de1bf40e139003a6a8adf4001bff0363452",
+    "operation-distributions.tsv": "8b5fe4024b523df42017bdc19eb5783c4bf91cca9dd752383244974817cd487d",
+    "first-action-by-position.tsv": "209dbbf036fb5a7b4854e23b8544c0f80111c6be51f37d6d1588ca95194c384d"
+  }
+}

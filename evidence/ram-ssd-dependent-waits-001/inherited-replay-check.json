@@ -1,0 +1,163 @@
+{
+  "status": "ACCEPTED",
+  "mode": "historical",
+  "reviewer_sha256": "6ed187969132a3b2cb9b38e5f9251ec11dee31428cccfd6f9eaf271c872d961f",
+  "command": [
+    "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "EventLab-SSD-Access/experiments/ram_ssd_dependent_waits/review.py",
+    "historical",
+    "experiments/ram-ssd-dependent-waits-001",
+    "experiments/ram-ssd-dependent-waits-001/inherited-replay-check.json"
+  ],
+  "samples": {
+    "ram-W-CHAIN-1": {
+      "requests": 128,
+      "model_event_count": 3357,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-1",
+      "offline_sha256": {
+        "model-bindings.tsv": "83ea83e4a29d65d4da85836f477ac25f901fec5bb5ae5a46e43996b748d70877",
+        "model-events.jsonl": "27196a7d1f62ad078eb2b6d73f891935389ab181a86732493e26ac529a183b27",
+        "model-finished.tsv": "6e4862a57cd7031a7fa486cb663d672242f76c0749e66c9c2babc87a6349718f",
+        "parents.tsv": "8cbc094cfab02fcff5efff5bcd31c0f2b7ea08127bb4c4b4b50e16e4c0f02cf7"
+      },
+      "gpu_pid": 2728,
+      "offline_pid": 8240,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-1"
+      ]
+    },
+    "ssd-W-CHAIN-1": {
+      "requests": 128,
+      "model_event_count": 3357,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-1",
+      "offline_sha256": {
+        "model-bindings.tsv": "5063d394bddd111cf2ecff7a788fac6fdcdad1755eb018989c372410857b2671",
+        "model-events.jsonl": "b08f782c64217d98b6089143d25b88bc127d46389e798085a82ed8ac6a3a530a",
+        "model-finished.tsv": "50721e0a3e2f91085955111973198a6708a62a0d956ee4387e2d7e0cb31aab2f",
+        "parents.tsv": "385fe54444eb9ed17a73d50c5f736d300828b5ab0cbfe9fd8b86111d06f96e36"
+      },
+      "gpu_pid": 18924,
+      "offline_pid": 16392,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-1"
+      ]
+    },
+    "ssd-W-CHAIN-2": {
+      "requests": 128,
+      "model_event_count": 3359,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-2",
+      "offline_sha256": {
+        "model-bindings.tsv": "ed0d6e96c4becf388dc434125d2ced655cccbb31720a152c613b6a66532a1124",
+        "model-events.jsonl": "8e0ee81484e1e17c77d0b5663f133fee88489148fb9d46ca46553a9e2703e604",
+        "model-finished.tsv": "86c9fd6ba0bf21906d9bff6f051faec0cdd344a4f84d5ecc9353ee8476d42f93",
+        "parents.tsv": "dcb7fe14bb76435441853d6be09aa7f29a67e8c2b54d4dcb7d46d79074beeda9"
+      },
+      "gpu_pid": 10312,
+      "offline_pid": 11512,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-2"
+      ]
+    },
+    "ram-W-CHAIN-2": {
+      "requests": 128,
+      "model_event_count": 3360,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-2",
+      "offline_sha256": {
+        "model-bindings.tsv": "c678073fa4f53a091b9e3181d9134e3017c9326a9fde55df4784e768ed4cf053",
+        "model-events.jsonl": "637e43f8e3c9a107e63f2a3b549024ceed51bf019bc0aea80a056f3cc877ac26",
+        "model-finished.tsv": "859b5dd3e2c61d3a4e7379aa48450c2551a17754285f6c79be0521daa58f7e68",
+        "parents.tsv": "cebba0697ece63dc0e5dbbca8d8c966446274263808f436b8a4a914705555987"
+      },
+      "gpu_pid": 4592,
+      "offline_pid": 25044,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-2"
+      ]
+    },
+    "ram-W-CHAIN-3": {
+      "requests": 128,
+      "model_event_count": 3360,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-3",
+      "offline_sha256": {
+        "model-bindings.tsv": "3e2ce3c2d2562a5ca8e1e05a1efd5d3771032b77940a6c03b1d606164cc2c42a",
+        "model-events.jsonl": "d95f7b3d22272ac28c62266d4b9d56a09b99e62c8877a9e39e580a08c6a5ce52",
+        "model-finished.tsv": "8e50015b72dead1c523a85952a77bca4a098762cf93765574b4f282e06816806",
+        "parents.tsv": "b572cdc6b6595153c763c350aec1848184a5958bdfb2f37e2407fbffb245299c"
+      },
+      "gpu_pid": 40500,
+      "offline_pid": 34492,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-3"
+      ]
+    },
+    "ssd-W-CHAIN-3": {
+      "requests": 128,
+      "model_event_count": 3361,
+      "projection_files": [
+        "model-bindings.tsv",
+        "model-finished.tsv"
+      ],
+      "onsite_full_core_events": false,
+      "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-3",
+      "offline_sha256": {
+        "model-bindings.tsv": "b1480bb4fd03f62427d661e22c122b05ecdbf8f7af7343c0425175ebfc7ca9a7",
+        "model-events.jsonl": "5bb5b3099e85441a7b898459f17e0bd5d153eb6e994135a9a4b4ebdd4ab1a9ed",
+        "model-finished.tsv": "efe9c70b2a1316d28af12e1b0f6510609802531700c80a2d85d88f91506b04a8",
+        "parents.tsv": "af5957c7e7201cc0d2f9f4d22fdea9185fc5075462d117b5f454896095de7c0b"
+      },
+      "gpu_pid": 14424,
+      "offline_pid": 40996,
+      "argv": [
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-3"
+      ]
+    }
+  },
+  "executable_sha256": "3e1eb72ed5e78ed4985d17f8a186f2f1bf83db51d172f2f3bb77df894036af43",
+  "sealed_r6_manifest_sha256": "71826919f79dd7e69f50e555ba9f514deb7c760cdb49cc229413054ebb7981be",
+  "original_records": 6,
+  "total_model_reads": 768,
+  "offline_command_log_sha256": "373b35c81c2bcb5bbb06d00591e5474ed0d56ef1a1d8508c08c5522a85099e2f"
+}

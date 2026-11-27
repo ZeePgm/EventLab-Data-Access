@@ -1,0 +1,254 @@
+{
+  "revision": "cfee59e8a7a6a36f88cf03003bde8a4c75ad6b3f",
+  "events": [
+    {
+      "event": "host_admitted",
+      "path": "integrations/real_gpu/src/async_runtime.cu",
+      "source_lines": [
+        343
+      ],
+      "sha256": "a3d3bc963b9f1cdc1e3def9057d70ea00c3226fc066b9179b7ad9c6e02551d3b",
+      "domain": "Host steady ns",
+      "meaning": "Owner records successful protocol admission in its serial loop."
+    },
+    {
+      "event": "source/version fixed",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        630,
+        649,
+        681
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns + separate model Tick",
+      "meaning": "Bindings include source/version/generation and extent; Pending, Cache and NAND have distinct callbacks."
+    },
+    {
+      "event": "eligibility observed",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        348
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns",
+      "meaning": "Owner has observed source/validity/cache readiness and the service lane. Earlier possible eligibility and its separate causes cannot be timed individually."
+    },
+    {
+      "event": "native queue insertion",
+      "path": "src/data/byte_store.cpp",
+      "source_lines": [
+        323
+      ],
+      "sha256": "bc4f1c3df5774f11fcb8883c51199bc34b5f94c0446c596bddaef322861871bc",
+      "domain": "Host steady ns",
+      "meaning": "Queued after validation and any input capture under the store mutex."
+    },
+    {
+      "event": "worker dispatch",
+      "path": "src/data/byte_store.cpp",
+      "source_lines": [
+        514
+      ],
+      "sha256": "bc4f1c3df5774f11fcb8883c51199bc34b5f94c0446c596bddaef322861871bc",
+      "domain": "Host steady ns",
+      "meaning": "Worker has selected the committed job."
+    },
+    {
+      "event": "medium begin/end",
+      "path": "src/data/byte_store.cpp",
+      "source_lines": [
+        456,
+        459
+      ],
+      "sha256": "bc4f1c3df5774f11fcb8883c51199bc34b5f94c0446c596bddaef322861871bc",
+      "domain": "Host steady ns",
+      "meaning": "Brackets the actual medium read/write call. Includes RAM validation/accounting or DirectFile service/OS completion."
+    },
+    {
+      "event": "source-job / fill-job",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        355
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns / job ID",
+      "meaning": "Use parent+job links; a NAND sense adds an associated Cache write before bytes-complete."
+    },
+    {
+      "event": "cache fill",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        390
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns / job ID",
+      "meaning": "Additional native write when filling a whole page."
+    },
+    {
+      "event": "parent bytes ready",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        397
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns",
+      "meaning": "Final required fragment is copied and the Cache fill, if any, is complete."
+    },
+    {
+      "event": "model permission observed",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        607
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns + separate model Tick",
+      "meaning": "Model completion callback observed by Host. This observation time can be on either side of bytes-complete."
+    },
+    {
+      "event": "join observed",
+      "path": "src/data/read_lifecycle.cpp",
+      "source_lines": [
+        276
+      ],
+      "sha256": "a8e3f2ec1d789e796463cb9a32930ebc49f2769d1367d9011449a3394084dd7c",
+      "domain": "Host steady ns",
+      "meaning": "Both model permission and all required fragments verified."
+    },
+    {
+      "event": "backend result available",
+      "path": "integrations/real_gpu/src/async_runtime.cu",
+      "source_lines": [
+        203
+      ],
+      "sha256": "a3d3bc963b9f1cdc1e3def9057d70ea00c3226fc066b9179b7ad9c6e02551d3b",
+      "domain": "Host steady ns",
+      "meaning": "Runtime takes a completed backend result."
+    },
+    {
+      "event": "publication lower bound",
+      "path": "integrations/real_gpu/src/async_runtime.cu",
+      "source_lines": [
+        229
+      ],
+      "sha256": "a3d3bc963b9f1cdc1e3def9057d70ea00c3226fc066b9179b7ad9c6e02551d3b",
+      "domain": "Host steady ns",
+      "meaning": "Host copied actual payload to mapped slot. Time sampled just before metadata and mailbox release."
+    },
+    {
+      "event": "mailbox publication",
+      "path": "integrations/real_gpu/src/async_runtime.cu",
+      "source_lines": [
+        238
+      ],
+      "sha256": "a3d3bc963b9f1cdc1e3def9057d70ea00c3226fc066b9179b7ad9c6e02551d3b",
+      "domain": "Host ordered event",
+      "meaning": "Release store makes the completion visible. Existing post-release owner observation gives the upper bound."
+    },
+    {
+      "event": "publication upper bound",
+      "path": "experiments/gpu_dependent_access/workload.cu",
+      "source_lines": [
+        245
+      ],
+      "sha256": "6046df2890409ef38fe31ee0a4566dfd5e12bc25dc60c184d2a6edf788a97124",
+      "domain": "Host steady ns",
+      "meaning": "After release, before reclaim. Join by serial publication order; keep bracket width."
+    },
+    {
+      "event": "GPU wanted/grant/arrival",
+      "path": "integrations/real_gpu/include/hbflab/async_device.cuh",
+      "source_lines": [
+        41
+      ],
+      "sha256": "51792a15682cc8dd3d32c874516477fc6acc878fda82d5c1e5ca3f9c5900ab05",
+      "domain": "GPU globaltimer ns",
+      "meaning": "begin_read requests/grants slot and records the submitted arrival within the same device domain."
+    },
+    {
+      "event": "GPU completion seen",
+      "path": "integrations/real_gpu/include/hbflab/async_device.cuh",
+      "source_lines": [
+        88
+      ],
+      "sha256": "51792a15682cc8dd3d32c874516477fc6acc878fda82d5c1e5ca3f9c5900ab05",
+      "domain": "GPU globaltimer ns",
+      "meaning": "GPU detects the mailbox completion."
+    },
+    {
+      "event": "GPU consume",
+      "path": "experiments/gpu_dependent_access/workload.cu",
+      "source_lines": [
+        66
+      ],
+      "sha256": "6046df2890409ef38fe31ee0a4566dfd5e12bc25dc60c184d2a6edf788a97124",
+      "domain": "GPU globaltimer ns",
+      "meaning": "Immediately after consume_read copies two uint32 fields and issues ACK."
+    },
+    {
+      "event": "ACK / slot reclaim",
+      "path": "integrations/real_gpu/src/async_runtime.cu",
+      "source_lines": [
+        142
+      ],
+      "sha256": "a3d3bc963b9f1cdc1e3def9057d70ea00c3226fc066b9179b7ad9c6e02551d3b",
+      "domain": "Host steady ns",
+      "meaning": "Owner reclaims acknowledged generation; host detection is distinct from the GPU consume marker."
+    },
+    {
+      "event": "workload start/end Host",
+      "path": "experiments/gpu_dependent_access/workload.cu",
+      "source_lines": [
+        183,
+        198
+      ],
+      "sha256": "6046df2890409ef38fe31ee0a4566dfd5e12bc25dc60c184d2a6edf788a97124",
+      "domain": "Host steady ns",
+      "meaning": "Immediately before launch_live to observed live_idle; excludes init, D2H verification and final destruction."
+    },
+    {
+      "event": "workload start/end GPU",
+      "path": "experiments/gpu_dependent_access/workload.cu",
+      "source_lines": [
+        54,
+        66,
+        85
+      ],
+      "sha256": "6046df2890409ef38fe31ee0a4566dfd5e12bc25dc60c184d2a6edf788a97124",
+      "domain": "GPU globaltimer ns",
+      "meaning": "Use earliest CTA start to latest CTA finish, not sum of CTA lifetimes."
+    },
+    {
+      "event": "work-page attempts",
+      "path": "src/data/byte_store.cpp",
+      "source_lines": [
+        247
+      ],
+      "sha256": "bc4f1c3df5774f11fcb8883c51199bc34b5f94c0446c596bddaef322861871bc",
+      "domain": "shared counter",
+      "meaning": "One admitted call of acquire_working including a possible unsuccessful return."
+    },
+    {
+      "event": "work-page allocations",
+      "path": "src/data/byte_store.cpp",
+      "source_lines": [
+        251
+      ],
+      "sha256": "bc4f1c3df5774f11fcb8883c51199bc34b5f94c0446c596bddaef322861871bc",
+      "domain": "shared counter",
+      "meaning": "Real make_shared<StoreWorkingPage> success, not a measure of malloc time."
+    },
+    {
+      "event": "two-level cleanup",
+      "path": "experiments/gpu_dependent_access/workload.cu",
+      "source_lines": [
+        182,
+        202,
+        330,
+        332
+      ],
+      "sha256": "6046df2890409ef38fe31ee0a4566dfd5e12bc25dc60c184d2a6edf788a97124",
+      "domain": "Host steady ns + counts",
+      "meaning": "Before kernel, after request drain, after unregister and after close are distinct phases."
+    }
+  ]
+}

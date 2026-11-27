@@ -1,0 +1,97 @@
+[
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\report.md",
+    "raw_path": "inherited/old-ssd/report.md",
+    "sha256": "1f5c739fed2640cd45df6b649c54ea7776eaf465b78ff8e89569a84e48f496c9"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\parent_waits.tsv",
+    "raw_path": "inherited/old-ssd/parent_waits.tsv",
+    "sha256": "b34e104c7edc922d1127c862b312f906342d138eb6a08204886a75c7d654c957"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\design.json",
+    "raw_path": "inherited/old-ssd/design.json",
+    "sha256": "ba58536e5199c1df8acc3c729d3ab8d4cf6081fc6da1d4a341d32bad226adab2"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\summary.json",
+    "raw_path": "inherited/old-ssd/summary.json",
+    "sha256": "c58e6867dd38ae988a9570011d65072575dbbfceb8af7bfc0a1d6ae1b284a2d7"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\commands.jsonl",
+    "raw_path": "inherited/old-ssd/commands.jsonl",
+    "sha256": "d129c9942a2fdd03e2a64f44059527f57154ab99a24c1475825a04d4ccd3dce0"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\records.bin",
+    "raw_path": "inherited/old-ssd/records.bin",
+    "sha256": "147a24ed11ebe433274c1e34e444a16cbc4eaafa4db44fb294990e1110838296"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\alternate.bin",
+    "raw_path": "inherited/old-ssd/alternate.bin",
+    "sha256": "dfb496a62de4089687ecfd116bcd0cca998daef6c441ec07c17266c52393291e"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\verification.json",
+    "raw_path": "inherited/old-ssd/verification.json",
+    "sha256": "49a9a94be875a863522dee4d63595ba2ac39cf7adee9b1ef0b37d2fa6c3c9813"
+  },
+  {
+    "source": "E:\\SSD_Access\\HBF-EventLab\\artifacts\\experiments\\gpu-dependent-access\\20261123-fixed\\SHA256SUMS.txt",
+    "raw_path": "inherited/old-ssd/SHA256SUMS.txt",
+    "sha256": "cef2c4312f1687162e580687a6f8079eacd9ddc72f60a81c2eaa4aa9efd3d279"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r6\\independent\\timebase-correction.md",
+    "raw_path": "inherited/r6/independent/timebase-correction.md",
+    "sha256": "bb53226c346b32f8b61c6f9f63cb2d58862e7d1655ec410312459087838fce11"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r6\\independent\\measurement-001.json",
+    "raw_path": "inherited/r6/independent/measurement-001.json",
+    "sha256": "90ca3c8e0e494df095120a5f639ee94c6003fecd9548be0e43b601ffb561ac76"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r6\\measurements-001.json",
+    "raw_path": "inherited/r6/measurements-001.json",
+    "sha256": "1f5f7c13bf858386c39e8dd3551ea81c2223c2e4e7ef52e0d78ee2fd64621799"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r6\\decision.json",
+    "raw_path": "inherited/r6/decision.json",
+    "sha256": "314f9e5ebe26933ad1ebacafc98d9bda740fa119d018fed2791986856c3e026f"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r6\\chain-protocol.json",
+    "raw_path": "inherited/r6/chain-protocol.json",
+    "sha256": "0e9081a5aae8c42a7333514ad34b2cc55b5a78df05035089aa137cd01f4c6987"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r7\\runs\\hardware-independent-001\\command.json",
+    "raw_path": "inherited/r7/runs/hardware-independent-001/command.json",
+    "sha256": "cda45e8fbb3f0b6fc833e98b64e662718f06ebb65df5a1c18ac9174f90e2ed7a"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r7\\runs\\hardware-independent-001\\command.log",
+    "raw_path": "inherited/r7/runs/hardware-independent-001/command.log",
+    "sha256": "11f016cf23c0fca6d8772a5e0a92155b999c6a41c308752c2711ae8622c70662"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r7\\recovery-001\\identity.json",
+    "raw_path": "inherited/r7/recovery-001/identity.json",
+    "sha256": "c813f8742811f0d9b666c98742982e4d80eafa4bee42aa7b70da26d6b1082c32"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r7\\recovery-001\\verifier-only.patch",
+    "raw_path": "inherited/r7/recovery-001/verifier-only.patch",
+    "sha256": "5e5033ea5d949ccc44b8cf516369ba7b8079166723680a6f85606cd2845ebdaa"
+  },
+  {
+    "source": "E:\\SSD_Access\\experiments\\ram-plan\\r7\\independent\\hardware-002.json",
+    "raw_path": "inherited/r7/independent/hardware-002.json",
+    "sha256": "ac5654a0e0c15f55a770d38458ec9e93a72d5fe71eb1d3493e269b85f0beb6e6"
+  }
+]

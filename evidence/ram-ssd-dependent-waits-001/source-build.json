@@ -1,0 +1,63 @@
+{
+  "revision": "cfee59e8a7a6a36f88cf03003bde8a4c75ad6b3f",
+  "tree": "2d31d549e7913c781f583fdb785a287d2da7d7b8",
+  "old_report": "01381941ddf4a6bd6f50f0c95e63b88bc2295abf",
+  "changed_native_paths": [
+    "experiments/gpu_dependent_access/workload.cu",
+    "experiments/ram_gpu/chain_profile.hpp",
+    "include/hbf_eventlab/data/byte_store.hpp",
+    "src/data/byte_store.cpp"
+  ],
+  "git_patch_command": [
+    "git",
+    "diff",
+    "01381941ddf4a6bd6f50f0c95e63b88bc2295abf",
+    "cfee59e8a7a6a36f88cf03003bde8a4c75ad6b3f",
+    "--",
+    "experiments/gpu_dependent_access/workload.cu",
+    "experiments/ram_gpu/chain_profile.hpp",
+    "include/hbf_eventlab/data/byte_store.hpp",
+    "src/data/byte_store.cpp"
+  ],
+  "real_build": "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/runs/build-suite-001",
+  "binaries": {
+    "hbflab_gpu_dependent_access.exe": "2a4bca3064962491117e567eb0d57dd3e18ea4b32f4d88a200eb0d5bdef1e723",
+    "hbflab_dependent_replay.exe": "6339aea620d4ef844cea9b214322344132aa6c57add0a6f26c27fa8b8ea9f379",
+    "eventlab/hbf_eventlab_data.lib": "6e9eb880453e24fa4a35cdb62e6afa8fa24950d0bf756eabc591cf1081e95891",
+    "eventlab/hbf_eventlab.lib": "0929dd9fa86fdb2817d9fe8fa99527b74614186f1adca45da2ccafb1d076349c"
+  },
+  "protocol_sha256": "bf5a1329538d7a44a2ad46dce3257fa8f30dea6347f1e921987ecc2383e3fa82",
+  "r6_offline_replay": "d0c3ec2c3094e46261eb322d8e24502a4afad7e5acca0f86ccbb039d1abf0f28",
+  "cpu": {
+    "Name": "AMD Ryzen 7 9800X3D 8-Core Processor           ",
+    "NumberOfLogicalProcessors": 16,
+    "AddressWidth": 64
+  },
+  "volume": {
+    "queried": "2026-11-27T11:29:27.3313678+08:00",
+    "root": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd",
+    "drive": "E",
+    "volume_guid_path": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\",
+    "filesystem": "NTFS",
+    "partition": 5,
+    "disk_number": 0,
+    "model": "Predator SSD GM7 1TB",
+    "bus": "NVMe",
+    "media": "SSD",
+    "logical_sector_bytes": 512,
+    "physical_sector_bytes": 4096
+  },
+  "gpu_query": "NVIDIA GeForce RTX 5070, GPU-1db35d10-e07d-84ba-3646-9c7be020f183, 12.0, 616.56, 11035, 12227, 0",
+  "timing_cost": {
+    "previous_scalar_bytes_per_step": 32,
+    "current_scalar_bytes_per_step": 64,
+    "extra_bytes_per_process": {
+      "1 chain": 256,
+      "16 chains": 4096
+    },
+    "extra_gpu_allocation_count": 0,
+    "extra_host_d2h_copy_calls": 0,
+    "extra_observed": "Two more timestamps already sampled by begin_read and four uint32 registers stored per step. No extra timestamp instruction for these fields. A counter increment under the existing mutex per working-page request. Extra lifetime snapshots and detailed file writes outside the service interval.",
+    "remaining": "Incremental time of the observer was not separately randomized or measured. Absolute costs refer to these diagnostics."
+  }
+}

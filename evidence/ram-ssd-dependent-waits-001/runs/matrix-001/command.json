@@ -1,0 +1,33 @@
+{
+  "name": "command",
+  "argv": [
+    "python",
+    "-B",
+    "experiments/ram_ssd_dependent_waits/runner.py",
+    "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001",
+    "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/ssd/matrix-001",
+    "--build-run",
+    "build-suite-001"
+  ],
+  "cwd": "E:\\SSD_Access\\EventLab-SSD-Access",
+  "env_changes": {
+    "VSLANG": "1033",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONUTF8": "1",
+    "MSBUILDDISABLENODEREUSE": "1",
+    "CUDA_VISIBLE_DEVICES": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+    "CUDA_DEVICE_ORDER": "PCI_BUS_ID"
+  },
+  "path_prefix": [
+    "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin",
+    "D:\\HBF-Sim\\HBFLab\\tools\\cuda-13.0.2-m0\\bin\\x64"
+  ],
+  "pid": 17688,
+  "started_unix": 1795750962.9860382,
+  "elapsed_host_s": 1.6090000001713634,
+  "deadline_s": 600,
+  "exit_code": 1,
+  "reason": "",
+  "log": "command.log",
+  "sha256": "489a3e4f3a16730cdb9f1e1bce1457b2f6e9433b3bfde4e82cda991343db98e5"
+}

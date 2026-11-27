@@ -1,0 +1,1399 @@
+{
+  "status": "ACCEPTED",
+  "mode": "release",
+  "reviewer_sha256": "1ee09d7354ad514cc9ff6f484fc5a5c39484f01f1b77fcf6a96a93abbc1430f0",
+  "command": [
+    "C:\\Users\\lg\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "experiments/ram_ssd_dependent_waits/review.py",
+    "release",
+    "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001",
+    "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/independent/review-001.json",
+    "--analysis",
+    "E:/SSD_Access/experiments/ram-ssd-dependent-waits-001/analysis-001"
+  ],
+  "source_binding": {
+    "source": "cfee59e8a7a6a36f88cf03003bde8a4c75ad6b3f",
+    "tree": "2d31d549e7913c781f583fdb785a287d2da7d7b8",
+    "build_pid": 34376,
+    "products": {
+      "hbflab_gpu_dependent_access.exe": "2a4bca3064962491117e567eb0d57dd3e18ea4b32f4d88a200eb0d5bdef1e723",
+      "hbflab_dependent_replay.exe": "6339aea620d4ef844cea9b214322344132aa6c57add0a6f26c27fa8b8ea9f379",
+      "eventlab/hbf_eventlab_data.lib": "6e9eb880453e24fa4a35cdb62e6afa8fa24950d0bf756eabc591cf1081e95891",
+      "eventlab/hbf_eventlab.lib": "0929dd9fa86fdb2817d9fe8fa99527b74614186f1adca45da2ccafb1d076349c"
+    },
+    "event_map_sha256": "17dbb30301f8f2e549632377bea5c2373189352a965fc5357adde9ea4ec086fe",
+    "fixture_sha256": "425bf4b82b78d139e6efb3cc852b245d3948c0505bb60c2ef9106599f2bf6009",
+    "protocol_sha256": "bf5a1329538d7a44a2ad46dce3257fa8f30dea6347f1e921987ecc2383e3fa82",
+    "published_release": "01381941ddf4a6bd6f50f0c95e63b88bc2295abf",
+    "inheritance_manifest_sha256": "4619868ba5f2dfc848c33411bc1f1bc9d5ac1cdaf8f1928d016ad2b9a9028edb",
+    "old_ssd_normal16": {
+      "processes": 7,
+      "median_mean_external_minus_model_ms": 3.5388984375,
+      "median_mean_before_first_submit_ms": 3.286225,
+      "prefix_covered_by_other_io_pct": 84.86658799230119
+    }
+  },
+  "regression": {
+    "registered": 773,
+    "named_executed": 40,
+    "pid": 30908,
+    "junit_sha256": "1a4502bf47e2e19b6202b9e360b2416c76bdf1ffa1f3c445a020e587bfcd0a74"
+  },
+  "historical_replay": {
+    "samples": {
+      "ram-W-CHAIN-1": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3357,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "83ea83e4a29d65d4da85836f477ac25f901fec5bb5ae5a46e43996b748d70877",
+          "model-events.jsonl": "27196a7d1f62ad078eb2b6d73f891935389ab181a86732493e26ac529a183b27",
+          "model-finished.tsv": "6e4862a57cd7031a7fa486cb663d672242f76c0749e66c9c2babc87a6349718f",
+          "parents.tsv": "8cbc094cfab02fcff5efff5bcd31c0f2b7ea08127bb4c4b4b50e16e4c0f02cf7"
+        },
+        "gpu_pid": 2728,
+        "offline_pid": 8240,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-1",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-1"
+        ]
+      },
+      "ssd-W-CHAIN-1": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3357,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "5063d394bddd111cf2ecff7a788fac6fdcdad1755eb018989c372410857b2671",
+          "model-events.jsonl": "b08f782c64217d98b6089143d25b88bc127d46389e798085a82ed8ac6a3a530a",
+          "model-finished.tsv": "50721e0a3e2f91085955111973198a6708a62a0d956ee4387e2d7e0cb31aab2f",
+          "parents.tsv": "385fe54444eb9ed17a73d50c5f736d300828b5ab0cbfe9fd8b86111d06f96e36"
+        },
+        "gpu_pid": 18924,
+        "offline_pid": 16392,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-1",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-1"
+        ]
+      },
+      "ssd-W-CHAIN-2": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3359,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "ed0d6e96c4becf388dc434125d2ced655cccbb31720a152c613b6a66532a1124",
+          "model-events.jsonl": "8e0ee81484e1e17c77d0b5663f133fee88489148fb9d46ca46553a9e2703e604",
+          "model-finished.tsv": "86c9fd6ba0bf21906d9bff6f051faec0cdd344a4f84d5ecc9353ee8476d42f93",
+          "parents.tsv": "dcb7fe14bb76435441853d6be09aa7f29a67e8c2b54d4dcb7d46d79074beeda9"
+        },
+        "gpu_pid": 10312,
+        "offline_pid": 11512,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-2",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-2"
+        ]
+      },
+      "ram-W-CHAIN-2": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3360,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "c678073fa4f53a091b9e3181d9134e3017c9326a9fde55df4784e768ed4cf053",
+          "model-events.jsonl": "637e43f8e3c9a107e63f2a3b549024ceed51bf019bc0aea80a056f3cc877ac26",
+          "model-finished.tsv": "859b5dd3e2c61d3a4e7379aa48450c2551a17754285f6c79be0521daa58f7e68",
+          "parents.tsv": "cebba0697ece63dc0e5dbbca8d8c966446274263808f436b8a4a914705555987"
+        },
+        "gpu_pid": 4592,
+        "offline_pid": 25044,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-2",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-2"
+        ]
+      },
+      "ram-W-CHAIN-3": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3360,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "3e2ce3c2d2562a5ca8e1e05a1efd5d3771032b77940a6c03b1d606164cc2c42a",
+          "model-events.jsonl": "d95f7b3d22272ac28c62266d4b9d56a09b99e62c8877a9e39e580a08c6a5ce52",
+          "model-finished.tsv": "8e50015b72dead1c523a85952a77bca4a098762cf93765574b4f282e06816806",
+          "parents.tsv": "b572cdc6b6595153c763c350aec1848184a5958bdfb2f37e2407fbffb245299c"
+        },
+        "gpu_pid": 40500,
+        "offline_pid": 34492,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ram-W-CHAIN-3",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ram-W-CHAIN-3"
+        ]
+      },
+      "ssd-W-CHAIN-3": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3361,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "b1480bb4fd03f62427d661e22c122b05ecdbf8f7af7343c0425175ebfc7ca9a7",
+          "model-events.jsonl": "5bb5b3099e85441a7b898459f17e0bd5d153eb6e994135a9a4b4ebdd4ab1a9ed",
+          "model-finished.tsv": "efe9c70b2a1316d28af12e1b0f6510609802531700c80a2d85d88f91506b04a8",
+          "parents.tsv": "af5957c7e7201cc0d2f9f4d22fdea9185fc5075462d117b5f454896095de7c0b"
+        },
+        "gpu_pid": 14424,
+        "offline_pid": 40996,
+        "argv": [
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\build\\hbflab_dependent_replay.exe",
+          "--registered",
+          "E:\\SSD_Access\\experiments\\ram-plan\\r6\\ssd\\chain-001\\ssd-W-CHAIN-3",
+          "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\historical-replay-001\\ssd-W-CHAIN-3"
+        ]
+      }
+    },
+    "executable_sha256": "3e1eb72ed5e78ed4985d17f8a186f2f1bf83db51d172f2f3bb77df894036af43",
+    "sealed_r6_manifest_sha256": "71826919f79dd7e69f50e555ba9f514deb7c760cdb49cc229413054ebb7981be",
+    "original_records": 6,
+    "total_model_reads": 768,
+    "offline_command_log_sha256": "373b35c81c2bcb5bbb06d00591e5474ed0d56ef1a1d8508c08c5522a85099e2f"
+  },
+  "samples": {
+    "ram-1c-1": {
+      "gpu_pid": 35404,
+      "gpu_qpc_ns": [
+        1334571597621300,
+        1334571780392500
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1",
+        "1",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 17616,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-001\\ram-1c-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-1"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 1452900,
+        "gpu_first_chain_start_to_last_finish_ns": 1107328,
+        "host_reqs_per_s": 5506.22892146741,
+        "gpu_reqs_per_s": 7224.598312333835,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 74600,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 198,
+        "memory_log_sha256": "ddcfc57929ca11e0b853d4b89902dcca377a4d6b2067d2325b8bd37e0b857f08"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "7509dc1d923ca77d307d5ca85dea6e5d867ceafd1de694ddf5357850abe85a8e",
+          "model-events.jsonl": "4775d16f0c98025e3c8711daef4ff0a9070c4210143ada7eff219de0078053c9",
+          "model-finished.tsv": "b191bfee0917bcf7d82c226f006a7120be70d23d79d0a28b2c357d76c0d76f13",
+          "parents.tsv": "647c781f5b51109ced684c199aa7c7c3f359a5630b09ab35e8f1e15322d69087"
+        }
+      },
+      "occupancy": {
+        "before": 1795750963742756500,
+        "after": 1795750963920435600,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "e1f13e68a3f7b9f156f2ef7709f23758331ad88410484028fd155273d11ac517",
+        "backing.bin.io.tsv": "b0da81db684a9f0be064655aa67eb02377926c81b084d48120fab49beb3f2712",
+        "backing.bin.memory.tsv": "ddcfc57929ca11e0b853d4b89902dcca377a4d6b2067d2325b8bd37e0b857f08",
+        "backing.bin.model.tsv": "3acc6a81e4b9bf5108e5c2ad24a40867a8d00ead0bd5a3106fee122766b022ad",
+        "backing.bin.read.tsv": "40a95a6e3aff7afbc6ac1120d06bdcc6265ae3ca768257171ff13f0e6a065263",
+        "buffer-classes.tsv": "1dd3d7d010900de043ec0751a4aebcaf8917fc5ad4720cffb27d074a91573488",
+        "copy-and-eligibility.tsv": "b761177f1f817b1e5dc0557cefa5a806beaeda77adbc3d2da29b13da000c7bf5",
+        "gpu-consume.tsv": "ef4d00fe379ebdbfb86868ee3d0b730214b08921821ed54937d37cce21b56943",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "1c5cd3d48d5132b15936e4d7927b2fb6fba61dedc84539b184564e1d517ca3d8",
+        "lifetime.tsv": "75308d91f443d7828d6bc18f8e3912f61cdd7388f97081ce7361ecaa8b8006ec",
+        "memory.tsv": "db5101b877454157195bb52d93206487d8ac4ae148fcae38a4313603482530a7",
+        "metrics.tsv": "3d76b31db40ed7d29af2f2543eb851f11e1ba1a7a45c75073801f9e6dcdf2d77",
+        "model-bindings.tsv": "7509dc1d923ca77d307d5ca85dea6e5d867ceafd1de694ddf5357850abe85a8e",
+        "model-finished.tsv": "b191bfee0917bcf7d82c226f006a7120be70d23d79d0a28b2c357d76c0d76f13",
+        "publication.tsv": "8daae1bba2892cd6c858f3744dc9db44916e0a1f13393e311a7a67d74d3b8869",
+        "reclaim.tsv": "f2ae0c43eff728feb36accaf7ad92d8c4384fef2636983c35513d459d9afdac8",
+        "results.tsv": "d6891090dcba227941d8a510306c45236b5c88dc04a82f1c30783c256635fec0",
+        "worker.tsv": "b1a67a8c030148ebe72eccd8b6bae569d4444a4e142ede408445d52866c94284"
+      }
+    },
+    "ssd-16c-1": {
+      "gpu_pid": 25396,
+      "gpu_qpc_ns": [
+        1334736136190500,
+        1334736302185500
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1",
+        "16",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 43160,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-1"
+      ],
+      "sources": {
+        "nand": 8,
+        "cache": 120
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 11212400,
+        "gpu_first_chain_start_to_last_finish_ns": 10951008,
+        "host_reqs_per_s": 11415.932360600764,
+        "gpu_reqs_per_s": 11688.421741633281,
+        "physical_action_count": 136,
+        "physical_action_bytes": 557056,
+        "physical_service_union_ns": 5582600,
+        "request_peak": 16,
+        "working_request_attempts": 45,
+        "working_leases": 45,
+        "underlying_working_allocations": 45,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-1\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3359,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "0ad13bf181e9b8f54a55fec5221b96fb9cbee081ae173b8035a0c1fafe413930",
+          "model-events.jsonl": "71e42b5fd0387796cf66c843b29e8516d692adebddbaf1776643cb1a20775334",
+          "model-finished.tsv": "b79de237d5db27a4e54965423f3a6fbd876b47ea6b00e026031a3ab394b96c3d",
+          "parents.tsv": "10429a6fa6d832c87be07db60151a46b9cdd11486272d8e21a297c6e1ecd555f"
+        }
+      },
+      "occupancy": {
+        "before": 1795751128281766900,
+        "after": 1795751128449466200,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "bfa3e79a1605343dbee6949e6c6825991431802f5536124c3692b273257c6bf5",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "a1acbd0d10dd11ced52a51a3b48b418ee6b2f7cab56042ff414c4809f0708d25",
+        "backing.bin.model.tsv": "342485ece0b8de08f18dc75d71ee12eb4f6e16680ade8fb473890a72336223a6",
+        "backing.bin.read.tsv": "7a7457190f7fef2d1121fc6e914b51dc0a08d211f1d545e373a5121ed2ff483f",
+        "backing.bin.volume.tsv": "6be97f928dbb8db825ce9177db4c5f08ffb7108b862f0271673197c4e1a2fea8",
+        "buffer-classes.tsv": "59ca08e88182e3a54826162261bcb1dbd714100ac3b23f332130a0db90ab449d",
+        "copy-and-eligibility.tsv": "fffb181cab1a3af29acdfb31451900fb9b0221b28ab64f04840210ae73d10606",
+        "gpu-consume.tsv": "0cb6e213138e4a8e9e1faff5ff5462f278980a2c3b958e7352a5c40c828f4f86",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "787959a76b587a7c7f5a0ca1025c07208bd8934b8b533c9cb6fb7f49c4a4fabc",
+        "lifetime.tsv": "a9928511bab44652b2383035975a29266437a3c80a6c8c50f0129d10cc023516",
+        "memory.tsv": "e54176ad4d84c108c7e770f44262df9156d676cd36d0df0121c52ff81e0d244c",
+        "metrics.tsv": "e0a64812f1799c21c8c27f4e076366507ac8e57dee981a55f5ff7891760e7c96",
+        "model-bindings.tsv": "0ad13bf181e9b8f54a55fec5221b96fb9cbee081ae173b8035a0c1fafe413930",
+        "model-finished.tsv": "b79de237d5db27a4e54965423f3a6fbd876b47ea6b00e026031a3ab394b96c3d",
+        "publication.tsv": "7a3010e8a17de472883580e88501b41513344ec3b7a2e0febdbe6c83db70dd90",
+        "reclaim.tsv": "bad98579f973bb7ef1cf583efbdb2dceb798bc0ea0701466dd691a9830f7d130",
+        "results.tsv": "927df28c73c8b9db3b3e95f2ae21b2f1ebe5d3c38219f768a526e7b5b4135f9b",
+        "worker.tsv": "c40212ed21dd289f451a4c00621b4cd8491e0e0ce2e347deb05c7c32425c23e4"
+      }
+    },
+    "ssd-1c-1": {
+      "gpu_pid": 22464,
+      "gpu_qpc_ns": [
+        1334737269674400,
+        1334737384930000
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1",
+        "1",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 10584,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-1"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 3383700,
+        "gpu_first_chain_start_to_last_finish_ns": 3091136,
+        "host_reqs_per_s": 2364.275792771227,
+        "gpu_reqs_per_s": 2588.0453011449513,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 2068300,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-1\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "ba07dfbe441530fd622be18733f38f5d1decc73223c0836444b0f5d4f31db9a9",
+          "model-events.jsonl": "df7d5b1fc2d3a5742b5b20fb968c140ef27244f8773daec1d5fbd63ba53cc780",
+          "model-finished.tsv": "93574c880f67e6196c0f68d217482db9260c447562ae99a7e75a5c6f2043568f",
+          "parents.tsv": "930c249c8742d8bb166fef2b0c15fcb0c49e90be7fc715f1077a959619540bc8"
+        }
+      },
+      "occupancy": {
+        "before": 1795751129415215200,
+        "after": 1795751129529745900,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "471d164fcd58eca495462acdbb828f514bc9d6252b75a234a53270dd5d03c5bb",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "9f41c64df27392804019e4fdf6adb10d348ab926b47fdbfe46165af3d5574e7b",
+        "backing.bin.model.tsv": "68d8125349064bea3ad97b122cab765a6f8c297d4cf42b3d8bfa265e51d9ac47",
+        "backing.bin.read.tsv": "5b28df633707a386fa35a0b4df57cffd61037824bfa6c3750b95e30f4d14a6cd",
+        "backing.bin.volume.tsv": "3c9a64f1d28b700cb71e233632bd320dfe43131eba59ebdec0baebc63adb692c",
+        "buffer-classes.tsv": "137c19d939a5bb5debba40dbbcb6634945811c67fddcf341e7925a7c0e7c5cda",
+        "copy-and-eligibility.tsv": "c7a9dc9a20359e68ca8b079c428f52d6249360c8caa45485214ad83b7cf6422e",
+        "gpu-consume.tsv": "8463fc84a8a2bb419a704b270111941a8a4e5758b2d5b4ffdff8c80c3f27a735",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "ba737b7ba83760b004229276ca78643051d77741c7062756fcb6af74291fd73a",
+        "lifetime.tsv": "d50438c848cb8fdecefc6e892767c6c44c951628da260c5d6facec053bd703a6",
+        "memory.tsv": "f316e606388f2ae64ba0968ee270a23a3a6950514cedc30a4effcf7de5a90da8",
+        "metrics.tsv": "451bc3a84186b03bdbfd67a7261677057801e11da08cd3eb64afab0634add804",
+        "model-bindings.tsv": "ba07dfbe441530fd622be18733f38f5d1decc73223c0836444b0f5d4f31db9a9",
+        "model-finished.tsv": "93574c880f67e6196c0f68d217482db9260c447562ae99a7e75a5c6f2043568f",
+        "publication.tsv": "f64d2b91ec87b97ce64128e457ac9450b1cb58e59333b7fe012d96b10c5881b3",
+        "reclaim.tsv": "4a3d8cde032f61bb093c0fa610d7007f0cfff0deb76cca68241f01d83934f110",
+        "results.tsv": "f3a99e6c74c64cdb89d33e894c283083cef3d6597c07b5ce4cd6a1772c0af822",
+        "worker.tsv": "12b2f0f090429cc3635f547868c9edb02099e522c831bb05dde6e4bd2aba5bef"
+      }
+    },
+    "ram-16c-1": {
+      "gpu_pid": 37768,
+      "gpu_qpc_ns": [
+        1334738348138000,
+        1334738461411800
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1",
+        "16",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 38676,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-1",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-1"
+      ],
+      "sources": {
+        "cache": 120,
+        "nand": 8
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 10618500,
+        "gpu_first_chain_start_to_last_finish_ns": 10358112,
+        "host_reqs_per_s": 12054.433300371993,
+        "gpu_reqs_per_s": 12357.464371885533,
+        "physical_action_count": 136,
+        "physical_action_bytes": 73216,
+        "physical_service_union_ns": 540100,
+        "request_peak": 16,
+        "working_request_attempts": 115,
+        "working_leases": 115,
+        "underlying_working_allocations": 115,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 358,
+        "memory_log_sha256": "7c063d463a5f4f1fb2f5a3fdf01fcd082f1ed98925007f0f15288cc20cf016e9"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3359,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-1",
+        "offline_sha256": {
+          "model-bindings.tsv": "7ffdf7e87e07c870ab902fcbf7a7ed1bb7b442c71c427a6c76b6e586a04d28ed",
+          "model-events.jsonl": "177300612c328913d0d64b6805642d7598372a7146dc08e58b0ee3ebc0d4a671",
+          "model-finished.tsv": "a15e933005af136e28e69683e9723a2938aa4c8de8e61a15cea1205b8686a361",
+          "parents.tsv": "7f9a19e803fca646c3ebf813609f7c24bbc60f888c65b3b9f565eb82269dcb8c"
+        }
+      },
+      "occupancy": {
+        "before": 1795751130491636500,
+        "after": 1795751130607503500,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "69d9a96a1b72a231bf5618c8bdd5a07e1002a08c01e385ad06b0f9274adde64e",
+        "backing.bin.io.tsv": "0f6ef6b2910d86c1464f70e3a71cd9d3729419e3af69c617b71d62438f32d970",
+        "backing.bin.memory.tsv": "7c063d463a5f4f1fb2f5a3fdf01fcd082f1ed98925007f0f15288cc20cf016e9",
+        "backing.bin.model.tsv": "4408979c0ba7ad14d0d39a86ee992054f6dce4c01704470431c89699cad810b7",
+        "backing.bin.read.tsv": "0414df0a68443921b33c764d88793c082f10f1b1e64eff352f9351470217e202",
+        "buffer-classes.tsv": "75d11ca228e7c5f5adf9d289162e5710fcbcef7b3d60802199dd33c8c654104d",
+        "copy-and-eligibility.tsv": "d0f2bbfc5a09fb416d92d61468bcc1187585d2f1dd56aa5de6e9f7461c7167e1",
+        "gpu-consume.tsv": "13f9ef30e70d4f8804fa78304caf603280686fba64c5ce50fe264100ed230a26",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "bea98784e2f681b42ddc2e8f46ed2cbeb4b9b568014792230bd968245260b661",
+        "lifetime.tsv": "bc30c8bbb21bf41020893faf95cceca7a92424eeb6124e904d791f1b10974db3",
+        "memory.tsv": "1b082c0e038c633d8ab61261feccfa8355bcc31ab7eabe4e179de26f3d3cce4f",
+        "metrics.tsv": "bf61224b70b7213039f97ae5e58b3dc084f0a242e1e8a81e97cc2badb1f9f0b6",
+        "model-bindings.tsv": "7ffdf7e87e07c870ab902fcbf7a7ed1bb7b442c71c427a6c76b6e586a04d28ed",
+        "model-finished.tsv": "a15e933005af136e28e69683e9723a2938aa4c8de8e61a15cea1205b8686a361",
+        "publication.tsv": "b1c89c1bc48d30432b0177145fedcf27b286df3615c071b7b8a47e1d52e688fe",
+        "reclaim.tsv": "cea3b5b2827f033c70a49ae72848aec34bfe67a282945291befb75d27805fb2f",
+        "results.tsv": "85ec259ac225090b76ddcc011717094d96f1c10a52d827fe984ba9d8fb2e6153",
+        "worker.tsv": "4f94ed7d932408a6157b35d5bdc1db7d66c2fbd3582b43904ffcdbd1dc1147df"
+      }
+    },
+    "ssd-1c-2": {
+      "gpu_pid": 11320,
+      "gpu_qpc_ns": [
+        1334739391848600,
+        1334739501499300
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2",
+        "1",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 21704,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-2"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 3263900,
+        "gpu_first_chain_start_to_last_finish_ns": 2898976,
+        "host_reqs_per_s": 2451.0554857685593,
+        "gpu_reqs_per_s": 2759.5951122051374,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 1965600,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-2\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "90ce3b557b6ab23470bc955b4fd6b320cd25f74beceb9c3b08d13067c6b99691",
+          "model-events.jsonl": "757f194774033203adf39e4338e9c84c6695e81c47c0156022bf1f8831cec516",
+          "model-finished.tsv": "3baa9c5643004a437676e7a999937ac1a46f9504feecdd0e0e8e961f4ad1e97f",
+          "parents.tsv": "9d8f19e83a596af7630efa6cb8c53cf9cfc5094101ea422373bb3e39079391ab"
+        }
+      },
+      "occupancy": {
+        "before": 1795751131535792400,
+        "after": 1795751131647822800,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "2098ec6e0e3c3a40fa9710140788aa9c57180fc02edc6a6ac901c20bf01554e2",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "8f5fce329b6e6358683911b38d5ee3835f86fa0539a13880fcfd915b1e009471",
+        "backing.bin.model.tsv": "0d1ab89b4557ef4cc868cad488e75c30bc1f8c50f78859ddedb7195c6e423f4e",
+        "backing.bin.read.tsv": "8aa55bf7a186c9a1bf94b57ceb661a60c8d54b3e33c1616d1e90b7bbc6cb0e5c",
+        "backing.bin.volume.tsv": "f1f7a34fcc5a88757fdeacb22c749b6fbae8bfa9439d005a9e64197e3a57b3d8",
+        "buffer-classes.tsv": "137c19d939a5bb5debba40dbbcb6634945811c67fddcf341e7925a7c0e7c5cda",
+        "copy-and-eligibility.tsv": "8f0c108255f110d34b96573d0b4eeed35e43c0594dc9a9785957a8d34fe06436",
+        "gpu-consume.tsv": "db4970c4d437771ff38febdf6c5704455be56323a0d728519eb845ac65dc1748",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "c1daa7d48fe80aa8b18c3b884ea6bd31d931908240b9f02cdabc98baf6e56131",
+        "lifetime.tsv": "4da1fc797c8ec63ee2a7de73ef5b674a41263b76f8dba327d64ef1299863af0e",
+        "memory.tsv": "bfaade9db0ddf31ba0af35afab9012311c8c516e657bd617c1ef35a53e35a350",
+        "metrics.tsv": "e5d9ed656fd96cfdca4daf5f1d01e7738ff6ba8c5477d3fba0e5078b3bc08b5d",
+        "model-bindings.tsv": "90ce3b557b6ab23470bc955b4fd6b320cd25f74beceb9c3b08d13067c6b99691",
+        "model-finished.tsv": "3baa9c5643004a437676e7a999937ac1a46f9504feecdd0e0e8e961f4ad1e97f",
+        "publication.tsv": "8cf410a53ea1243c6e8e85bbe0688f4097d7c6fa86f7baca0889ea1e1e16fe1b",
+        "reclaim.tsv": "3f8b234f21133e15d3ea19e1fd549dc25bfdb96739034fdc4130e8a039dfde45",
+        "results.tsv": "65d878b68e0e94c89fd3dffec8b7eff027859662826ca84f935db4e9f93c9ad1",
+        "worker.tsv": "0e1d18405ce2844ad053f45f98bf3abb2137f126ec8b038043b86479f773271a"
+      }
+    },
+    "ram-16c-2": {
+      "gpu_pid": 44516,
+      "gpu_qpc_ns": [
+        1334740409967000,
+        1334740521414500
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2",
+        "16",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 14052,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-2"
+      ],
+      "sources": {
+        "cache": 120,
+        "nand": 8
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 10400800,
+        "gpu_first_chain_start_to_last_finish_ns": 10199520,
+        "host_reqs_per_s": 12306.745634951158,
+        "gpu_reqs_per_s": 12549.610177733854,
+        "physical_action_count": 136,
+        "physical_action_bytes": 73216,
+        "physical_service_union_ns": 507800,
+        "request_peak": 16,
+        "working_request_attempts": 116,
+        "working_leases": 116,
+        "underlying_working_allocations": 116,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 360,
+        "memory_log_sha256": "a1f6b24069370e03454deb8ea7ff069b46b9186e7511f39c1ab21982df6c0131"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3359,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "611aa4da36e775aed978eb6007ed61ca185c84862e93d54a9c7dfb928f589ecc",
+          "model-events.jsonl": "637bba5159ccf529c097bf03ea1b5fb5539e2e54867e62913b4f0a5fe4bb8d68",
+          "model-finished.tsv": "134a099772d31c58459cf234f9aeedb3787085636c2b9bf2cda7d2defecf5d1e",
+          "parents.tsv": "ef00b1bcfa434578cf8302da6c93072506bd7506f4d37c750d3a898d15689143"
+        }
+      },
+      "occupancy": {
+        "before": 1795751132549154700,
+        "after": 1795751132660474900,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "9d95817b176bed7f1a1d3f517a5b601fb80735e89787945cd91f57e70fe641d2",
+        "backing.bin.io.tsv": "4e4b04184df0d04a1aa6fb6f226bfb619a971baed74e33056d4d9ebcdf18825d",
+        "backing.bin.memory.tsv": "a1f6b24069370e03454deb8ea7ff069b46b9186e7511f39c1ab21982df6c0131",
+        "backing.bin.model.tsv": "710c6b19d973f1537bf5a74c94bcab87a889d069a8386e36f96d766af209ad6a",
+        "backing.bin.read.tsv": "1f391f8cd50408ef8c25d70307e1ba0e85a8931f6235faa8e60ca313fa271932",
+        "buffer-classes.tsv": "c2390801353407aca310507a0999004a4c995023f89c98902bef1bcfacbd9933",
+        "copy-and-eligibility.tsv": "9258df1afc20c37a96362d0d40e900c0f01c0fe0d42a7389e3f6ab68dd3b6ed3",
+        "gpu-consume.tsv": "79887301bb0eaceafaae9bd059584641f5000c8e26e2d283955398d27a935077",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "8f64d4feb89a4754cec628eff96612e679286b8b54d502cae89cef72dc50643a",
+        "lifetime.tsv": "65b9bbcfa7ffee8bb8661612f7d89cc13dfb6bcffe2e94ef7a23605c6b8b3c9e",
+        "memory.tsv": "0cecddd2488688855a2e2fa2d1af79487ef8a755dbc7dbcbf9cb4d8086fd3c8a",
+        "metrics.tsv": "b1add3cf5c6987377e3854250b49e9fdb9414103766c2cc63d0c356ab7821984",
+        "model-bindings.tsv": "611aa4da36e775aed978eb6007ed61ca185c84862e93d54a9c7dfb928f589ecc",
+        "model-finished.tsv": "134a099772d31c58459cf234f9aeedb3787085636c2b9bf2cda7d2defecf5d1e",
+        "publication.tsv": "82e47f52ddf03d5982a3fbd4ae9a3cb14dc87a589d4a18e4faaa975ac5298f4a",
+        "reclaim.tsv": "8241453c9cc8a7632314424c4762c99c5000cd0aefcd6d1ad0b903e2115bfa4d",
+        "results.tsv": "a8c9abc83d2219f607b0c096e2c5d7240a7fbe9fd50e8dc5609bd0064d56e78c",
+        "worker.tsv": "ea32199961452129d2138776a8af132a672f4ae67adde509ac5afba9f3cb1d25"
+      }
+    },
+    "ram-1c-2": {
+      "gpu_pid": 27964,
+      "gpu_qpc_ns": [
+        1334741439929600,
+        1334741540878300
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2",
+        "1",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 31152,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-2"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 1316300,
+        "gpu_first_chain_start_to_last_finish_ns": 1042976,
+        "host_reqs_per_s": 6077.641874952518,
+        "gpu_reqs_per_s": 7670.358665971221,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 70600,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 198,
+        "memory_log_sha256": "36025e5c648a4dbe1f528966e16b099c578f1f31b7921e222d9a0c2352a6c2a7"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "6e4f1a4f29387d9aeb9982d98ff66ecb73ee2127006c86dc0f088f24918484a8",
+          "model-events.jsonl": "c53e0fda21d12687b22201cf953c5dfc19045229785b1e3f3caf9a032e7159f7",
+          "model-finished.tsv": "c3fd47673876a72f92e0878d6375e79917e87fe26a563efda83286831b21849b",
+          "parents.tsv": "58efe8b74947409eef1f1ea60aaa855a49e8c9073680f8d7bef358083399a612"
+        }
+      },
+      "occupancy": {
+        "before": 1795751133576183400,
+        "after": 1795751133687237400,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "4a4a0f74b52e0e8b177221e0c0988ec2706e2c5320547ca30c2cdc2119b815a8",
+        "backing.bin.io.tsv": "cb76ed5b38fd76b026978aa1b816c76684cfe96116661cc46f18bdda9af283d0",
+        "backing.bin.memory.tsv": "36025e5c648a4dbe1f528966e16b099c578f1f31b7921e222d9a0c2352a6c2a7",
+        "backing.bin.model.tsv": "375baff81af590d751202e123bb3a4c85a46d9495da8a36549b3f463f27351aa",
+        "backing.bin.read.tsv": "9c12a6e8d96cac18f055f1587944564a5d8101fbc07fe575b54c6eb20a45e380",
+        "buffer-classes.tsv": "1dd3d7d010900de043ec0751a4aebcaf8917fc5ad4720cffb27d074a91573488",
+        "copy-and-eligibility.tsv": "31df23a4a94ab07720078e70c3391989d63aacaf165d4303f1049bcfc1e0dbd5",
+        "gpu-consume.tsv": "fe549cf0fa9b57da672f7377e0911c6cd9f39783934cd24c8839660ffeeec619",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "3be84b618a5b2a76acd5f5c23188fa8c6973acf39c64cc985318debe544f34c4",
+        "lifetime.tsv": "b0c4b8d49d17b7b7e68b202f0fe3ffb3f2ac1dbb89bc36d0349822f0a228f8e3",
+        "memory.tsv": "8564db292e729b119a65d37bfba67af2233f83b3503aec7d3b07c5f97c540a27",
+        "metrics.tsv": "67fbba33c59308d3dbd65b1d20213175722d36f872435851fccc32124144abd7",
+        "model-bindings.tsv": "6e4f1a4f29387d9aeb9982d98ff66ecb73ee2127006c86dc0f088f24918484a8",
+        "model-finished.tsv": "c3fd47673876a72f92e0878d6375e79917e87fe26a563efda83286831b21849b",
+        "publication.tsv": "6e74367e69db87fef0879a5b1f13cf1209307556e87cdeedae194a0142fd9c13",
+        "reclaim.tsv": "8aa2104059186d5c2cc2b90ac8d576f393cc20f5b4722252bf38d36e816d54fd",
+        "results.tsv": "915f912ded1ad158d5345cc642df1bcc099c72185094ecd2f2cd262c292386ee",
+        "worker.tsv": "a994d511cced3c517594e7b413661aa96ba2a4cc9126d1d1723e26249d739eaf"
+      }
+    },
+    "ssd-16c-2": {
+      "gpu_pid": 14376,
+      "gpu_qpc_ns": [
+        1334742489801000,
+        1334742612175500
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2",
+        "16",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 11384,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-2"
+      ],
+      "sources": {
+        "nand": 8,
+        "cache": 120
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 14375400,
+        "gpu_first_chain_start_to_last_finish_ns": 14009024,
+        "host_reqs_per_s": 8904.100059824423,
+        "gpu_reqs_per_s": 9136.96771452458,
+        "physical_action_count": 136,
+        "physical_action_bytes": 557056,
+        "physical_service_union_ns": 10165600,
+        "request_peak": 16,
+        "working_request_attempts": 3,
+        "working_leases": 3,
+        "underlying_working_allocations": 3,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-2\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3357,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-2",
+        "offline_sha256": {
+          "model-bindings.tsv": "6c258fbe2fe6fc810c45b4bc26ecd47f83e7ce1c76d3695302ce214b2182e8d6",
+          "model-events.jsonl": "ac79895eeb8a7367d16f26c57bb9a0caab7d30b3653e27de7b2f739438619831",
+          "model-finished.tsv": "7b625b7e1073759401c6e9a36a863f28d8829f224b37b8343ae5d548cb6f4a6b",
+          "parents.tsv": "4c0fad86a691d8bfe54128a50f826ae15b640e894f0e9a32456be00d6341e90e"
+        }
+      },
+      "occupancy": {
+        "before": 1795751134625679200,
+        "after": 1795751134756918000,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "9280ad19a7045a48f1b4c46f5eb4082f78daeb0059a723864bf04fa1868a7026",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "af0dad18204911216cc89bfa5015b2f065da4e94d33225f769a02b950d864ce7",
+        "backing.bin.model.tsv": "cf2350f965912db8b492c007738ed1d7dc14d5dab6bffac963ef14d9e130ab26",
+        "backing.bin.read.tsv": "b700c72c88326b672aa67e71f38ebcb25565bab4709afd100a568224f0b3d031",
+        "backing.bin.volume.tsv": "fc7afca5eef715d94c4bbe8706a27a2d063f798c992bbd9d64f16c59f5862e76",
+        "buffer-classes.tsv": "ffe577ad278dea069b6956dc19cdce7d424c2491e96d0e8d43547448305d8fb8",
+        "copy-and-eligibility.tsv": "94544307684ebe1ead1f468c61af84490abd18bea80621d0bda1b5a561febf2c",
+        "gpu-consume.tsv": "fc169cbed9533652d5a21431973fb0588ad10140c42b8a3f997695e0773d6354",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "72c2d15fe5473fa99c15fe18b3721e2c05924b013d24981a55aedbf28718d903",
+        "lifetime.tsv": "8f189c4619c8d1ca2f7bbfb0a40ae43cbf3a35422df5e657b143ed4a3357a07f",
+        "memory.tsv": "0c3ddc86ba6d34006728aadda286a9ac8515cc3f6fed662266ea54bf124e0167",
+        "metrics.tsv": "baf39fdedf1ec65dd43eda9125dc0440d84f21d8a784d019413d9047b4dd8874",
+        "model-bindings.tsv": "6c258fbe2fe6fc810c45b4bc26ecd47f83e7ce1c76d3695302ce214b2182e8d6",
+        "model-finished.tsv": "7b625b7e1073759401c6e9a36a863f28d8829f224b37b8343ae5d548cb6f4a6b",
+        "publication.tsv": "6aa66ec64c5c87949ea27aa8bfc9f7951b97f6a2cd12bc6517262a84b3d3dcbf",
+        "reclaim.tsv": "6658a98ba4def7d7e47cbbafc61a14baeb331481b00b1b6da399df4816b3b3bd",
+        "results.tsv": "8f512961f5a5447f7176ca69b88c8b16f90622422fb6bafe5e60ed67f2334ed5",
+        "worker.tsv": "0dd76dd36c25545df0176e802369cfc66782bff5ede6273e1f35cde99fca8b33"
+      }
+    },
+    "ram-16c-3": {
+      "gpu_pid": 34532,
+      "gpu_qpc_ns": [
+        1334743518408000,
+        1334743632412600
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3",
+        "16",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 11980,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-16c-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-3"
+      ],
+      "sources": {
+        "nand": 8,
+        "cache": 120
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 10085900,
+        "gpu_first_chain_start_to_last_finish_ns": 9882912,
+        "host_reqs_per_s": 12690.984443629224,
+        "gpu_reqs_per_s": 12951.648259136578,
+        "physical_action_count": 136,
+        "physical_action_bytes": 73216,
+        "physical_service_union_ns": 508100,
+        "request_peak": 16,
+        "working_request_attempts": 115,
+        "working_leases": 115,
+        "underlying_working_allocations": 115,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 354,
+        "memory_log_sha256": "4542433a0efcc11a3d860f11f490960ccb977341ffadf1a958551cbc3c273acf"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3364,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-16c-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "7d9d2348191352a865eb9ff7667cd07baf676555a858d27757f8706e5ef8bec9",
+          "model-events.jsonl": "9d5bfbf269999891d29fe48a5eddf4a31381452dad3d59c1f670daa84882579e",
+          "model-finished.tsv": "2d904fe916d265e64c4f87e57c48656b8c6b879b1c22cb89c3e8a96fb93e86ac",
+          "parents.tsv": "6a27f5ee0464238c1463843a75e0c936ddd754f860d3efd077d4f56abb9222e2"
+        }
+      },
+      "occupancy": {
+        "before": 1795751135663140700,
+        "after": 1795751135768586300,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "0f80b10e39d2255d185086a5e049fa7bf8a05aa7dc4f5cea84ec9084ae4d5e94",
+        "backing.bin.io.tsv": "d84c89779003da9e33fb78da2b4a465d830a137b2cd8d40a270a688faa797376",
+        "backing.bin.memory.tsv": "4542433a0efcc11a3d860f11f490960ccb977341ffadf1a958551cbc3c273acf",
+        "backing.bin.model.tsv": "6a89591b827e49b8c194ab75def50b903291024e5879e121ac02ba9745815319",
+        "backing.bin.read.tsv": "d62e1ea3fdfc8a27be1bafc5b0756234f94b4c359ba884ea3cd606b053913c82",
+        "buffer-classes.tsv": "75d11ca228e7c5f5adf9d289162e5710fcbcef7b3d60802199dd33c8c654104d",
+        "copy-and-eligibility.tsv": "cfa96713881ce8ba6272df00e6b529304fa4c2472f0f53bafea609c086bf5c20",
+        "gpu-consume.tsv": "f749c3b64ec3e3fb37631f347c2197735ad7e434f6d15e7587175d4bc15ab253",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "814f09fe14275008babfee70a95d3bc3215be37536f014182ed4779c5f298bcd",
+        "lifetime.tsv": "a952c73a42c2adec1cf059a4aac73955e0e9444fc3bf6fbe0409b1fc7010ae39",
+        "memory.tsv": "24e521ebefaf4e4782a3da8b8d3b06d3927a83d31a897cd9bfc0d20181c3415f",
+        "metrics.tsv": "b5dceecb4480a62df9b1393c78119c8cc7c8eb8b0efac52bf4202c2b83465efb",
+        "model-bindings.tsv": "7d9d2348191352a865eb9ff7667cd07baf676555a858d27757f8706e5ef8bec9",
+        "model-finished.tsv": "2d904fe916d265e64c4f87e57c48656b8c6b879b1c22cb89c3e8a96fb93e86ac",
+        "publication.tsv": "483217c80ee612bc55ac99dd4bd0e14da6d9bed7fe9cb6ad2b0825ac1ddad598",
+        "reclaim.tsv": "0ad8c74c11a80b594b467ab60a4464331c81b8b2020426980fdcb04451ea0f2b",
+        "results.tsv": "17609b86ef21e8a49413766d43f46ed535c8968c9c650a28dec81571131b8b72",
+        "worker.tsv": "ea13442348a649ebf2356ad476d545be67d6a030bd0a6f83fa2efff7f6801b4c"
+      }
+    },
+    "ssd-1c-3": {
+      "gpu_pid": 44708,
+      "gpu_qpc_ns": [
+        1334744568725600,
+        1334744684170100
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3",
+        "1",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 18116,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-3"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 3497300,
+        "gpu_first_chain_start_to_last_finish_ns": 3198688,
+        "host_reqs_per_s": 2287.478912303777,
+        "gpu_reqs_per_s": 2501.0254204223734,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 2266100,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-1c-3\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-1c-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "b19c5312ed7a7ae0f33ca5c06dc56d37ffa14d6baf75a68c63e442630ba686c9",
+          "model-events.jsonl": "5f2943d4246723bd3d1c3fb39dd370f87f5d1dcdce21067c42072dc3ab7369fb",
+          "model-finished.tsv": "48a9285cfaffb4fbe69451ac62f5ef9b8da46802528de807f76e7db605d979d4",
+          "parents.tsv": "73f936087219d262be523bd4c352a132ad117de6ec4aed7e4a57dd1249a634f3"
+        }
+      },
+      "occupancy": {
+        "before": 1795751136712379800,
+        "after": 1795751136831015100,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "f8eb49a7193c94539538a34217981228ee1cf8109c06fb3deeeb3c7f14869377",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "dad38fc9800532e965db7cd59bae9f53441fb31a377403179f8bcb65d7d2d103",
+        "backing.bin.model.tsv": "244d766be488b860815cd12f184c891568196944cac9312a8f1cb0b11e5ff3bb",
+        "backing.bin.read.tsv": "bb8dcb36daaa1a8d84f7016d0381024a4c528b0b17461489c7992536b015d268",
+        "backing.bin.volume.tsv": "a2a3376a9fe2a413292f7747b8a3e6116b672a402d66301d334e8189d74d5580",
+        "buffer-classes.tsv": "137c19d939a5bb5debba40dbbcb6634945811c67fddcf341e7925a7c0e7c5cda",
+        "copy-and-eligibility.tsv": "b3068d3a7395cfda25782ba9dbaa1c7452db17f0f2a9a40893abb6f8fd3bf0c2",
+        "gpu-consume.tsv": "508df392a5ff33a075e0383a96c64015813c4ad037673543963717c99b9e2b12",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "77e5da55ebe4cdb862e66d26b5b0f277b475df8c5f90d743912ea92ada238c84",
+        "lifetime.tsv": "b94b1b9bc437d83065255da6c6027cc83080c969e14a30adba0d2540b9acd708",
+        "memory.tsv": "68433d1c5591f75ab4f9b9d58d1e057026c74be462e0c085e3c3e62cb180f40e",
+        "metrics.tsv": "5306001cd46a91859df1673309a31f0e25a19474a39aaae60a34e6ac30e5cb4e",
+        "model-bindings.tsv": "b19c5312ed7a7ae0f33ca5c06dc56d37ffa14d6baf75a68c63e442630ba686c9",
+        "model-finished.tsv": "48a9285cfaffb4fbe69451ac62f5ef9b8da46802528de807f76e7db605d979d4",
+        "publication.tsv": "cb0dd31cdd4d2ddc315940576ab0fbbc6bc01eaf70af5c37742046e60198cdcf",
+        "reclaim.tsv": "620960d4940de427a724355a44cc736ca4813363e9c113356425327fa2180bb4",
+        "results.tsv": "40e56ab4b257821dd02932bea255be23e62947f51cad85351c54f8d109ad0449",
+        "worker.tsv": "7aa924c3d776c308a3074496b73977ecdb8a9499215397bbfebe7f4fd4ff7bcb"
+      }
+    },
+    "ssd-16c-3": {
+      "gpu_pid": 8452,
+      "gpu_qpc_ns": [
+        1334745668608900,
+        1334745784621000
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3",
+        "16",
+        "8",
+        "0",
+        "physical-ssd",
+        "--wait-profile"
+      ],
+      "replay_pid": 22224,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-3"
+      ],
+      "sources": {
+        "nand": 8,
+        "cache": 120
+      },
+      "costs": {
+        "requests": 128,
+        "logical_bytes": 1024,
+        "host_launch_to_live_idle_ns": 12394700,
+        "gpu_first_chain_start_to_last_finish_ns": 12120608,
+        "host_reqs_per_s": 10326.994602531728,
+        "gpu_reqs_per_s": 10560.526336632618,
+        "physical_action_count": 136,
+        "physical_action_bytes": 557056,
+        "physical_service_union_ns": 6173200,
+        "request_peak": 16,
+        "working_request_attempts": 34,
+        "working_leases": 34,
+        "underlying_working_allocations": 34,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "file": "\\\\?\\E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ssd-16c-3\\backing.bin",
+        "file_id": "190284590138872066",
+        "volume": "\\\\?\\Volume{dd9de56f-973a-448d-8500-984a57ecf416}\\"
+      },
+      "model": {
+        "requests": 128,
+        "source_decisions": 128,
+        "model_event_count": 3358,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ssd-16c-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "c925f088c9184999b1fa04bae518da77d98fea242aa2482a07fe99c30e42643b",
+          "model-events.jsonl": "4141b4bb8d70fa93b32ed68767dea71c71f30b2880233beccf48ff0a98803e9b",
+          "model-finished.tsv": "ac7349540f3c4745ed5457ecafdc2528a035ff5842dc148b5c841b1f34bda3bb",
+          "parents.tsv": "49299966cb57b34f3d542622773705662695bf999b73dd61b7483bbcdf9a50f1"
+        }
+      },
+      "occupancy": {
+        "before": 1795751137801233600,
+        "after": 1795751137934349600,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "90d2fab6a4a574a8aa9568c6635eb2adb0d6974e32f639fb80f087fb6c1b8546",
+        "backing.bin": "da06e0f67dc94607f2d6ef47f15259f30e4a6b585d6bc741740a9d3d01b8215f",
+        "backing.bin.io.tsv": "d534510742379c76b3611541d6a0783f32e96bb489ee2015d0d45841445a2704",
+        "backing.bin.model.tsv": "6f16c1a9830070da96d790e50b9f778c8b96fcdc5666d27b792e29c08972b71d",
+        "backing.bin.read.tsv": "2b296d3fb723be11e52cf472c35d0ea5e660c50aec01650cd912c30caae19b7d",
+        "backing.bin.volume.tsv": "5a1b174b8a90738446c28d4dbc0bc37cf87236ea96f5b5906cea3f8862020ced",
+        "buffer-classes.tsv": "6ef9e09160b852eafd9e699d29af3e572cbd20f552d29bba0007d5c90093aa21",
+        "copy-and-eligibility.tsv": "c163a853dadfa425320a98e306ede2c239c330ed1f2cf2e0052ac1df35b118d1",
+        "gpu-consume.tsv": "bb8f72aee6060f7692b43512713fb9c1bbb737e26e440a3a7da031881daac984",
+        "gpu-steps.tsv": "30401e6fec9873a9a7bb2a7a157ed2a5f403eff69863c5b82101731eaa4e921d",
+        "grants.tsv": "799f27fbc6b391fc355f46aa72bbc83b88d4077c1deb39e8e83a97d5b3f50ce3",
+        "lifetime.tsv": "9eb5ff6e9c782986665df6363a3a7c40cd26ac3e18a4f642d3ca659faaabb4c3",
+        "memory.tsv": "817b1a165837a1b861352712651c2382b25f88f1a9fc94536e1929c1267582ac",
+        "metrics.tsv": "6350f6dba082d05c48540c27c1481a9411937aab34ff00338077fb3bf3de75b4",
+        "model-bindings.tsv": "c925f088c9184999b1fa04bae518da77d98fea242aa2482a07fe99c30e42643b",
+        "model-finished.tsv": "ac7349540f3c4745ed5457ecafdc2528a035ff5842dc148b5c841b1f34bda3bb",
+        "publication.tsv": "9f2cf488d87259f69a551a82a67ae69c90b550aaf873da68f910fe364d943922",
+        "reclaim.tsv": "4b78623ee6d64799584734c5495bfeba337947d6039adaeb353ff203b522961a",
+        "results.tsv": "2acaf16cd662cca00d97be6c4beecb07af210d75367784fead9ca2dca5501523",
+        "worker.tsv": "f0733c4e93b84d6d1703300f0d868d1ed659c31c7285638b8316a0edfe5f1bee"
+      }
+    },
+    "ram-1c-3": {
+      "gpu_pid": 30068,
+      "gpu_qpc_ns": [
+        1334746768113600,
+        1334746863474600
+      ],
+      "gpu_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_gpu_dependent_access.exe",
+        "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3",
+        "1",
+        "8",
+        "0",
+        "host-ram",
+        "--wait-profile"
+      ],
+      "replay_pid": 14040,
+      "replay_argv": [
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\build\\hbflab_dependent_replay.exe",
+        "--registered",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\ssd\\matrix-002\\ram-1c-3",
+        "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-3"
+      ],
+      "sources": {
+        "nand": 8
+      },
+      "costs": {
+        "requests": 8,
+        "logical_bytes": 64,
+        "host_launch_to_live_idle_ns": 1382600,
+        "gpu_first_chain_start_to_last_finish_ns": 1108352,
+        "host_reqs_per_s": 5786.199913207001,
+        "gpu_reqs_per_s": 7217.923547753782,
+        "physical_action_count": 16,
+        "physical_action_bytes": 65536,
+        "physical_service_union_ns": 63000,
+        "request_peak": 1,
+        "working_request_attempts": 8,
+        "working_leases": 8,
+        "underlying_working_allocations": 8,
+        "scratch_peak_bytes": 4096
+      },
+      "medium": {
+        "memory_events": 198,
+        "memory_log_sha256": "95138967b505f39f6540366b5c9eb1a7dbf9438222a11649dc3ad7ff5a5c8eca"
+      },
+      "model": {
+        "requests": 8,
+        "source_decisions": 8,
+        "model_event_count": 1797,
+        "projection_files": [
+          "model-bindings.tsv",
+          "model-finished.tsv",
+          "backing.bin.read.tsv/fixed"
+        ],
+        "onsite_full_core_events": false,
+        "replay": "E:\\SSD_Access\\experiments\\ram-ssd-dependent-waits-001\\replay-001\\ram-1c-3",
+        "offline_sha256": {
+          "model-bindings.tsv": "9fffdefd6d9ec7f3dac6ca7a14cafac212fa9244df2f4beecfad3d77b24e445e",
+          "model-events.jsonl": "3a1f573e3827ee4bf2c3cbd2451af776e56b4f7266810f40da23381d7c33d2bb",
+          "model-finished.tsv": "42b11fe88c65be4aa517282f3d4b25e04e6b4f77f1e006eb43099fb1340ac5a2",
+          "parents.tsv": "d3bd9d1de3348db11cf60a160015b89ec5f8e2bb40ecc27100ef258ef41b6b2c"
+        }
+      },
+      "occupancy": {
+        "before": 1795751138913527400,
+        "after": 1795751139011927800,
+        "active_process_observations": 1
+      },
+      "raw_sha256": {
+        "admitted.tsv": "acb977f23a0f333f2b7d5d1a4ca481835337aa44c4261ed4552af5882cb35c44",
+        "backing.bin.io.tsv": "cd90902b6f84acab1bef9cc3ab403a16e3e71ef8853775a0dfea2e845db48bc4",
+        "backing.bin.memory.tsv": "95138967b505f39f6540366b5c9eb1a7dbf9438222a11649dc3ad7ff5a5c8eca",
+        "backing.bin.model.tsv": "febf244efe030df5c00ae2776d059f13420401f0eea73596b5d56c25fe73f50d",
+        "backing.bin.read.tsv": "a9669077dead685cfe8138bb6e048f98cea74888a546b35ebfbc028b2a3742dd",
+        "buffer-classes.tsv": "1dd3d7d010900de043ec0751a4aebcaf8917fc5ad4720cffb27d074a91573488",
+        "copy-and-eligibility.tsv": "8352251ff64976087c7ebbfd21c5fc5bfaa665cc70f1b1b55ad256a660d0c7b2",
+        "gpu-consume.tsv": "debbf20f844fd6bb514649b4c3c3f3d8a9e59f51df53f32a6fa8003798d610bf",
+        "gpu-steps.tsv": "37506d1f544e298e0ec67af405e96094254e75c6f38ee417d219bbe7eb084a5d",
+        "grants.tsv": "0f3758254b109d0e9a32f7213e732316d69ca46f97bec08b286f33018bfab3fb",
+        "lifetime.tsv": "2b3f9e9e862ae3c89af01d5ff7f7f03ce185c63c726fcdacf3da08321f105520",
+        "memory.tsv": "dee0c853a8b56f2ce2e625728014207202554e6958027c9741cb1853fbbcc575",
+        "metrics.tsv": "1217300fc257e32384c2f02b6074bf27c739ab270f41a594044740fabdcd816b",
+        "model-bindings.tsv": "9fffdefd6d9ec7f3dac6ca7a14cafac212fa9244df2f4beecfad3d77b24e445e",
+        "model-finished.tsv": "42b11fe88c65be4aa517282f3d4b25e04e6b4f77f1e006eb43099fb1340ac5a2",
+        "publication.tsv": "19199636a86a7c8256cb7db1d6b6ca0556367b064816b0408d9ce0cb491b73fb",
+        "reclaim.tsv": "98c4ab41eedf39669023a83b7853018900bfa671f5566922e558912795f9f9d3",
+        "results.tsv": "e1ee6341a172ad393d6c356faa82d67644483728feb195b68d685c1b3be96f7f",
+        "worker.tsv": "437bb40d07fd1fcc43337f7925ee267c7c5a323102fafcf5d5b46c8b9dcd1f14"
+      }
+    }
+  },
+  "recovered_first_process": {
+    "outer_failure_pid": 17688,
+    "exit_code": 1,
+    "log_sha256": "489a3e4f3a16730cdb9f1e1bce1457b2f6e9433b3bfde4e82cda991343db98e5",
+    "original_gpu_pid": 35404,
+    "revalidation_pid": 36764,
+    "revalidation_sha256": "84da30a4285c0a59e5ae774265a4780b03ef17429c7730604158f5c66fb96768",
+    "harness_heads": [
+      "36ada23f40c11883e8384a914aadfa9a33421f63",
+      "10a8306d104e65fd01604752c0fb328d867e02f2"
+    ],
+    "cohort_index_sha256": "4def73124495d3b9b5f8c64ff4dee366d056f64ea2be6d877a4ff0e5b25b1dfd"
+  },
+  "statistics_recomputed": {
+    "samples": 12,
+    "groups": 4,
+    "regenerated_requests": 816,
+    "within_process_and_pooled_metrics": 32,
+    "independent_unpaired_contrasts": 184,
+    "tables": {
+      "actions.tsv": "71a827d50b2568becbbe044c34d17de1bf40e139003a6a8adf4001bff0363452",
+      "descriptive-differences.tsv": "739c738a62300bcf4aa51134ba5a2ae88a9534232a400cdc09222cd477cee4b2",
+      "first-action-by-position.tsv": "209dbbf036fb5a7b4854e23b8544c0f80111c6be51f37d6d1588ca95194c384d",
+      "group-process-values.tsv": "13b488d4d65217fa4950756e4dc3f6015f6cc4fbbc90047438629c914836755b",
+      "group-request-distributions.tsv": "aded7572b76eddc67e4d0de3ff7334339340c761a87580e454f0f9cd5a34b401",
+      "operation-distributions.tsv": "8b5fe4024b523df42017bdc19eb5783c4bf91cca9dd752383244974817cd487d",
+      "process-request-distributions.tsv": "be19b05913a5a3f95614fce4632bac20436aa1de1c790af86e281cf98105f4ff",
+      "process-values.tsv": "b0b2ec265d9b40b00c94e0c10e6324da8b616e84a087acdc14cf2f05d227c596",
+      "requests.tsv": "f15a015b8aa9c8138eac3c4959ac65b43a4b244cab3595e7081496170a7de8e7",
+      "source-distributions.tsv": "a8dcf323138eee6564d3fd30bf8481d8f4e55358eba32d5c081119556e7e6292"
+    }
+  },
+  "preaction": {
+    "parents": 816,
+    "means_sha256": "6bd6f85553db136beaa67e43669b7aeb1806f775c34d40371b257cfc0ddea7c9",
+    "per_process_tables": {
+      "ram-1c-1": "b3a00eb25cbf69339e905f0bb16defd1fc93299c217f9da69e79a0c42ef5fef4",
+      "ssd-16c-1": "39efe6c7bfd5e26f1a75ab58b2dfe7ef701a89ba0536a067b8e2696b4fd70916",
+      "ssd-1c-1": "77cead8bad3ff1974ba19c2e835cb87310331800d2e182bf56627c1f69abae4c",
+      "ram-16c-1": "e094848eb189696b7f8c7c718db675c8dfcfbc89762d5725cecd32845a8af07d",
+      "ssd-1c-2": "83285739d58aa34e55573b2a76ef2ffb6693bb5727d832b40c361eb918236c07",
+      "ram-16c-2": "e98de3ad064d0b521285546963613acbcbde16e9ffad0a2d7044442baf0b678c",
+      "ram-1c-2": "f3b1ffeeebb1fea440112b60b9cf2dd9b4716a934bba16cca85ac69dd119bb94",
+      "ssd-16c-2": "70871eb6d0f30b50a006722a8add4a4b7ad20097b11a327fc6bcc60d7a83bc99",
+      "ram-16c-3": "d3ea8ec98934f13a2d332ca5165cb69d37c26cefac014813eb8e03b143d1bd4a",
+      "ssd-1c-3": "6d798b385344433135e612f23facaf36ae36eb85b3df7d9004c0524868047f44",
+      "ssd-16c-3": "920a0dc9793b210fad246d94e3911d3267320602e3c80a322a2803b62ba53eba",
+      "ram-1c-3": "f1ecf5007e303f58e7f6e529390434be8f803b502ddcd7c4e7d132166a71ba57"
+    }
+  },
+  "inherited_preaction": {
+    "parents": 768,
+    "means_sha256": "be4bfab52ba0527781c383a47334d768e46254d297fefeeeb36d5f93f05a9ac1",
+    "per_process_tables": {
+      "ram-W-CHAIN-1": "8037e749548ded1e9d954c5cb8b9472282ad37383e1ba7a1e1dd71164d5c19d5",
+      "ssd-W-CHAIN-1": "c2719593c658705058215a60549ec29e24b33afd02f454e4615db7d147118ac6",
+      "ssd-W-CHAIN-2": "a457b2fa4d1c4ce9858747a2b0a7b89c1c17b1f04ba5bebcc779a5d63c58f77a",
+      "ram-W-CHAIN-2": "7ac6c294dadc6e5a871c8cd06f725a118002d8907e24e52a9d240399945df237",
+      "ram-W-CHAIN-3": "36847069d2794bb460bf39e270d8f1504284a6bae24597df4382a65f0fb3dedb",
+      "ssd-W-CHAIN-3": "3c529c04dec4757919991d2839e48b6b3747d43e014e45695bfc0d87a6029cc1"
+    }
+  },
+  "negative_controls": {
+    "missing actual GPU value file": "'gpu-steps'",
+    "wrong GPU step value": "actual GPU register, intermediate accumulator or next admission",
+    "wrong intermediate accumulator": "actual GPU register, intermediate accumulator or next admission",
+    "offered next address unchanged after data dependency": "actual GPU register, intermediate accumulator or next admission",
+    "duplicated request ticket": "duplicate identity ('producer', 'ticket')",
+    "wrong GPU clock domain": "clock domain changed",
+    "false arrival ordering": "reversed same-clock observations (1795750963855125248, 1795750963855126208, 1795750963855132704, 1795750963855133856, 1795750963855368768, 1795750963855381024, 0, 1795750963856232576)",
+    "premature ACK or wrong reuse generation": "returned slot/ACK generation",
+    "missing media terminal": "native terminal missing",
+    "changed extent binding": "source version or physical binding allocation_generation",
+    "changed payload/permission ordering": "reversed same-clock observations (1334571750575100, 1334571750891000, 1334571750898400, 1334571750948700, 1334571750954200, 1334571750954700, 1334571750964400, 1334571750997200, 1334571751062700, 1334571751106400, 1334571751108300, 0, 1334571751123900, 1334571751126400, 1334571751126700, 1334571751141700, 1334571752028000)",
+    "changed model permit Tick": "model clock or terminal",
+    "open resources at close": "live service resources",
+    "historical or copied process counted again": "copied process identity",
+    "missing independent process": "frozen series identity/order",
+    "copied replay from other medium": "replay registration differs"
+  }
+}

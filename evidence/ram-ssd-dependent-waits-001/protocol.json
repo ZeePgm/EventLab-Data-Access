@@ -1,0 +1,232 @@
+{
+  "id": "ram-ssd-dependent-waits-001",
+  "state": "FROZEN_BEFORE_FORMAL_DATA",
+  "release_report": "01381941ddf4a6bd6f50f0c95e63b88bc2295abf",
+  "r6_source": "717c317cf388b1bbbef0ebba7fedff6470483025",
+  "schedule": [
+    {
+      "id": "ram-1c-1",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 1,
+      "steps": 8,
+      "order": 1
+    },
+    {
+      "id": "ssd-16c-1",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 1,
+      "steps": 8,
+      "order": 2
+    },
+    {
+      "id": "ssd-1c-1",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 1,
+      "steps": 8,
+      "order": 3
+    },
+    {
+      "id": "ram-16c-1",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 1,
+      "steps": 8,
+      "order": 4
+    },
+    {
+      "id": "ssd-1c-2",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 2,
+      "steps": 8,
+      "order": 5
+    },
+    {
+      "id": "ram-16c-2",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 2,
+      "steps": 8,
+      "order": 6
+    },
+    {
+      "id": "ram-1c-2",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 2,
+      "steps": 8,
+      "order": 7
+    },
+    {
+      "id": "ssd-16c-2",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 2,
+      "steps": 8,
+      "order": 8
+    },
+    {
+      "id": "ram-16c-3",
+      "backend": "host-ram",
+      "chains": 16,
+      "rep": 3,
+      "steps": 8,
+      "order": 9
+    },
+    {
+      "id": "ssd-1c-3",
+      "backend": "physical-ssd",
+      "chains": 1,
+      "rep": 3,
+      "steps": 8,
+      "order": 10
+    },
+    {
+      "id": "ssd-16c-3",
+      "backend": "physical-ssd",
+      "chains": 16,
+      "rep": 3,
+      "steps": 8,
+      "order": 11
+    },
+    {
+      "id": "ram-1c-3",
+      "backend": "host-ram",
+      "chains": 1,
+      "rep": 3,
+      "steps": 8,
+      "order": 12
+    }
+  ],
+  "design": "Three independent fresh processes per medium and chain count; descriptive distributions. The order is interleaved for time drift. No paired estimand, hypothesis test or optional extra sample.",
+  "normal": {
+    "warmups": 0,
+    "launches_per_process": 1,
+    "steps": 8,
+    "delay_us": 0,
+    "profile": "--wait-profile",
+    "gpu": "GPU-1db35d10-e07d-84ba-3646-9c7be020f183",
+    "driver": "616.56",
+    "compute_capability": "12.0",
+    "cuda_root": "D:/HBF-Sim/HBFLab/tools/cuda-13.0.2-m0",
+    "cuda_arch": "120-real",
+    "ptx": "compute_120",
+    "fixture": "E:\\SSD_Access\\experiments\\ram-r0-20261126\\fixtures\\fixture-007\\F-CHAIN\\base.bin",
+    "fixture_sha256": "425bf4b82b78d139e6efb3cc852b245d3948c0505bb60c2ef9106599f2bf6009",
+    "input_bytes": 32768,
+    "chains_begin": "producer index, fixture record stride 64, {next,value} little-endian 2xuint32, head next=(index+80)%512",
+    "accumulator": "initial 2166136261 xor chain; acc=((acc xor value)*16777619+next) modulo 2^32",
+    "geometry": [
+      1,
+      1,
+      2,
+      4,
+      4,
+      1
+    ],
+    "scale": 1,
+    "timing_ps": {
+      "sense": 100000,
+      "program": 500000,
+      "erase": 1000000,
+      "cache_access": 100,
+      "read_window": 10000
+    },
+    "region_pages": [
+      8,
+      8,
+      9,
+      4,
+      2
+    ],
+    "store_workers": 1,
+    "jobs_buffers_working_limits": [
+      9,
+      9,
+      9
+    ],
+    "producer_slots": 16,
+    "result_slots": 16,
+    "mapped_result_page_bytes": 4096,
+    "ram_limit_bytes": 126976,
+    "native_page_bytes": 4096,
+    "registration": "Eight initialized pages in a fresh store/model; original GPU address is a 0xff decoy. Registration, final D2H and CPU validation outside service.",
+    "ssd": "Predator SSD GM7 1TB E: NTFS NVMe volume dd9de56f-973a-448d-8500-984a57ecf416; CREATE_NEW exclusive FILE_FLAG_NO_BUFFERING|FILE_FLAG_OVERLAPPED and no new flush. Device and OS caches uncontrolled.",
+    "minimums": {
+      "host_bytes": 2147483648,
+      "disk_bytes": 8589934592,
+      "gpu_free_mib": 1024
+    },
+    "per_case_timeout_s": 120,
+    "child_terminal_timeout_s": 30,
+    "parallel_gpu_processes": 1
+  },
+  "reuse": "R6 six normal 16x8 rows are diagnostic only; four scalar GPU timestamps and final chain accumulators do not expose individual returned values or intermediate accumulators. R5/R7 provide content and counterfactual correctness, while paused/fault/full-audit or other clients are outside the timing matrix. No historical pair formation.",
+  "clocks": {
+    "Host owner/worker": "C++ steady_clock (Windows QPC), ns since steady-clock epoch",
+    "GPU": "GPU globaltimer ns, per-chain kernel entry/exit and per-step wanted/consume in device domain",
+    "model": "core Tick ps; replay each own immutable ordered admission stream",
+    "process": "Python perf_counter_ns QPC per Popen/wait only. UTC wall timestamps only for process chronology."
+  },
+  "metrics": {
+    "host_wall": "kernel_wall_end_ns-kernel_wall_start_ns, before launch_live to observed live_idle",
+    "gpu_makespan": "max(chain.finished_ns)-min(chain.started_ns) on device",
+    "throughput": "8 or 128 completed requests divided by the matching host or GPU elapsed seconds",
+    "gpu_request_latency": "consumed_ns-wanted_ns per step",
+    "host_request_latency": "ACK observed minus admission observed",
+    "first_action": "admission observed to first real worker native begin; report bound source, owner eligibility, queue, dequeue and worker host dispatch separately",
+    "medium": "real native begin/end by job; source read and any Cache fill, native bytes and useful bytes counted separately",
+    "extra_payload": "max(0, bytes-complete wall_ns - model-finished wall_ns)",
+    "extra_permission": "max(0, model-finished wall_ns - bytes-complete wall_ns)",
+    "publication": "join of model and bytes to Host publication; publication marker precedes mailbox release",
+    "consumption": "Host publication to Host ACK-reclaim; separate GPU seen to actual consumed; no cross-domain subtraction",
+    "aggregation": "Each process has equal weight. Report raw values, median, min/max over three; request distributions within process and group separately. Distinct parent spans overlap; totals are never program time."
+  },
+  "guard": "Admit the frozen CPU, physical volume and RTX 5070 again. Check GPU_RA process occupancy, CUDA compute apps and enrolled workspace leases; serialize cases and establish terminal status before next. A detected conflict invalidates the affected interval. Preserve all failures and issue new identities for required replacements.",
+  "correctness": "Outside measured interval compare every actual record index, next/value and intermediate accumulator with independent fixture, parent/ticket/global/extent/jobs and ACKs, model-only registration and terminal projections, complete closed resources. Treat unobservable fields as missing.",
+  "regression": [
+    "data_lifecycle_backend_error_completion",
+    "data_lifecycle_batch_reservation",
+    "data_lifecycle_block_snapshot_epoch",
+    "data_lifecycle_bounded_pressure",
+    "data_lifecycle_capture_before_program",
+    "data_lifecycle_close_stress_sanitizers",
+    "data_lifecycle_egress_handoff",
+    "data_lifecycle_frontend_read_spans",
+    "data_lifecycle_gpu_final_ack",
+    "data_lifecycle_gpu_input_capture",
+    "data_lifecycle_gpu_live_progress",
+    "data_lifecycle_gpu_producer_ticket",
+    "data_lifecycle_gpu_recorded_arrivals",
+    "data_lifecycle_gpu_returned_payload",
+    "data_lifecycle_identity_transfer",
+    "data_lifecycle_interleave_assembly",
+    "data_lifecycle_late_io_extent_reuse",
+    "data_lifecycle_late_io_generation",
+    "data_lifecycle_lease_terminal_once",
+    "data_lifecycle_model_failure_io_success",
+    "data_lifecycle_parent_read_aggregate",
+    "data_lifecycle_payload_capture",
+    "data_lifecycle_pending_forward_after_timeout",
+    "data_lifecycle_pending_missing_read",
+    "data_lifecycle_pending_snapshot_order",
+    "data_lifecycle_program_dual_completion",
+    "data_lifecycle_program_snapshot_error",
+    "data_lifecycle_read_version_invalidation",
+    "data_lifecycle_retention_eviction",
+    "data_lifecycle_retention_prefix_replay",
+    "data_lifecycle_sense_cache_origin",
+    "data_lifecycle_ssd_alignment_short_io",
+    "data_lifecycle_ssd_quota_drain",
+    "data_lifecycle_ssd_region_sentinels",
+    "data_lifecycle_ssd_round_trip",
+    "data_lifecycle_write_admission_trace",
+    "ram_store_bytes",
+    "ram_store_cycles",
+    "ram_store_quotas",
+    "ram_store_sparse"
+  ]
+}
