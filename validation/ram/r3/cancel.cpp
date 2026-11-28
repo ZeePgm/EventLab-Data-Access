@@ -2,10 +2,13 @@
 #include "hbf_eventlab/data/ssd_store.hpp"
 #include "hbf_eventlab/data/read_lifecycle.hpp"
 #include "hbf_eventlab/data/read_transfer_probe.hpp"
+#include "ssd_test_support.hpp"
 #include <atomic>
 #include <thread>
 #ifdef _WIN32
+#ifndef NOMINMAX
 #define NOMINMAX
+#endif
 #include <windows.h>
 #endif
 #include <algorithm>
@@ -94,6 +97,7 @@ public:
                 while (!probe.entered.load(std::memory_order_acquire))
                     check(wall()<deadline,"worker never entered actual medium");
                 const auto s=probe.sample;
+                check(s.destination && s.operation && s.bytes == 4096, "unexpected observed NAND request");
                 const auto pre=wall();
                 const auto pre_state=probe.event_state();
                 const auto verdict=reads.cancel(id);
@@ -101,18 +105,34 @@ public:
                 const auto post=wall();
                 check(verdict==RequestCancel::Accepted && reads.cancel(id)==RequestCancel::AlreadyCancelled &&
                       reads.status(id)==ReadTicketState::Cancelled,"in-medium cancel verdict");
-                probe.qualified = s.completion_event ? s.submit_error==997 && pre_state==258 && post_state==258 :
-                                  s.copied==s.bytes/2 && s.bytes==4096;
-                if (!s.completion_event)
+                const char* observation = nullptr;
+                switch (s.kind) {
+                case ReadTransferKind::WindowsOverlapped:
+                    observation = "windows-overlapped";
+                    probe.qualified = s.completion_event && s.submit_error==997 && pre_state==258 && post_state==258;
+                    break;
+                case ReadTransferKind::RamPartialCopy:
+                    observation = "ram-partial-copy";
+                    check(!s.completion_event && s.copied == s.bytes/2, "invalid RAM midpoint");
+                    probe.qualified = true;
                     save("partial-destination",{s.destination,s.destination+s.bytes});
+                    break;
+                case ReadTransferKind::LinuxSynchronous:
+                    observation = "linux-pread-returned";
+                    probe.qualified = !s.completion_event && !s.submit_error && s.copied==s.bytes && s.bytes==4096;
+                    if (probe.qualified) save("pread-destination",{s.destination,s.destination+s.copied});
+                    break;
+                }
                 const auto attempt=sim.try_submit(request(3,Op::Read));
                 const auto prematurely_taken=store.try_take(*job).has_value();
                 std::ofstream evidence(out/"medium.tsv");
-                evidence<<"job\tslot\tsession\toffset\tbytes\tcopied\toperation\tdestination\tevent\tsubmit_error\tpre_state\tpost_state\tpre_ns\tpost_ns\tattempt_blocked\tjob_taken\n"
+                evidence<<"job\tslot\tsession\toffset\tbytes\tcopied\toperation\tdestination\tevent\tsubmit_error\tpre_state\tpost_state\tpre_ns\tpost_ns\tattempt_blocked\tjob_taken\tobservation\n"
                         <<job->generation<<'\t'<<job->slot<<'\t'<<job->session<<'\t'<<s.offset<<'\t'<<s.bytes<<'\t'<<s.copied<<'\t'
-                        <<s.operation<<'\t'<<static_cast<const void*>(s.destination)<<'\t'<<s.completion_event<<'\t'
+                        <<std::hex<<reinterpret_cast<std::uintptr_t>(s.operation)<<'\t'
+                        <<reinterpret_cast<std::uintptr_t>(s.destination)<<'\t'
+                        <<reinterpret_cast<std::uintptr_t>(s.completion_event)<<std::dec<<'\t'
                         <<s.submit_error<<'\t'<<pre_state<<'\t'<<post_state<<'\t'<<pre<<'\t'<<post<<'\t'
-                        <<(attempt.disposition==InputDisposition::Backpressured)<<'\t'<<prematurely_taken<<'\n';
+                        <<(attempt.disposition==InputDisposition::Backpressured)<<'\t'<<prematurely_taken<<'\t'<<observation<<'\n';
                 check(attempt.disposition==InputDisposition::Backpressured && !prematurely_taken,
                       "in-medium job or parent reused before last use");
             } else accept_cancel(id);
@@ -263,9 +283,15 @@ int main(int argc,char** argv) try {
     if (const auto* ssd=dynamic_cast<const SsdStore*>(store.get())) {
         const auto& i=ssd->info();
         std::ofstream info(out/"direct.tsv");
+#ifdef __linux__
+        info<<"path\tbytes\tdevice_id\tinode\tmemory_alignment_bytes\toffset_alignment_bytes\n"
+            <<ssd_test::utf8_path(i.final_path)<<'\t'<<i.file_bytes<<'\t'<<i.device_id<<'\t'<<i.inode<<'\t'
+            <<i.memory_alignment_bytes<<'\t'<<i.offset_alignment_bytes<<'\n';
+#else
         info<<"path\tvolume\tserial\tbytes\tlogical_sector\tphysical_sector\talignment\n"
-            <<i.final_path.string()<<'\t'<<i.volume_guid_path.string()<<'\t'<<i.volume_serial<<'\t'
+            <<ssd_test::utf8_path(i.final_path)<<'\t'<<ssd_test::utf8_path(i.volume_guid_path)<<'\t'<<i.volume_serial<<'\t'
             <<i.file_bytes<<'\t'<<i.logical_sector_bytes<<'\t'<<i.physical_sector_bytes<<'\t'<<i.alignment_bytes<<'\n';
+#endif
     }
     { Case session(*store,argv[3],out); session.run(argv[2],*probe); }
     const auto start=wall();

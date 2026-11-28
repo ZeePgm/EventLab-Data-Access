@@ -85,6 +85,8 @@ DirectFileInfo describe_file(HANDLE file) {
     }
     info.alignment_bytes = std::max({info.logical_sector_bytes, info.physical_sector_bytes,
                                      info.handle_alignment_bytes});
+    info.memory_alignment_bytes = info.alignment_bytes;
+    info.offset_alignment_bytes = info.alignment_bytes;
     return info;
 }
 
@@ -103,10 +105,10 @@ std::uint64_t check_capacity(HANDLE file, const DirectFileInfo& info) {
 
 constexpr DWORD direct_flags = FILE_ATTRIBUTE_NORMAL | FILE_FLAG_NO_BUFFERING | FILE_FLAG_OVERLAPPED;
 
-#else
+#elif !defined(__linux__)
 [[noreturn]] void unsupported() {
     throw std::system_error(std::make_error_code(std::errc::operation_not_supported),
-                            "Windows unbuffered overlapped backing");
+                            "direct SSD backing on this platform");
 }
 #endif
 } // namespace
@@ -131,6 +133,7 @@ AlignedPage::~AlignedPage() {
 #endif
 }
 
+#if !defined(__linux__)
 struct DirectFile::Impl {
 #ifdef _WIN32
     Handle file;
@@ -169,7 +172,8 @@ struct DirectFile::Impl {
             : WriteFile(file.value, source, length, nullptr, &request);
         const DWORD error = started ? ERROR_SUCCESS : GetLastError();
         if (!started && error != ERROR_IO_PENDING) windows_error(destination ? "ReadFile" : "WriteFile", error);
-        if (probe) probe->observe({offset,bytes,0,destination,&request,event.value,error});
+        if (probe) probe->observe({offset,bytes,0,destination,&request,event.value,error,
+                                   ReadTransferKind::WindowsOverlapped});
         DWORD completed = 0;
         if (!GetOverlappedResult(file.value, &request, &completed, TRUE)) {
             windows_error(destination ? "GetOverlappedResult(read)" : "GetOverlappedResult(write)");
@@ -250,5 +254,6 @@ std::size_t DirectFile::write(std::uint64_t offset, const std::uint8_t* buffer, 
     unsupported();
 #endif
 }
+#endif
 
 } // namespace hbf_eventlab::data

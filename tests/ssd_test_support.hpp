@@ -31,11 +31,19 @@ inline std::string utf8_path(const fs::path& path) {
 }
 
 inline void record(const hbf_eventlab::data::DirectFileInfo& info, const fs::path& file) {
-    std::ofstream out(file.string() + ".volume.tsv");
+    auto record_path = file;
+    record_path += ".volume.tsv";
+    std::ofstream out(record_path);
+#ifdef __linux__
+    out << "path\tbytes\tdevice_id\tinode\tmemory_alignment_bytes\toffset_alignment_bytes\n"
+        << utf8_path(info.final_path) << '\t' << info.file_bytes << '\t' << info.device_id << '\t'
+        << info.inode << '\t' << info.memory_alignment_bytes << '\t' << info.offset_alignment_bytes << '\n';
+#else
     out << utf8_path(info.final_path) << '\t' << utf8_path(info.volume_guid_path) << '\t'
         << info.file_bytes << '\t' << info.logical_sector_bytes << '\t' << info.physical_sector_bytes
         << '\t' << info.handle_alignment_bytes << '\t' << info.alignment_bytes << '\t'
         << info.volume_serial << '\n';
+#endif
     out.close();
     require(bool(out), "writing file-handle identity");
 }

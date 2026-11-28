@@ -3,7 +3,7 @@
 namespace hbf_eventlab::data {
 namespace {
 
-// DirectFile owns alignment checks, exclusive creation, overlapped I/O and native errors.
+// DirectFile owns alignment checks, exclusive creation, direct I/O and native errors.
 // The common executor owns request identities and preserves both native and injected counts.
 class SsdMedium final : public ByteMedium {
 public:

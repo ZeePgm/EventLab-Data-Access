@@ -1,8 +1,12 @@
 #include "hbf_eventlab/data/ram_store.hpp"
 #include "hbf_eventlab/data/read_lifecycle.hpp"
+#ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
 #include <psapi.h>
+#elif defined(__linux__)
+#include <sstream>
+#endif
 
 #include <array>
 #include <algorithm>
@@ -27,6 +31,39 @@ void check(bool ok, const char* message) {
     if (!ok) throw std::runtime_error(message);
 }
 
+#if defined(_WIN32)
+// Preserve the original Windows trace schema used by the R2 archive.
+constexpr char process_memory_columns[] = "\trss\tprivate_commit";
+
+void write_process_memory(std::ostream& trace) {
+    PROCESS_MEMORY_COUNTERS_EX os{};
+    os.cb=sizeof(os);
+    check(GetProcessMemoryInfo(GetCurrentProcess(),reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&os),sizeof(os)) != 0,
+          "GetProcessMemoryInfo failed");
+    trace << '\t' << os.WorkingSetSize << '\t' << os.PrivateUsage;
+}
+#elif defined(__linux__)
+constexpr char process_memory_columns[] = "\tlinux_rss_bytes";
+
+void write_process_memory(std::ostream& trace) {
+    std::ifstream rollup("/proc/self/smaps_rollup");
+    std::string line;
+    while (std::getline(rollup, line)) {
+        if (line.rfind("Rss:", 0) != 0) continue;
+        std::istringstream value(line.substr(4));
+        std::uint64_t kib = 0;
+        std::string unit;
+        check(bool(value >> kib >> unit) && unit == "kB" && kib > 0,
+              "invalid Rss in /proc/self/smaps_rollup");
+        trace << '\t' << kib * 1024;
+        return;
+    }
+    throw std::runtime_error("cannot read Rss from /proc/self/smaps_rollup");
+}
+#else
+#error RAM resource sampling requires Windows or Linux
+#endif
+
 Bytes input(const fs::path& fixtures, unsigned i) {
     const auto name = "object-" + std::to_string(1+i/4) + "-v" + std::to_string(17+i/2%2) + ".bin";
     std::ifstream file(fixtures/name, std::ios::binary);
@@ -41,7 +78,7 @@ struct Audit {
     explicit Audit(const fs::path& dir) : memory(dir/"resources.tsv"), bytes(dir/"observed.bin",std::ios::binary) {
         memory << "event\tcycle\twall_ns\tlogical\tregistered\treserved\tbacking\tpeak_backing\tvalid\tstaging\tpeak_staging"
                   "\tallocations\treleases\textents\tjobs\tinflight\tworking_pages\tcapture\tresults\tresult_bytes"
-                  "\tstage_input_copy\tstage_result_copy\trss\tprivate_commit\n";
+                  "\tstage_input_copy\tstage_result_copy" << process_memory_columns << '\n';
     }
     void sample(const char* event, RamStore& store, unsigned cycle=0,
                 const WriteLifecycle* writes=nullptr, const ReadLifecycle* reads=nullptr) {
@@ -49,10 +86,6 @@ struct Audit {
         const auto u=store.usage();
         const auto copies=store.staging_copies();
         check(!m.audit_failed,"RAM allocation audit failed");
-        PROCESS_MEMORY_COUNTERS_EX os{};
-        os.cb=sizeof(os);
-        check(GetProcessMemoryInfo(GetCurrentProcess(),reinterpret_cast<PROCESS_MEMORY_COUNTERS*>(&os),sizeof(os)) != 0,
-              "GetProcessMemoryInfo failed");
         const auto now=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now().time_since_epoch()).count();
         memory << event << '\t' << cycle << '\t' << now << '\t' << m.logical_bytes << '\t' << m.registered_bytes
                << '\t' << m.reserved_bytes << '\t' << m.backing_bytes << '\t' << m.peak_backing_bytes << '\t' << m.valid_bytes
@@ -60,8 +93,9 @@ struct Audit {
                << '\t' << u.extents << '\t' << u.jobs << '\t' << u.outstanding_jobs << '\t' << u.working_pages
                << '\t' << (writes?writes->captured_bytes():0)
                << '\t' << (reads?reads->outstanding_results():0) << '\t' << (reads?reads->result_bytes():0)
-               << '\t' << copies.captured_bytes << '\t' << copies.returned_bytes
-               << '\t' << os.WorkingSetSize << '\t' << os.PrivateUsage << std::endl;
+               << '\t' << copies.captured_bytes << '\t' << copies.returned_bytes;
+        write_process_memory(memory);
+        memory << std::endl;
         check(bool(memory), "resource trace failed");
     }
     void observe(const std::uint8_t* data, std::size_t n) {
