@@ -3,6 +3,7 @@ import argparse
 import csv
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -35,7 +36,7 @@ def absent(events, *names):
     require(not any(r["event"] in names for r in events), "prohibited " + "/".join(names))
 
 
-def check(raw, fixtures, backend, position, mutate=None, miss=False):
+def check(raw, fixtures, backend, position, mutate=None, miss=False, local_file=False):
     fixture = fixtures / "F-BYTES/object-1-v17.bin"
     manifest = json.loads((FROZEN / "fixtures/manifest.json").read_bytes())
     digest = next(row["sha256"] for row in manifest if row["path"] == "F-BYTES/object-1-v17.bin")
@@ -111,7 +112,15 @@ def check(raw, fixtures, backend, position, mutate=None, miss=False):
                        {"wall_ns":native["post_ns"]},hold,release,last,single(r,"bytes-complete")]
                 if mutate=="before-physical-submit":
                     times[1]=dict(first,wall_ns=str(int(native["post_ns"])+1))
-                if backend=="physical-ssd":
+                if backend=="physical-ssd" and local_file and sys.platform.startswith("linux"):
+                    require(native["observation"] == "linux-pread-returned" and not miss and
+                            int(native["event"],16) == 0 and native["submit_error"] == "0" and
+                            int(native["copied"]) == 4096, "synchronous pread completion")
+                    require((raw/"pread-destination.bin").read_bytes() == fixture.read_bytes()[:4096],
+                            "synchronous pread destination")
+                elif backend=="physical-ssd":
+                    if local_file:
+                        require(native["observation"] == "windows-overlapped", "missing Windows event capability")
                     require(int(native["event"],16)!=0 and native["copied"]=="0", "SSD OVERLAPPED lifetime")
                     if mutate=="native-finished":
                         native["post_state"]="0"
@@ -119,6 +128,8 @@ def check(raw, fixtures, backend, position, mutate=None, miss=False):
                     require(real_pending!=miss and native["pre_state"] in ("0","258") and native["post_state"] in ("0","258")
                             and native["submit_error"] in ("0","997"), "SSD native pending")
                 else:
+                    if local_file:
+                        require(native["observation"] == "ram-partial-copy", "missing RAM copy observation")
                     require(not miss and int(native["event"],16)==0 and native["copied"]=="2048", "RAM midpoint")
                     snapshot=(raw/"partial-destination.bin").read_bytes()
                     if mutate=="complete-before-cancel":
@@ -148,11 +159,25 @@ def check(raw, fixtures, backend, position, mutate=None, miss=False):
         observed = bytes([observed[0] ^ 1]) + observed[1:]
     require(observed == oracle, "next Cache disagrees with F-BYTES")
     if backend == "physical-ssd":
-        direct = rows(raw / "direct.tsv")[0]
-        frozen = json.loads((FROZEN/"run-profile.json").read_bytes())["physical_ssd"]
-        require(frozen["volume_guid"] in direct["volume"].lower() and int(direct["logical_sector"]) == 512 and
-                int(direct["physical_sector"]) == 4096 and int(direct["bytes"]) == 147456 and
-                (raw/"backing").stat().st_size == 147456, "physical SSD handle")
+        [direct] = rows(raw / "direct.tsv")
+        backing = raw / "backing"
+        stat = backing.stat()
+        require(int(direct["bytes"]) == stat.st_size == 147456, "physical SSD handle size")
+        if not local_file:
+            frozen = json.loads((FROZEN/"run-profile.json").read_bytes())["physical_ssd"]
+            require(frozen["volume_guid"] in direct["volume"].lower() and int(direct["logical_sector"]) == 512 and
+                    int(direct["physical_sector"]) == 4096, "physical SSD handle")
+        else:
+            require(backing.samefile(direct["path"]), "observed a different SSD file")
+            if sys.platform.startswith("linux"):
+                require((int(direct["device_id"]), int(direct["inode"])) == (stat.st_dev, stat.st_ino),
+                        "Linux file identity")
+                alignments = ("memory_alignment_bytes", "offset_alignment_bytes")
+            else:
+                require(direct["volume"].lower().startswith("\\\\?\\volume{"), "missing volume GUID")
+                alignments = ("logical_sector", "physical_sector", "alignment")
+            require(all(int(direct[key]) > 0 and 4096 % int(direct[key]) == 0 for key in alignments),
+                    "incompatible SSD alignment")
     else:
         medium = rows(raw/"backing.memory.tsv")
         require(not (raw/"backing").exists() and medium[-1]["event"] == "close", "RAM medium")
@@ -165,6 +190,8 @@ if __name__ == "__main__":
     parser.add_argument("backend", choices=("host-ram","physical-ssd"))
     parser.add_argument("position", choices=POSITIONS+("medium-active",))
     parser.add_argument("--miss",action="store_true")
+    parser.add_argument("--local-file", action="store_true",
+                        help="check this machine's backing file identity instead of the frozen Windows profile")
     parser.add_argument("--mutate", choices=("publish-after-cancel", "claim-after-cancel", "wrong-extent", "bad-byte",
                                             "early-take","native-finished","complete-before-cancel","before-physical-submit"))
     args = parser.parse_args()

@@ -12,13 +12,20 @@ enum class DirectFileMode { OpenReadOnly };
 
 struct DirectFileInfo {
     std::filesystem::path final_path;
+    // Windows volume identity and storage/handle geometry.
     std::filesystem::path volume_guid_path;
     std::uint64_t volume_serial = 0;
     std::uint64_t file_bytes = 0;
     std::size_t logical_sector_bytes = 0;
     std::size_t physical_sector_bytes = 0;
     std::size_t handle_alignment_bytes = 0;
+    // Suitable for both buffer and transfer alignment (including AlignedPage).
     std::size_t alignment_bytes = 0;
+    std::size_t memory_alignment_bytes = 0;
+    std::size_t offset_alignment_bytes = 0; // Applies to both offset and length.
+    // Linux identity of the opened regular file (st_dev and st_ino).
+    std::uint64_t device_id = 0;
+    std::uint64_t inode = 0;
 };
 
 // Owns one 4096-byte staging buffer. The address meets the actual file
@@ -39,7 +46,7 @@ private:
 
 // New files are created exclusively. The read-only constructor opens an
 // existing file for independent verification after the writer has closed.
-// Each call uses a separate overlapped request and waits for its completion.
+// Each call returns the actual byte count after its positioned I/O completes.
 class DirectFile {
 public:
     DirectFile(const std::filesystem::path& exclusive_path, std::uint64_t file_bytes);

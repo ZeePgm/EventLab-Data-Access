@@ -88,9 +88,24 @@ def memory_ledger(path, cap, mutation):
     return dict(counters,peak_backing=high,events=len(events))
 
 
-def judge(observed, fixtures, scenario, mutate=None):
-    path=observed/scenario
+def process_memory_source(captures):
+    check(captures, "empty OS resource trace")
+    columns = captures[0].keys()
+    windows = {"rss", "private_commit"}
+    if "linux_rss_bytes" in columns:
+        check(not windows.intersection(columns), "mixed Windows and Linux OS metrics")
+        source = {"linux_rss_bytes": "/proc/self/smaps_rollup Rss (kB x 1024)"}
+    else:
+        check(windows.issubset(columns), "missing Windows process memory columns")
+        source = {"rss": "GetProcessMemoryInfo WorkingSetSize (bytes)",
+                  "private_commit": "GetProcessMemoryInfo PrivateUsage (bytes)"}
+    check(all(int(row[key]) > 0 for row in captures for key in source), "missing OS evidence")
+    return source
+
+
+def verify_case(path, fixtures, scenario, mutate=None):
     captures=rows(path/"resources.tsv")
+    os_source=process_memory_source(captures)
     data={r["event"]:{k:int(v) for k,v in r.items() if k!="event"} for r in captures}
     states={(int(r["cycle"]),r["event"]):{k:int(v) for k,v in r.items() if k!="event"} for r in captures}
     cap={"sparse":8192,"bytes":9*4096,"quotas":5*4096,"cycles":147456,"borrowed":4096}[scenario]
@@ -100,7 +115,6 @@ def judge(observed, fixtures, scenario, mutate=None):
         check(close[field]==0,"close retains "+field)
     check(close["allocations"]==close["releases"]==ledger["allocations"] and
           close["peak_backing"]==ledger["peak_backing"],"public counters versus allocations")
-    check(all(int(r["rss"])>0 and int(r["private_commit"])>0 for r in captures),"missing OS evidence")
     expected=b"".join((fixtures/f"object-{ob}-v{version}.bin").read_bytes()
                       for ob in (1,2) for version in (17,18))
     def debit(a,b):
@@ -195,15 +209,21 @@ def judge(observed, fixtures, scenario, mutate=None):
         diff=next((i for i,(a,b) in enumerate(zip(observed_bytes,wanted)) if a!=b),min(len(wanted),len(observed_bytes)))
         raise ValueError(f"observed byte mismatch at {diff}")
     return dict(scenario=scenario, checked_bytes=len(wanted), expected_sha256=hashlib.sha256(wanted).hexdigest(),
-                ledger=ledger,os_samples=len(captures),cycles=32 if scenario=="cycles" else 0)
+                ledger=ledger,os_samples=len(captures),os_metric_sources=os_source,cycles=32 if scenario=="cycles" else 0)
+
+
+def judge(observed, fixtures, scenario, mutate=None):
+    return verify_case(observed/scenario, fixtures, scenario, mutate)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("observed",type=Path)
+    p.add_argument("observed",type=Path,help="root containing the scenario subdirectory, or a case directory with --case-dir")
     p.add_argument("fixtures",type=Path)
     p.add_argument("scenario",choices=("sparse","bytes","quotas","cycles","borrowed"))
+    p.add_argument("--case-dir",action="store_true",help="read resources.tsv directly from the observed directory")
     p.add_argument("--mutate",choices=("logical-as-backing","shared-twice","unmaterialized-valid","extra-result",
                                      "missing-sector","wrong-offset","over-budget","missing-release","lost-stage"))
     args=p.parse_args()
-    print(json.dumps(judge(args.observed,args.fixtures,args.scenario,args.mutate),indent=2))
+    case_dir = args.observed if args.case_dir else args.observed/args.scenario
+    print(json.dumps(verify_case(case_dir,args.fixtures,args.scenario,args.mutate),indent=2))

@@ -12,6 +12,10 @@
 #include <random>
 #include <stdexcept>
 #include <string>
+#ifdef __linux__
+#include <fcntl.h>
+#include <unistd.h>
+#endif
 
 namespace fs = std::filesystem;
 namespace data = hbf_eventlab::data;
@@ -26,8 +30,8 @@ using ssd_test::record;
 constexpr std::array regions{SsdRegion::InputRetention, SsdRegion::Pending, SsdRegion::Nand,
                              SsdRegion::Cache, SsdRegion::Temporary};
 
-template<class F> void rejected(F action, const char* reason) {
-    try { action(); } catch (const std::exception&) { return; }
+template<class Error = std::exception, class F> void rejected(F action, const char* reason) {
+    try { action(); } catch (const Error&) { return; }
     throw std::runtime_error(reason);
 }
 
@@ -43,6 +47,65 @@ void expect_disk_page(DirectFile& file, std::size_t disk_page, const Page& expec
     AlignedPage actual(file.info().alignment_bytes);
     require(file.read(disk_page * 4096, actual.data(), 4096) == 4096, "short independent read");
     require(std::equal(expected.begin(), expected.end(), actual.data()), "independent physical page mismatch");
+}
+
+void file_contract(const fs::path& file, const fs::path& fixtures) {
+    constexpr auto page = AlignedPage::size_bytes;
+    const auto expected = oracle(fixtures, "page-0-v17.bin");
+    const auto invalid = file.parent_path() / "invalid.bin";
+    rejected<std::invalid_argument>([&]{ DirectFile empty(invalid, 0); }, "zero capacity accepted");
+    rejected<std::invalid_argument>([&]{ DirectFile overflow(invalid, std::numeric_limits<std::uint64_t>::max()); },
+                                    "unrepresentable capacity accepted");
+    rejected([&]{ DirectFile missing(invalid, DirectFileMode::OpenReadOnly); }, "opened missing file");
+    require(!fs::exists(invalid), "failed open left a backing file");
+    {
+        DirectFile created(file, page);
+        AlignedPage buffer(created.info().alignment_bytes);
+        std::copy(expected.begin(), expected.end(), buffer.data());
+        require(created.write(0, buffer.data(), page) == page, "initial write was short");
+        rejected([&]{ DirectFile duplicate(file, page); }, "exclusive open replaced existing bytes");
+        rejected<std::out_of_range>([&]{ created.write(page, buffer.data(), page); }, "out-of-range write accepted");
+        const auto offset = std::numeric_limits<std::uint64_t>::max() - (page - 1);
+        rejected<std::out_of_range>([&]{ created.read(offset, buffer.data(), page); }, "wrapping read accepted");
+        if (created.info().offset_alignment_bytes > 1) {
+            rejected<std::invalid_argument>([&]{ DirectFile misaligned(invalid, page - 1); }, "unaligned capacity accepted");
+            require(!fs::exists(invalid), "failed allocation left a backing file");
+        }
+    }
+    {
+        DirectFile reader(file, DirectFileMode::OpenReadOnly);
+        AlignedPage buffer(reader.info().alignment_bytes);
+        rejected<std::logic_error>([&]{ reader.write(0, buffer.data(), page); }, "read-only backing accepted a write");
+        expect_disk_page(reader, 0, expected);
+    }
+#ifdef __linux__
+    // st_blocks can include extents beyond EOF; these do not cover the hole at byte zero.
+    const auto sparse = file.parent_path() / "sparse.bin";
+    const int fd = ::open(sparse.c_str(), O_CREAT | O_EXCL | O_RDWR | O_CLOEXEC, 0600);
+    require(fd >= 0, "could not create sparse-file fixture");
+    const bool prepared = ::ftruncate(fd, page) == 0 && ::fallocate(fd, FALLOC_FL_KEEP_SIZE, 2 * page, page) == 0;
+    const int closed = ::close(fd);
+    require(prepared && closed == 0, "could not reserve sparse-file blocks beyond EOF");
+    rejected([&]{ DirectFile holes(sparse, DirectFileMode::OpenReadOnly); }, "reopened an unallocated range");
+
+    // The reader retains its original capacity. Shortening this private test
+    // file makes the real pread return first a short prefix and then EOF.
+    const auto short_file = file.parent_path() / "short-read.bin";
+    {
+        DirectFile created(short_file, page);
+        AlignedPage buffer(created.info().alignment_bytes);
+        std::copy(expected.begin(), expected.end(), buffer.data());
+        require(created.write(0, buffer.data(), page) == page, "short-read setup failed");
+    }
+    DirectFile reader(short_file, DirectFileMode::OpenReadOnly);
+    AlignedPage buffer(reader.info().alignment_bytes);
+    fs::resize_file(short_file, page / 2);
+    require(reader.read(0, buffer.data(), page) == page / 2 &&
+            std::equal(expected.begin(), expected.begin() + page / 2, buffer.data()),
+            "native short read did not preserve count and prefix");
+    fs::resize_file(short_file, 0);
+    require(reader.read(0, buffer.data(), page) == 0, "native EOF did not return zero");
+#endif
 }
 
 void completed(SsdStore& store, const SsdJob& job) {
@@ -112,14 +175,17 @@ void sentinels(const fs::path& file, const fs::path& fixtures) {
 void alignment_errors(const fs::path& file, const fs::path& fixtures) {
     auto bytes = oracle(fixtures, "page-0-v17.bin");
     {
-        DirectFile native(file, 4096);
-        auto alignment = native.info().alignment_bytes;
-        require(alignment && 4096 % alignment == 0, "unsupported direct 4K alignment");
-        AlignedPage buffer(alignment);
-        rejected([&]{native.write(0, buffer.data()+1, 4096);}, "unaligned pointer accepted");
-        rejected([&]{native.read(1, buffer.data(), 4096);}, "unaligned offset accepted");
-        rejected([&]{native.write(0, buffer.data(), 4095);}, "unaligned length accepted");
-        rejected([&]{native.read(4096, buffer.data(), 4096);}, "out-of-file read accepted");
+        DirectFile native(file, 8192);
+        const auto& info = native.info();
+        require(info.alignment_bytes && 4096 % info.alignment_bytes == 0, "unsupported direct 4K alignment");
+        alignas(4096) std::array<std::uint8_t, 8192> buffer{};
+        if (info.memory_alignment_bytes > 1)
+            rejected<std::invalid_argument>([&]{native.write(0, buffer.data()+1, 4096);}, "unaligned pointer accepted");
+        if (info.offset_alignment_bytes > 1) {
+            rejected<std::invalid_argument>([&]{native.read(1, buffer.data(), 4096);}, "unaligned offset accepted");
+            rejected<std::invalid_argument>([&]{native.write(0, buffer.data(), 4095);}, "unaligned length accepted");
+        }
+        rejected<std::out_of_range>([&]{native.read(8192, buffer.data(), 4096);}, "out-of-file read accepted");
         rejected([&]{DirectFile duplicate(file, 4096);}, "existing file replaced");
     }
     for (auto fault : {SsdFault::ShortRead, SsdFault::ShortWrite, SsdFault::Error}) {
@@ -261,6 +327,7 @@ int main(int argc, char** argv) {
         const fs::path base = argv[2], fixture = argv[3];
         auto file = ssd_test::fresh_file(base, scenario);
         if (scenario == "ssd_round_trip") round_trip(file, fixture);
+        else if (scenario == "ssd_file_contract") file_contract(file, fixture);
         else if (scenario == "ssd_region_sentinels") sentinels(file, fixture);
         else if (scenario == "ssd_alignment_short_io") alignment_errors(file, fixture);
         else if (scenario == "pending_snapshot_order") test_pending_snapshot_order(file, fixture);
