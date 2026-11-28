@@ -100,11 +100,13 @@ def main():
         put_json(model / (case["name"] + ".expected.json"), case["expected"])
 
     files = []
-    for item in sorted(out.rglob("*")):
+    for item in out.rglob("*"):
         if item.is_file():
             data = item.read_bytes()
             files.append({"path": item.relative_to(out).as_posix(), "size": len(data),
                           "sha256": hashlib.sha256(data).hexdigest()})
+    # The frozen manifest orders relative names case-insensitively on every host.
+    files.sort(key=lambda entry: entry["path"].casefold())
     put_json(out / "manifest.json", files)
     print(f"Generated {len(files)} payloads in {out}")
 
