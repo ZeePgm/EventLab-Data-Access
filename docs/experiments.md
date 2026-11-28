@@ -8,8 +8,8 @@
 
 | 附件 | 内容与可核对结果 | SHA-256 |
 |---|---|---|
-| [waits-science.zip](https://github.com/ZeePgm/EventLab-SSD-Access/releases/download/eventlab-stage-20261127/waits-science.zip) | 351 个原始文件。复算 12 个进程的 816 个请求、912 个动作，逐一核对 10 张结果表。 | `4e6f2b9eabbce33f390d1bfb7fe1aa1f814aa5beba5af3b9984037dc270c31d3` |
-| [ram-science.zip](https://github.com/ZeePgm/EventLab-SSD-Access/releases/download/eventlab-stage-20261127/ram-science.zip) | 332 个原始文件。核验 R0 夹具、R5/R7 共 576 步的设备实际值与模型重放，以及 R6 的 768 次成本观测请求。 | `b81b5bccbfb57697487bbbc58efcca45ef009e51ddfcd8bb6eeb6b39d3e1200f` |
+| [waits-science.zip](https://github.com/ZeePgm/EventLab-Data-Access/releases/download/eventlab-stage-20261127/waits-science.zip) | 351 个原始文件。复算 12 个进程的 816 个请求、912 个动作，逐一核对 10 张结果表。 | `4e6f2b9eabbce33f390d1bfb7fe1aa1f814aa5beba5af3b9984037dc270c31d3` |
+| [ram-science.zip](https://github.com/ZeePgm/EventLab-Data-Access/releases/download/eventlab-stage-20261127/ram-science.zip) | 332 个原始文件。核验 R0 夹具、R5/R7 共 576 步的设备实际值与模型重放，以及 R6 的 768 次成本观测请求。 | `b81b5bccbfb57697487bbbc58efcca45ef009e51ddfcd8bb6eeb6b39d3e1200f` |
 
 将附件保存到仓库根目录，在 Python 3.12 环境中执行。每条命令使用一个新目录，先核对整包哈希，再解包并逐文件核对长度与 SHA-256，最后从观测数据复算。[附件验证器](../validation/verify_science_archive.py)
 

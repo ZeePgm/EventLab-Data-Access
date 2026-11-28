@@ -1,6 +1,6 @@
 # EventLab-SSD-Access 阶段整理与证据处置
 
-2026-11-27。目标仓库为 [ZeePgm/EventLab-SSD-Access](https://github.com/ZeePgm/EventLab-SSD-Access)。本次只整理已验收的共同数据生命周期、SSD/RAM、受控 GPU 消费和实验依据。源码与归档的实验身份见[实验索引](experiments.md)。
+2026-11-27。目标仓库为 [ZeePgm/EventLab-SSD-Access](https://github.com/ZeePgm/EventLab-Data-Access)。本次只整理已验收的共同数据生命周期、SSD/RAM、受控 GPU 消费和实验依据。源码与归档的实验身份见[实验索引](experiments.md)。
 
 ## 来源及读取方式
 
@@ -17,7 +17,7 @@
 
 ## 校验和恢复
 
-从 [阶段附件](https://github.com/ZeePgm/EventLab-SSD-Access/releases/tag/eventlab-stage-20261127) 获取科学数据。在一份包含本提交的 checkout 中执行下列命令。校验器先核验整包，解到指定的新目录，再逐文件核验原始 SHA，最后调用原项目的离线检查。适用 Python 3.11 或更高版本。
+从 [阶段附件](https://github.com/ZeePgm/EventLab-Data-Access/releases/tag/eventlab-stage-20261127) 获取科学数据。在一份包含本提交的 checkout 中执行下列命令。校验器先核验整包，解到指定的新目录，再逐文件核验原始 SHA，最后调用原项目的离线检查。适用 Python 3.11 或更高版本。
 
 ```text
 python -B validation/verify_science_archive.py waits-science.zip restored-waits
@@ -38,7 +38,7 @@ python -B evidence/verify.py
 
 ## 已执行的恢复与清理
 
-GitHub 在 `main` 快进接收成果，阶段附件固定在提交 `f15fe94e40fea4159419be25b55a1fb22d6b2b6b` 的标签 `eventlab-stage-20261127`，Release ID 为 460328989。两份附件均已从公开 GitHub/CDN 匿名取回，其实物长度、SHA、逐文件恢复和科学复算均已通过。RAM 子集重建了 576 步 R5/R7 返回及自身模型投影、768 条 R6 观测；等待子集重建了 12 个独立进程、816 请求、912 动作，并与十张表逐件同哈希。完整工具链、现场进程清单、未公开的失败现场和原编译树通过前述本地封存取得。Git 仓不使用 LFS 或子模块。[RAM 科学附件](https://github.com/ZeePgm/EventLab-SSD-Access/releases/download/eventlab-stage-20261127/ram-science.zip) · [等待实验科学附件](https://github.com/ZeePgm/EventLab-SSD-Access/releases/download/eventlab-stage-20261127/waits-science.zip)
+GitHub 在 `main` 快进接收成果，阶段附件固定在提交 `f15fe94e40fea4159419be25b55a1fb22d6b2b6b` 的标签 `eventlab-stage-20261127`，Release ID 为 460328989。两份附件均已从公开 GitHub/CDN 匿名取回，其实物长度、SHA、逐文件恢复和科学复算均已通过。RAM 子集重建了 576 步 R5/R7 返回及自身模型投影、768 条 R6 观测；等待子集重建了 12 个独立进程、816 请求、912 动作，并与十张表逐件同哈希。完整工具链、现场进程清单、未公开的失败现场和原编译树通过前述本地封存取得。Git 仓不使用 LFS 或子模块。[RAM 科学附件](https://github.com/ZeePgm/EventLab-Data-Access/releases/download/eventlab-stage-20261127/ram-science.zip) · [等待实验科学附件](https://github.com/ZeePgm/EventLab-Data-Access/releases/download/eventlab-stage-20261127/waits-science.zip)
 
 R0–R7 的完整旧包为 536,446,710 B。本次补充包为 70,731,650 B，其中覆盖此前未纳入旧包的 5,052 个路径。实际在独立目录还原并逐件复读 21,062 文件、2,720,250,433 B，核对 SHA、长度和精确修改时间。R0 原生 fixture 校验覆盖 34 个载荷、512 扇区、2,048 个 GPU word 参考结果及 144 个链步，四类错误输入按预期被拒绝；R1–R7 分别用归档对应报告提交运行原生 seal。等待实验完整 ZIP 54,385,306 B，实体恢复后 1,668 项均通过原生 seal，十表离线复算一致。迁移构建包 62,822,002 B，独立恢复 1,606 个文件，并核回 769 个历史逐名 JUnit 用例、匿名样例和 19 次历史重放。这里的历史结果来自旧 raw。本次实际新增的运行是归档校验、模型最小示例及一项 RAM 测试。
 
