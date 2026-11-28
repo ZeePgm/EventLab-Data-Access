@@ -1,8 +1,14 @@
-# 独立仓库迁移验收
+# 迁移验收
+
+## Windows 与 Linux 的 CPU、RAM 和 SSD 验收
+
+提交 `a94cee3` 的 Release 验收覆盖 CPU 模型、RAM 字节后端和 SSD 文件后端。Windows 11 与 Ubuntu 26.04.1 LTS 各执行相同的 36 项，全部通过。逐项报告列出两端每项状态和耗时，并附 RAM 读回、SSD 文件和两份 JUnit 的 SHA-256。[双平台逐项报告](../docs/validation/linux-windows-a94cee3.md) · [复跑命令](../README.md#windows-与-linux-的-cpuram-和-ssd-验收) · [验收脚本](port_cpu.py)
+
+## 独立仓库迁移验收
 
 本轮从独立 Git 仓库的干净检出重新构建 CPU 和 CUDA 程序。公开的逐项结果取自本轮 CTest JUnit，列出套件、用例名和执行状态。模型推进修复与七次重复实验的历史结果另有单独入口。[逐项结果](cases.tsv) · [本轮统计与原件指纹](migration.json) · [历史证据](../evidence/README.md)
 
-## 重建验证环境
+### 重建验证环境
 
 在 Windows x64 上准备 Visual Studio 2022 C++ 工具链、CMake、CTest、Ninja 和 Python 3.10 或更高版本。CUDA 部分需要可用的 NVIDIA GPU 和匹配的 CUDA Toolkit。以下命令从项目根目录运行，使用物理 SSD 上专门为本轮创建的目录。请按本机 GPU 选择原生架构和对应 PTX 架构。
 

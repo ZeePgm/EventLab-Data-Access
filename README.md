@@ -38,9 +38,11 @@ ctest --test-dir build-ssd -C Release -R '^data_lifecycle_sense_cache_origin$' -
 
 成功输出含 `native NAND sense, Cache fill, Cache hit and unwritten sense verified`。[实盘用例](tests/read_lifecycle.cpp) · [独立期望字节](acceptance/p0/fixtures/oracle)
 
-## 在 Ubuntu 上验证 CPU、RAM 与物理 SSD
+## Windows 与 Linux 的 CPU、RAM 和 SSD 验收
 
-在仓库根目录运行以下命令。`$HOME/eventlab-ssd` 应位于本机待测 SSD 上。脚本在该目录中创建本次运行的普通文件。构建使用 G++、CMake/CTest、GNU Make 和 Python 3.10 以上版本。
+2026 年 11 月 28 日，提交 `a94cee3` 在 Windows 11 的本机 NVMe SSD（NTFS）和 Ubuntu 26.04.1 LTS 的系统云盘（ext4）上各通过 36/36 项，均为零失败、零跳过。两端的 CPU 完成 Tick、RAM 读回字节和 SSD 重新打开后的文件内容一致。[36 项逐项结果与字节校验](docs/validation/linux-windows-a94cee3.md)
+
+在仓库根目录执行对应命令。Ubuntu 使用 G++、CMake/CTest、GNU Make 和 Python 3.10 或更高版本。将测试目录建在待验证的文件系统上，用 `findmnt` 确认挂载点。
 
 ```bash
 mkdir -p "$HOME/eventlab-ssd"
@@ -48,7 +50,14 @@ findmnt -T "$HOME/eventlab-ssd"
 python3 -B validation/port_cpu.py --ssd-root "$HOME/eventlab-ssd" --jobs 4
 ```
 
-脚本配置 Release，构建 CPU CLI、两种后端及生命周期测试，并将 Git 提交、工作区状态、存储设备、CTest 注册清单、运行日志和 JUnit 结果保存在 `out/port/` 的独立目录。Windows 可在 Visual Studio 2022 的开发环境里用 `python -B validation/port_cpu.py --ssd-root <SSD目录>` 执行同一组用例。[验收入口](validation/port_cpu.py)
+在装有 Visual Studio 2022 C++ 工具链和 CMake 组件的 Windows x64 上，使用 PowerShell 选择 SSD 上已有的专用目录。
+
+```powershell
+$ssd = (Resolve-Path -LiteralPath (Read-Host '输入物理 SSD 上已有的测试目录')).Path
+python -B validation/port_cpu.py --ssd-root "$ssd" --jobs 4
+```
+
+两端使用同一脚本配置 Release，构建 CPU CLI、两种后端及生命周期测试。SSD 测试文件写入所选目录下的独立子目录。Git 提交、工作区状态、存储设备、CTest 注册清单、运行日志和 JUnit 结果保存在本地 `out/port/`。[验收入口](validation/port_cpu.py)
 
 RAM 的四个资源场景会逐字节比对冻结夹具，并从原始台账复核配额与释放。Linux 的 `linux_rss_bytes` 来自 `/proc/self/smaps_rollup`。SSD 文件层按目标文件报告的 `STATX_DIOALIGN` 校验缓冲区、偏移和长度，要求文件系统支持 `O_DIRECT`、`O_TMPFILE`、预分配和 FIEMAP；可在目标服务器的 ext4 普通目录中验证。取消用例比较两个后端的可见结果，同时记录 Linux 同步读返回后、worker 发布前的状态。[Linux 文件层](src/data/direct_file_linux.cpp) · [RAM 资源校验](validation/ram/r2/check_resources.py) · [取消与结果对照](validation/ram/r3/cancel_case.py)
 
