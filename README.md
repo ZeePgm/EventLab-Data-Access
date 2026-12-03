@@ -1,89 +1,108 @@
 # EventLab-Data-Access
 
-EventLab-Data-Access 将高带宽闪存（HBF）离散事件模型与 Host RAM、物理 SSD 两种数据后端连接起来。模型决定请求的 Tick、数据来源和版本，后端负责读写实际字节。两个后端共享数据生命周期层，由它在模型完成且所需字节就绪后交付读结果。运行中的 CUDA kernel 可以消费返回值，并用它决定下一次访问的地址。
+EventLab-Data-Access lets CPU code and CUDA kernels read the bytes selected by a high-bandwidth flash (HBF) timing model. Consider a GPU following a chain of records. The model determines which page version a read sees and the simulation tick at which the read completes. To issue its next request, the GPU needs the `next` index stored in that version.
 
-[双平台逐项结果](docs/validation/linux-windows-a94cee3.md) · [实验与证据索引](docs/experiments.md) · [下载科学附件](https://github.com/ZeePgm/EventLab-Data-Access/releases/tag/eventlab-stage-20261127) · [离线核验命令](docs/experiments.md#科学附件与离线复算)
+The project extends HBF-EventLab with two interchangeable byte stores, bounded host RAM and a dedicated file on an SSD. Both follow the same rules for selecting a source, pinning a version, and delivering a result. Researchers can run the same workload without HBF hardware, check the values the GPU consumes, and measure how long it waits with each backend. [Model and CUDA frontend provenance](THIRD_PARTY_NOTICES.md)
 
-## Windows 与 Linux 的 CPU、RAM 和 SSD 验收
+## How a read returns data
 
-2026 年 11 月 28 日，两端从同一个干净提交 `a94cee3` 构建 Release，运行同一组 36 个 CTest 用例。Windows 和 Linux **各通过 36/36 项，零失败、零跳过**。本轮执行范围是 CPU 模型、RAM、SSD 文件后端及其共享生命周期。GPU 未参与本轮验收。
+![The HBF model selects a source and version. The caller receives the bytes from host RAM or an SSD file once the model reports success and the bytes are ready. A CUDA kernel can use the returned next field to compute its next read address.](docs/figures/read-path.svg)
 
-| 验证对象 | Windows 11 x64 | Ubuntu 26.04.1 LTS |
-|---|---|---|
-| 环境 | MSVC 19.44，CMake 3.31.6，本机 NVMe SSD，NTFS | G++ 15.2，CMake 4.2.3，云服务器系统盘，ext4 |
-| CPU 模型 | 3 个请求均成功，处理 11,790 个事件，在 Tick 1,753,065 完成 | 同一负载的请求结果、事件数、完成 Tick 与 Windows 一致 |
-| RAM 后端 | 稀疏分配、字节读回、配额、循环回收及取消通过。字节用例读回 36,961 B，匹配冻结夹具；采集工作集和私有提交量 | 同组用例通过，读回字节的 SHA-256 与 Windows 一致，567 个资源台账事件相符；从 `/proc/self/smaps_rollup` 采集 RSS |
-| SSD 文件后端 | 在 NTFS 文件中写入五个区域，关闭、只读重开后逐区核对。检查对齐、短 I/O 和文件契约，并观察 Windows 重叠 I/O 的完成状态 | 在 ext4 系统云盘上以 `O_DIRECT` 完成相同的五区读写和重开校验。另核对稀疏文件、原生短读和 EOF，以及同步 `pread` 返回后、工作线程发布前的取消状态 |
-| 共享生命周期 | 读聚合和写接纳各校验四组冻结输入，并覆盖错误传播、取消及资源释放 | 同组断言通过，两端对应的规范化模型轨迹及五区 SSD 文件的 SHA-256 一致 |
+1. **The model selects the data source and schedules the read.** The modeled host splits a request across channels by address. The modeled device processes the read and write events. A read can draw from a page still being assembled (`Pending`), a cached page (`Cache`), or a NAND page. The model identifies the version when it selects the source. [Model architecture](docs/architecture.md)
+2. **The data layer delivers the selected version.** For a write, it captures the input, assembles the page, and reports a commit once the model and backend both succeed. For a read, it holds the selected version even if another write changes the same page. It places each fragment at its offset in the original request and delivers the result once the modeled read succeeds and the bytes are ready. If a request is cancelled, in-flight jobs keep their buffers until they finish. [Data lifecycle](docs/data-lifecycle.md) · [Byte store interface](include/hbf_eventlab/data/byte_store.hpp)
+3. **The GPU computes with the returned bytes.** The CUDA interface operates on explicitly registered address ranges. It can upload a read result between kernels or serve a running kernel that issues a read, consumes the result, and acknowledges it. The dependent-read workload reads `next` and `value`, updates an accumulator, and requests `base + next * 64`. In a single-chain experiment, changing only the first record's `next` from 80 to 160 moved the GPU's second request from byte offset 5,120 to 10,240. [CUDA interface](docs/gpu-and-experiment.md) · [Input and independent reference values](validation/ram-r0/fixtures/README.md) · [GPU observations](validation/ram/r7/release.md)
 
-逐项报告列出 36 个用例在两端的状态和耗时，并提供 RAM 读回、20,480 B SSD 文件和两份 JUnit 的校验值。[逐项报告](docs/validation/linux-windows-a94cee3.md)
+The RAM backend allocates 4 KiB pages on demand. The SSD backend uses a worker thread to access its file through unbuffered, overlapped I/O on Windows and through `O_DIRECT` with `pread` and `pwrite` on Linux. [RAM implementation](src/data/ram_store.cpp) · [Windows file I/O](src/data/direct_file.cpp) · [Linux file I/O](src/data/direct_file_linux.cpp)
 
-**Windows 历史验收。** 2026 年 11 月 24 日的独立仓库迁移还在 Windows x64、NVMe SSD 和真实 CUDA GPU 上通过了 769 项。六组分别为 CPU/SSD 539、GPU 130、GPU/SSD 6、PTX 17、前端 CPU 75、前端实盘 2。Linux 的实测范围见上表，目前没有 Linux GPU 验收结果。[历史统计](validation/migration.json) · [769 项用例明细](validation/cases.tsv)
+## Build and reproduce the experiments
 
-### 复跑 36 项
+Each platform runs on a single machine. Clone the repository and run the commands from its root.
 
-在仓库根目录执行对应平台的命令。Windows 需要 Visual Studio 2022 C++ 桌面开发工具、CMake 组件和 Python。选择 NVMe 或其他待测 SSD 上已有的专用目录。
-
-```powershell
-$ssd = (Resolve-Path -LiteralPath (Read-Host '输入物理 SSD 上已有的测试目录')).Path
-python -B validation/port_cpu.py --ssd-root "$ssd" --jobs 4
-```
-
-Ubuntu 需要 G++、GNU Make、CMake/CTest 和 Python 3.10 或更高版本。示例在用户目录建立测试目录，用 `findmnt` 确认它所在的挂载点。复现云服务器结果时选择 ext4 系统云盘。
-
-```bash
-mkdir -p "$HOME/eventlab-ssd"
-findmnt -T "$HOME/eventlab-ssd"
-python3 -B validation/port_cpu.py --ssd-root "$HOME/eventlab-ssd" --jobs 4
-```
-
-脚本在所选目录下新建子目录存放 SSD 测试文件，在本地 `out/port/` 保存运行记录、CTest 注册清单、原始日志及 JUnit。[验收脚本](validation/port_cpu.py) · [Linux 文件层](src/data/direct_file_linux.cpp)
-
-## Windows 快速示例
-
-### 从模型输入到 RAM 字节
-
-首次使用时，克隆仓库并进入项目目录。
-
-```powershell
+```text
 git clone https://github.com/ZeePgm/EventLab-Data-Access.git
 cd EventLab-Data-Access
 ```
 
-在 Windows x64 上安装 Visual Studio 2022 的 C++ 桌面开发工具及 CMake 组件。本例使用 PowerShell、CMake/CTest 和 Python 3.12。从仓库根目录执行，确保 `cmake`、`ctest`、`python` 都在命令搜索路径中。
+### 1. Run the model and check RAM readback on a CPU
+
+Install Git, a C++17 compiler, CMake with CTest, and Python 3. The examples use Python 3.12 and CMake 3.24 or later.
+
+**Windows x64.** Install Visual Studio 2022 or its Build Tools with the **Desktop development with C++** workload and the CMake tools. Configure the build in a Developer PowerShell where `cmake`, `ctest`, and `python` are on the path.
 
 ```powershell
 $pythonExe = (Get-Command python).Source
-cmake -S . -B build-quick -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON "-DPython3_EXECUTABLE=$pythonExe"
-cmake --build build-quick --config Release --target hbf_eventlab_cli hbf_ram_r2_resources --parallel 1
-./build-quick/Release/hbf_eventlab_cli.exe examples/workloads/normal.txt
-ctest --test-dir build-quick -C Release -R '^ram_store_bytes$' --no-tests=error --output-on-failure -V
+cmake -S . -B build/quick -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON "-DPython3_EXECUTABLE=$pythonExe"
 ```
 
-CLI 示例提交两个 4096 B 模型写请求，再提交一个依赖两次写完成的 8192 B 模型读请求。默认配置下三个 `GLOBAL` 均为 `Success`，整份负载在 Tick 1753065 完成。随后 `ram_store_bytes` 单独生成冻结夹具，使用 RAM 后端执行实际读写与复制。测试输出的 `evidence=` 指向本次运行的输入和观测字节，位于 `build-quick/ram-tests/`。这两步只需 CPU。[模型输入](examples/workloads/normal.txt) · [RAM 用例](validation/ram/r2/resources.cpp) · [夹具与验收](validation/ram-r0/fixtures/README.md)
+**Ubuntu.** Use G++, GNU Make, and Bash.
 
-### 在物理 SSD 上验证一写两读
+```bash
+cmake -S . -B build/quick -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON "-DPython3_EXECUTABLE=$(command -v python3)"
+```
 
-选择物理 SSD 上已有的专用目录。下面的 CTest 用例初始化已知字节，第一次读从 Nand 区读取一页并填充 Cache，第二次读从 Cache 区取得另一段数据。用例还读取尚未编程的页，核对错误与空结果。测试建立独立文件，并打印文件位置。
+On either platform, build the two targets and run their tests.
+
+```text
+cmake --build build/quick --config Release --parallel 4 --target hbf_eventlab_cli hbf_ram_r2_resources
+ctest --test-dir build/quick -C Release -R '^(host_cli_normal|ram_store_bytes)$' --no-tests=error -V
+```
+
+| Test | What it runs | Expected result |
+|---|---|---|
+| `host_cli_normal` | Two 4 KiB model writes followed by an 8 KiB read that depends on both | All three `GLOBAL` entries report `Success`. The completion line contains `tick=1753065 events=11790`. [Workload](examples/workloads/normal.txt) |
+| `ram_store_bytes` | Writes, reads, and copies known bytes in RAM, then compares the readback with the frozen fixture | The test prints `verified 36961 bytes and 567 ledger events`. The `evidence=` path contains the inputs, observed bytes, and `verification.json`. [RAM test driver](validation/ram/resource_case.py) |
+
+### 2. Run the 36 cross-platform checks on the target drive
+
+These tests exercise the CPU model, RAM, the SSD file backend, and their shared lifecycle. They need only a CPU and the storage under test. To reproduce the November 28, 2026 baseline at its exact revision, run `git worktree add --detach ../eventlab-port-a94cee3 a94cee3` and enter that worktree before continuing.
+
+Give the runner an **existing, writable directory dedicated to testing**. It creates a new subdirectory and regular files for each run. On Windows it also checks that the directory maps to a physical disk reported as an SSD.
+
+**Windows PowerShell.** Select a directory on the local SSD.
 
 ```powershell
-$ssd = (Resolve-Path -LiteralPath (Read-Host '输入物理 SSD 上已有的测试目录')).Path
-cmake -S . -B build-ssd -G "Visual Studio 17 2022" -A x64 -DBUILD_TESTING=ON "-DHBF_EVENTLAB_SSD_ACCEPTANCE_ROOT=$ssd"
-cmake --build build-ssd --config Release --target hbf_eventlab_read_data_tests
-ctest --test-dir build-ssd -C Release -R '^data_lifecycle_sense_cache_origin$' --no-tests=error --output-on-failure -V
+$ssd = (Resolve-Path -LiteralPath (Read-Host 'Enter an existing test directory on the SSD')).Path
+python -B validation/port_cpu.py --ssd-root "$ssd" --jobs 4
 ```
 
-成功输出含 `native NAND sense, Cache fill, Cache hit and unwritten sense verified`。[实盘用例](tests/read_lifecycle.cpp) · [独立期望字节](acceptance/p0/fixtures/oracle)
+**Linux Bash.** This example uses `eventlab-ssd` under the home directory. Check the device and filesystem with `findmnt` and `lsblk`. The validated Linux runs used ext4, and the file backend opens its file with `O_DIRECT`.
 
-## 从哪里读代码
+```bash
+ssd="$HOME/eventlab-ssd"
+mkdir -p "$ssd"
+findmnt -T "$ssd"
+lsblk -o NAME,TYPE,ROTA,MOUNTPOINTS
+python3 -B validation/port_cpu.py --ssd-root "$ssd" --jobs 4
+```
 
-| 层次 | 实现与文档 |
+A successful run prints `36 tests passed`. The initial `evidence=` line points to the run directory under `out/port/`. Open `run.json` for the commit, commands, and final status, `junit.xml` for individual results, or `ctest.log` for the full test output. For example, `data_lifecycle_sense_cache_origin` checks that the first read fetches from NAND and fills the cache, that the next read hits the cache, and that reading an unwritten page returns an error. [Acceptance runner](validation/port_cpu.py) · [SSD read tests](tests/read_lifecycle.cpp)
+
+### 3. Run dependent reads on a GPU
+
+| Tested platform | How to reproduce and check the result |
 |---|---|
-| Host 和 Device 模型 | Host 拆分 Global 请求，Device 推进事件、Bank、Cache 和 NAND 状态。参见[模型会话](src/runtime/simulation_session.cpp)和[架构](docs/architecture.md)。 |
-| 字节后端与生命周期 | 共享接口管理区域、作业和版本；读写生命周期将模型结果与实际字节关联。参见[ByteStore](include/hbf_eventlab/data/byte_store.hpp)、[RAM](src/data/ram_store.cpp)、[物理 SSD](src/data/ssd_store.cpp) 和[选源与回收](docs/data-lifecycle.md)。 |
-| GPU 客户端 | 受控 CUDA 前端让 kernel 提交请求、消费返回字节并确认最后一次使用。参见[GPU 构建入口](integrations/real_gpu/CMakeLists.txt)、[依赖读取 kernel](experiments/gpu_dependent_access/workload.cu) 和[接口与时钟](docs/gpu-and-experiment.md)。 |
-| 测试与实验 | [tests](tests) 与 [acceptance](acceptance) 是契约和夹具入口。按实验查找协议、运行器、逐项验收和已归档报告，请见[集中索引](docs/experiments.md)。 |
+| Windows 11, RTX 5070, CUDA 13.0.2, local NVMe SSD with NTFS | Use PowerShell 7, Visual Studio 2022, Ninja, and the CUDA Toolkit to build the GPU workload and CPU model replay tool. Run 1, 4, and 16 chains in a fresh SSD directory. `summary.tsv` reports completion times by group. `replay/summary.json` reports how many requests matched the model replay. [Windows build, sampling, and replay commands (Chinese)](docs/gpu-and-experiment.md#%E8%BF%90%E8%A1%8C) |
+| Ubuntu 24.04.5, RTX 6000 Ada, CUDA 13.2, local NVMe SSD with ext4 | Apply the supplied patch to a separate worktree at `82643e9`. Run the backend tests, CUDA frontend tests, and the four-chain workload with each byte store. Each backend should complete and acknowledge 32 reads, with all 32 requests matching its model replay. The guide includes the patch, commands, and per-test reference results. [Linux CUDA 13.2 reproduction guide (Chinese)](docs/validation/linux-cuda-13.2.md) |
 
-使用 CPU 可直接运行 `python -B evidence/verify.py` 核对 2026 年 11 月 22–23 日的历史参考表。RAM 后端阶段验收及后续 RAM/SSD 等待实验的运行身份、原始数据和复算入口列在集中索引中。
+## Validation and results
 
-[许可证](LICENSE) · [第三方来源与许可](THIRD_PARTY_NOTICES.md)
+**Cross-platform baseline.** Commit `a94cee3` passed all 36 tests with zero skips on both Windows 11 (local NVMe SSD, NTFS) and Ubuntu 26.04.1 (cloud system disk, ext4). The 36,961 bytes read back from RAM had the same SHA-256 on both platforms. The SSD test wrote five regions, closed the file, reopened it read-only, and verified each region. The final 20,480-byte files also had identical SHA-256 hashes. [Per-test results and hashes](docs/validation/linux-windows-a94cee3.md)
+
+**GPU validation.** The earlier Windows migration to a standalone repository passed 769 tests covering the CPU model, SSD, CUDA, and PTX. The later Linux hardware run used `82643e9` with the CUDA 13.2 patch. It passed 546 backend tests and 230 frontend tests, for 776 distinct passes and zero skips. The 546 backend tests include all 36 cross-platform checks. [Windows migration record](validation/migration.json) · [Linux revision and validation record](docs/validation/linux-cuda-13.2.md)
+
+**How long does the GPU take with each backend?** On a Windows RTX 5070 system, both backends served the same input. Each chain took eight dependent steps, and each condition ran in three independent processes. The table gives the median elapsed time on the GPU from the start of the first chain to the end of the last, including time spent waiting for the host to deliver bytes. Compare backends within a row to hold the read count fixed. Model service time is recorded in simulation ticks, and file I/O is timed separately on the host. [Experiment protocol](experiments/ram_ssd_dependent_waits/protocol.json) · [Per-process results and timing definitions](evidence/ram-ssd-dependent-waits-001/REPORT.md)
+
+| Independent chains | Reads per process | Host RAM | Physical SSD |
+|---:|---:|---:|---:|
+| 1 | 8 | 1.107 ms | 3.091 ms |
+| 16 | 128 | 10.200 ms | 12.121 ms |
+
+**Recompute the published results on a CPU.** The first command checks the earlier SSD reference tables included in Git. To reproduce the timings above and the wait statistics, download `waits-science.zip` to the repository root and run the second command. To verify the independent RAM backend experiments, download `ram-science.zip` and run the third. The archive verifier requires Python 3.11 or later and a new output directory for each invocation. Use `python3` on Linux. [Download the release assets](https://github.com/ZeePgm/EventLab-Data-Access/releases/tag/eventlab-stage-20261127) · [Archive contents and SHA-256 hashes](docs/experiments.md#%E7%A7%91%E5%AD%A6%E9%99%84%E4%BB%B6%E4%B8%8E%E7%A6%BB%E7%BA%BF%E5%A4%8D%E7%AE%97)
+
+```text
+python -B evidence/verify.py
+python -B validation/verify_science_archive.py waits-science.zip out/waits-check
+python -B validation/verify_science_archive.py ram-science.zip out/ram-check
+```
+
+The wait archive should report `VERIFIED` after rebuilding 10 tables from 816 requests and 912 data operations across 12 processes. The RAM archive checks 576 GPU read steps and their model replays, along with 768 cost observations. [Experiment and source index](docs/experiments.md) · [License](LICENSE)

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="909" height="306" viewBox="0 0 808 272"
+     lang="en" xml:lang="en" role="img" aria-labelledby="title description">
+  <title id="title">How an HBF read returns data to the caller</title>
+  <desc id="description">CPU code or a CUDA kernel submits a read. The HBF event model selects the source and version. The data layer fetches that version from host RAM or an SSD file and assembles the fragments by their offsets in the request. The caller receives the result once the model reports success and the bytes are ready. In a chain of GPU reads, the returned next field determines the address of the following request.</desc>
+  <defs>
+    <marker id="model-arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.6 7.5 4 0 7.4Z" fill="#38434a"/>
+    </marker>
+    <marker id="data-arrow" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0 0.6 7.5 4 0 7.4Z" fill="#24675e"/>
+    </marker>
+    <style>
+      text { font-family: Inter, "Segoe UI", Arial, sans-serif; fill: #202a2e; }
+      .node { fill: #fff; stroke: #38434a; stroke-width: 1.5; }
+      .data-node { fill: #f0f6f4; stroke: #24675e; stroke-width: 1.5; }
+      .wire { fill: none; stroke: #38434a; stroke-width: 1.65; stroke-linejoin: round; marker-end: url(#model-arrow); }
+      .data-wire { stroke: #24675e; marker-end: url(#data-arrow); }
+      .name { font-size: 19.5px; font-weight: 600; text-anchor: middle; }
+      .gate { font-size: 15.5px; font-weight: 700; text-anchor: middle; }
+      .field { font-family: "SFMono-Regular", Consolas, monospace; }
+      .detail { font-size: 15px; text-anchor: middle; fill: #415055; }
+      .label { font-size: 15.5px; text-anchor: middle; }
+      .data-label { fill: #205d55; }
+    </style>
+  </defs>
+
+  <rect width="808" height="272" fill="#fff"/>
+
+  <!-- The two input ports of the AND gate can become ready in either order. -->
+  <path class="wire" d="M206 92 H365"/>
+  <path class="wire" d="M468 125 V180"/>
+  <path class="wire" d="M570 92 H694 V140 H719"/>
+  <path class="wire data-wire" d="M366 200 H207"/>
+  <path class="wire data-wire" d="M206 235 H365"/>
+  <path class="wire data-wire" d="M570 216 H694 V166 H719"/>
+  <path class="wire data-wire" d="M772 153 H790 V32 H112 V58"/>
+
+  <g id="caller">
+    <rect class="node" x="18" y="59" width="188" height="66" rx="2"/>
+    <text class="name" x="112" y="88">Caller</text>
+    <text class="detail" x="112" y="110">CPU code or CUDA kernel</text>
+  </g>
+  <g id="model">
+    <rect class="node" x="366" y="59" width="204" height="66" rx="2"/>
+    <text class="name" x="468" y="88">HBF event model</text>
+    <text class="detail" x="468" y="110">Host / Device</text>
+  </g>
+  <g id="byte-store">
+    <rect class="data-node" x="18" y="181" width="188" height="69" rx="2"/>
+    <text class="name" x="112" y="211">Byte store</text>
+    <text class="detail" x="112" y="235">Host RAM or SSD file</text>
+  </g>
+  <g id="lifecycle">
+    <rect class="data-node" x="366" y="181" width="204" height="69" rx="2"/>
+    <text class="name" x="468" y="211">Read/write lifecycle</text>
+    <text class="detail" x="468" y="235">Assemble by request offset</text>
+  </g>
+  <g id="read-ready">
+    <path class="node" d="M720 126 H745 A27 27 0 0 1 745 180 H720Z"/>
+    <text class="gate" x="743" y="158.5">AND</text>
+  </g>
+
+  <text class="label" x="286" y="83">Read request</text>
+  <text x="480" y="158" font-size="15.5">Selected source and version</text>
+  <text class="label" x="632" y="82">Read succeeded</text>
+  <text class="label data-label" x="286" y="191">Fetch this version</text>
+  <text class="label data-label" x="286" y="227">Payload bytes</text>
+  <text class="label data-label" x="632" y="206">Bytes ready</text>
+  <text class="label data-label" x="451" y="24">Return bytes (the GPU uses <tspan class="field">next</tspan> to locate the following record)</text>
+</svg>
